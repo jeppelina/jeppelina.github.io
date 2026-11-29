@@ -614,6 +614,20 @@
     })(forra);
   }
 
+  // ---------- Omgjord lottning ----------
+  // Omgång ZNBP saknade Thea och gjordes om som GA2G (29 nov 2026). Länkar
+  // från ZNBP visar personens lott i GA2G, utifrån namnet i länken.
+  var GALLANDE = "CGtJMtz0n635ETVODu2m87pNfl423PyPq1l8EzXPqcjuYCJYNd_gk4KuR2EDOab9ibsPO1sZgcOO6wx5Dia5tcTnFGMIMqSx4ZyoXC9bN72vzP4VLlM-yOj66hAsDj6audKCDT5eKsLagtf_HTZVKNTgs69Aaw5_z-Pu7QAsH1rG8NChSxYHYXiCu8bhWm4DKNTijK9TdGgk3qSa_GNCS32blIfPWWMUdj2r_pKqNnt4b4uxvOhnbgwsue73q0p2bi-544CmcT5UVGeEiujz";
+  var ERSATTA = ["ZNBP"];
+
+  function styrOm(data) {
+    if (!data.r || ERSATTA.indexOf(data.r) === -1) return data;
+    var omg = lasKod(GALLANDE).omg;
+    var m = omg.n.indexOf(data.n[data.m]);
+    if (m === -1) throw new Error("namnet finns inte i den gällande omgången");
+    return { n: omg.n, m: m, t: omg.p[m], r: omg.r };
+  }
+
   // ---------- Start ----------
   var kod = location.hash.replace(/^#/, "");
   if (!kod) {
@@ -621,7 +635,7 @@
   } else {
     try {
       var last = lasKod(kod);
-      if (last.typ === "omgang") arrangorslage(kod); else deltagarlage(last.data);
+      if (last.typ === "omgang") arrangorslage(kod); else deltagarlage(styrOm(last.data));
     } catch (e) { document.getElementById("trasig").classList.remove("dold"); }
   }
   window.addEventListener("hashchange", function () { location.reload(); });
