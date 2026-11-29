@@ -48,6 +48,7 @@
     border: 3px solid var(--guld);
   }
   .kort h2 { margin: 0 0 8px; font-size: 1.25rem; color: var(--morkrod); }
+  .kort h3 { margin: 18px 0 4px; font-size: 1.05rem; color: var(--morkrod); }
   .kort p { margin: 0 0 12px; line-height: 1.45; }
   label { display: block; font-weight: bold; margin: 14px 0 4px; }
   .hjalp { font-size: .9rem; opacity: .8; margin: 0 0 6px; }
@@ -75,13 +76,39 @@
   }
   button:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--morkrod); }
   button:disabled { opacity: .5; cursor: default; }
-  button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px solid var(--guld); outline-offset: 2px; }
+  button:focus-visible, textarea:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--guld); outline-offset: 2px; }
   button.liten { padding: 8px 14px; font-size: .9rem; background: var(--gron); box-shadow: 0 3px 0 var(--morkgron); white-space: nowrap; }
+  button.diskret { padding: 6px 12px; font-size: .85rem; font-weight: normal; background: transparent; color: var(--morkrod); box-shadow: none; text-decoration: underline; }
   .fel { color: var(--rod); font-weight: bold; margin-top: 12px; min-height: 1.2em; }
   .lankrad { display: flex; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid #e3d8ba; }
   .lankrad strong { flex: 0 0 28%; overflow-wrap: anywhere; }
   .lankrad input { flex: 1 1 auto; min-width: 0; font-size: .8rem; font-family: ui-monospace, Menlo, monospace; padding: 8px; }
   .dold { display: none !important; }
+
+  #omgangar { margin-top: 20px; display: flex; flex-direction: column; gap: 14px; }
+  .omgangsrubrik { color: var(--gradde); font-size: 1.3rem; margin: 10px 0 0; text-align: left; }
+  details.kort { padding: 0; }
+  details.kort > summary {
+    cursor: pointer; padding: 14px 20px; font-weight: bold; color: var(--morkrod); list-style: none;
+  }
+  details.kort > summary::-webkit-details-marker { display: none; }
+  details.kort > summary::before { content: "▸ "; }
+  details.kort[open] > summary::before { content: "▾ "; }
+  details.kort > summary small { font-weight: normal; color: var(--text); opacity: .75; }
+  .omgangskropp { padding: 0 20px 20px; }
+  .kod { font-family: ui-monospace, Menlo, monospace; letter-spacing: .08em; }
+  .bricka { display: inline-block; background: var(--gron); color: #fff; border-radius: 999px; padding: 1px 9px; font-size: .8rem; margin-left: 6px; vertical-align: 1px; }
+  ul.kontroll { list-style: none; padding: 10px 12px; margin: 0 0 4px; background: #eef5ee; border-radius: 10px; }
+  ul.kontroll.brist { background: #fbe9e9; }
+  ul.kontroll li { padding: 2px 0; }
+  ul.kontroll li::before { content: "✓ "; color: var(--gron); font-weight: bold; }
+  ul.kontroll li.nej::before { content: "✗ "; color: var(--rod); }
+  ul.kontroll li.info { font-size: .9rem; opacity: .8; padding-top: 6px; }
+  ul.kontroll li.info::before { content: ""; }
+  table.facit { width: 100%; border-collapse: collapse; margin: 8px 0 4px; }
+  table.facit th, table.facit td { text-align: left; padding: 6px 4px; border-top: 1px solid #e3d8ba; }
+  table.facit td.pil { width: 1.5em; text-align: center; opacity: .6; }
+  .knapprad { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
 
   .hjulyta { position: relative; width: min(92vw, 480px); aspect-ratio: 1; margin: 8px auto 20px; }
   #hjul { width: 100%; height: 100%; display: block; filter: drop-shadow(0 12px 24px rgba(0,0,0,.45)); }
@@ -111,29 +138,30 @@
   <h1>Löwing <span>Secret Santa</span></h1>
   <p class="under" id="under">Julklappslottning för släkten</p>
 
-  <!-- Arrangörsläge: visas när länken saknar kod -->
-  <section id="arrangor" class="kort dold">
-    <h2>Gör lottningen</h2>
-    <p>Skriv in alla som är med. Sidan lottar så att ingen får sig själv, och ger en personlig länk per person. Skicka varje länk enskilt till rätt person. Du ser inte vem som fick vem.</p>
+  <!-- Arrangörsläge: visas när länken saknar kod, eller har en kontrollänk -->
+  <section id="arrangor" class="dold">
+    <div class="kort">
+      <h2>Gör lottningen</h2>
+      <p>Skriv in alla som är med. Sidan lottar så att ingen får sig själv, och ger en personlig länk per person. Skicka varje länk enskilt till rätt person. Vem som fick vem visas bara om du själv ber om det.</p>
 
-    <label for="namn">Namn, ett per rad</label>
-    <textarea id="namn" placeholder="Anna&#10;Erik&#10;Karin&#10;Olle"></textarea>
+      <label for="namn">Namn, ett per rad</label>
+      <textarea id="namn" placeholder="Anna&#10;Erik&#10;Karin&#10;Olle"></textarea>
 
-    <label for="par">Par som inte ska få varandra (frivilligt)</label>
-    <p class="hjalp">Ett par per rad, med plus emellan. Till exempel: Anna + Erik</p>
-    <textarea id="par" class="liten" placeholder="Anna + Erik"></textarea>
+      <label for="par">Par som inte ska få varandra (frivilligt)</label>
+      <p class="hjalp">Ett par per rad, med plus emellan. Samma namn får stå på flera rader. Till exempel: Anna + Erik</p>
+      <textarea id="par" class="liten" placeholder="Anna + Erik"></textarea>
 
-    <div class="fel" id="fel" role="alert"></div>
-    <p style="margin-top:12px"><button id="lotta" type="button">Lotta och skapa länkar</button></p>
+      <div class="fel" id="fel" role="alert"></div>
+      <p style="margin-top:12px"><button id="lotta" type="button">Lotta och skapa länkar</button></p>
+    </div>
 
-    <div id="lankar" class="dold">
-      <h2 style="margin-top:20px">Personliga länkar</h2>
-      <p class="hjalp">Länkarna hör ihop som en omgång. Lottar du om måste alla få nya länkar.</p>
-      <div id="lanklista"></div>
+    <div id="sparade" class="dold">
+      <h2 class="omgangsrubrik">Dina lottningar</h2>
+      <div id="omgangar"></div>
     </div>
   </section>
 
-  <!-- Deltagarläge: visas när länken har en kod -->
+  <!-- Deltagarläge: visas när länken har en personlig kod -->
   <section id="deltagare" class="dold">
     <p class="halsning" id="halsning"></p>
     <div class="hjulyta">
@@ -153,16 +181,17 @@
     <p>Den verkar vara avklippt eller ändrad. Be den som skickade den att skicka hela länken igen.</p>
   </section>
 </main>
-<footer>Löwing Secret Santa</footer>
+<footer id="fot">Löwing Secret Santa</footer>
 
 <script>
 (function () {
   "use strict";
 
   // ---------- Kod i länken ----------
-  // Länken bär: vem du är, alla namn och vem du fick. Innehållet är förvrängt
-  // så att det inte går att läsa med blotta ögat. Det är inget lås: den som
-  // öppnar någon annans länk ser den personens lott.
+  // Lottningen sparas inte på någon server. En personlig länk bär: alla namn,
+  // vem du är, vem du fick och omgångens kod. En kontrollänk bär hela
+  // omgången. Innehållet är förvrängt så att det inte går att läsa med
+  // blotta ögat. Det är inget lås.
   var NYCKEL = "tomtegrot-2026-lowing";
 
   function forvrang(bytes) {
@@ -178,7 +207,7 @@
     for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
     return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   }
-  function packaUpp(kod) {
+  function lasKod(kod) {
     var b64 = kod.replace(/-/g, "+").replace(/_/g, "/");
     while (b64.length % 4) b64 += "=";
     var s = atob(b64);
@@ -186,21 +215,36 @@
     for (var i = 0; i < s.length; i++) bytes[i] = s.charCodeAt(i);
     var obj = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(forvrang(bytes)));
     if (!obj || !Array.isArray(obj.n) || obj.n.length < 3) throw new Error("namn");
-    if (!Number.isInteger(obj.m) || !Number.isInteger(obj.t)) throw new Error("index");
-    if (obj.m < 0 || obj.t < 0 || obj.m >= obj.n.length || obj.t >= obj.n.length || obj.m === obj.t) throw new Error("index");
-    return obj;
+    if (obj.n.some(function (x) { return typeof x !== "string" || !x; })) throw new Error("namn");
+    var antal = obj.n.length;
+    var giltigt = function (x) { return Number.isInteger(x) && x >= 0 && x < antal; };
+    if (obj.r !== undefined && typeof obj.r !== "string") throw new Error("omgång");
+
+    if (obj.a === 1) {
+      if (!Array.isArray(obj.p) || obj.p.length !== antal || !obj.p.every(giltigt)) throw new Error("lottning");
+      if (!Array.isArray(obj.f) || !obj.f.every(function (par) {
+        return Array.isArray(par) && par.length === 2 && giltigt(par[0]) && giltigt(par[1]);
+      })) throw new Error("par");
+      return { typ: "omgang", omg: obj };
+    }
+    if (!giltigt(obj.m) || !giltigt(obj.t) || obj.m === obj.t) throw new Error("index");
+    return { typ: "deltagare", data: obj };
   }
 
   // ---------- Lottning ----------
   function slumptal(n) {
     // Jämnt fördelat heltal 0..n-1 ur webbläsarens slumpkälla
-    var gräns = Math.floor(4294967296 / n) * n, x;
+    var grans = Math.floor(4294967296 / n) * n, x;
     var buf = new Uint32Array(1);
-    do { crypto.getRandomValues(buf); x = buf[0]; } while (x >= gräns);
+    do { crypto.getRandomValues(buf); x = buf[0]; } while (x >= grans);
     return x % n;
   }
+  function forbjudenMangd(f) {
+    var m = new Set();
+    f.forEach(function (par) { m.add(par[0] + ">" + par[1]); m.add(par[1] + ">" + par[0]); });
+    return m;
+  }
   function lotta(antal, forbjudna) {
-    // forbjudna: mängd av "a>b" där a inte får ge till b
     for (var forsok = 0; forsok < 50000; forsok++) {
       var p = [];
       for (var i = 0; i < antal; i++) p.push(i);
@@ -215,20 +259,195 @@
     }
     return null;
   }
-  window.__santa = { packa: packa, packaUpp: packaUpp, lotta: lotta };
+  function omgangskod() {
+    var tecken = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", s = "";
+    for (var i = 0; i < 4; i++) s += tecken[slumptal(tecken.length)];
+    return s;
+  }
+
+  // Kontrollerar en omgång från grunden, oberoende av hur den lottades
+  function kontrollera(omg) {
+    var antal = omg.n.length, p = omg.p;
+    var fick = new Array(antal).fill(0);
+    p.forEach(function (t) { fick[t]++; });
+    var allaEn = fick.every(function (x) { return x === 1; });
+    var sjalv = p.filter(function (t, g) { return t === g; }).length;
+    var forb = forbjudenMangd(omg.f);
+    var parBrott = p.filter(function (t, g) { return forb.has(g + ">" + t); }).length;
+    return [
+      { ok: allaEn, text: allaEn ? "Alla " + antal + " ger och får precis en julklapp" : "Någon får fler än en julklapp, och någon ingen" },
+      { ok: sjalv === 0, text: sjalv === 0 ? "Ingen fick sig själv" : sjalv + " fick sig själv" },
+      { ok: parBrott === 0, text: omg.f.length === 0 ? "Inga par angavs" :
+          parBrott === 0 ? "Ingen av de " + omg.f.length + " paren fick varandra" : parBrott + " fick någon de inte skulle få" }
+    ];
+  }
+
+  // ---------- Sparade omgångar (i den här webbläsaren) ----------
+  var LAGER = "lowing-secret-santa-omgangar";
+  function lasLager() {
+    try {
+      var x = JSON.parse(localStorage.getItem(LAGER) || "[]");
+      return Array.isArray(x) ? x.filter(function (k) { return typeof k === "string"; }) : [];
+    } catch (e) { return []; }
+  }
+  function sparaLager(lista) {
+    try { localStorage.setItem(LAGER, JSON.stringify(lista)); return true; } catch (e) { return false; }
+  }
+
+  window.__santa = { packa: packa, lasKod: lasKod, lotta: lotta, kontrollera: kontrollera, LAGER: LAGER };
 
   function rader(text) {
     return text.split(/\n/).map(function (r) { return r.trim().replace(/\s+/g, " "); }).filter(Boolean);
   }
+  function bas() { return location.href.split("#")[0]; }
+  function nytt(tag, klass, text) {
+    var e = document.createElement(tag);
+    if (klass) e.className = klass;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  function kopieraKnapp(falt) {
+    var knapp = nytt("button", "liten", "Kopiera");
+    knapp.type = "button";
+    knapp.addEventListener("click", function () {
+      var klart = function () { knapp.textContent = "Kopierad"; setTimeout(function () { knapp.textContent = "Kopiera"; }, 1500); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(falt.value).then(klart, function () { falt.focus(); falt.select(); });
+      } else { falt.focus(); falt.select(); try { document.execCommand("copy"); klart(); } catch (e) {} }
+    });
+    return knapp;
+  }
+  function lankrad(etikett, lank) {
+    var rad = nytt("div", "lankrad");
+    var falt = nytt("input"); falt.type = "text"; falt.readOnly = true; falt.value = lank;
+    falt.setAttribute("aria-label", "Länk: " + etikett);
+    falt.addEventListener("focus", function () { falt.select(); });
+    rad.appendChild(nytt("strong", "", etikett)); rad.appendChild(falt); rad.appendChild(kopieraKnapp(falt));
+    return rad;
+  }
+  function datumtext(iso) {
+    var d = new Date(iso);
+    if (isNaN(d)) return "";
+    return d.toLocaleString("sv-SE", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  }
 
-  function arrangorslage() {
+  function arrangorslage(oppna) {
     var el = function (id) { return document.getElementById(id); };
     el("arrangor").classList.remove("dold");
+
+    function ritaOmgangar(oppenKod) {
+      var koder = lasLager(), lista = el("omgangar");
+      lista.textContent = "";
+      var omgangar = [];
+      koder.forEach(function (k) {
+        try { var x = lasKod(k); if (x.typ === "omgang") omgangar.push({ kod: k, omg: x.omg }); } catch (e) {}
+      });
+      el("sparade").classList.toggle("dold", omgangar.length === 0);
+      if (omgangar.length > 1) {
+        lista.appendChild(nytt("p", "hjalp", "Bara en omgång ska skickas ut. Omgångens kod syns på hjulet för var och en, så det går att se om någon har en länk från fel omgång."))
+          .style.cssText = "color:var(--gradde);text-align:left;opacity:.9;margin:0";
+      }
+      // Nyast först
+      for (var i = omgangar.length - 1; i >= 0; i--) {
+        lista.appendChild(omgangskort(omgangar[i].kod, omgangar[i].omg, i === omgangar.length - 1, oppenKod));
+      }
+    }
+
+    function omgangskort(kod, omg, senaste, oppenKod) {
+      var kort = nytt("details", "kort");
+      kort.open = oppenKod ? oppenKod === kod : senaste;
+      var sum = nytt("summary");
+      sum.appendChild(document.createTextNode("Omgång "));
+      sum.appendChild(nytt("span", "kod", omg.r || "?"));
+      if (senaste) sum.appendChild(nytt("span", "bricka", "senaste"));
+      sum.appendChild(document.createTextNode(" "));
+      sum.appendChild(nytt("small", "", [datumtext(omg.d), omg.n.length + " personer"].filter(Boolean).join(", ")));
+      kort.appendChild(sum);
+
+      var kropp = nytt("div", "omgangskropp");
+      kort.appendChild(kropp);
+
+      // Kontroll
+      kropp.appendChild(nytt("h3", "", "Kontroll"));
+      var rader = kontrollera(omg);
+      var ul = nytt("ul", "kontroll" + (rader.every(function (r) { return r.ok; }) ? "" : " brist"));
+      rader.forEach(function (r) { ul.appendChild(nytt("li", r.ok ? "" : "nej", r.text)); });
+      if (omg.f.length) {
+        ul.appendChild(nytt("li", "info", "Par: " + omg.f.map(function (par) { return omg.n[par[0]] + " + " + omg.n[par[1]]; }).join(", ")));
+      }
+      kropp.appendChild(ul);
+
+      // Facit, bara på begäran
+      var facitYta = nytt("div");
+      var facitKnapp = nytt("button", "diskret", "Visa vem som fick vem");
+      facitKnapp.type = "button";
+      facitKnapp.addEventListener("click", function () {
+        if (facitYta.firstChild) { facitYta.textContent = ""; facitKnapp.textContent = "Visa vem som fick vem"; return; }
+        var tabell = nytt("table", "facit");
+        var huvud = nytt("tr");
+        huvud.appendChild(nytt("th", "", "Ger till")); huvud.appendChild(nytt("th")); huvud.appendChild(nytt("th", "", "Får"));
+        tabell.appendChild(huvud);
+        omg.n.forEach(function (n, g) {
+          var tr = nytt("tr");
+          tr.appendChild(nytt("td", "", n)); tr.appendChild(nytt("td", "pil", "→")); tr.appendChild(nytt("td", "", omg.n[omg.p[g]]));
+          tabell.appendChild(tr);
+        });
+        facitYta.appendChild(tabell);
+        facitKnapp.textContent = "Dölj";
+      });
+      var kn = nytt("div", "knapprad"); kn.appendChild(facitKnapp);
+      kropp.appendChild(kn);
+      kropp.appendChild(facitYta);
+
+      // Personliga länkar
+      kropp.appendChild(nytt("h3", "", "Personliga länkar"));
+      kropp.appendChild(nytt("p", "hjalp", "Skicka varje länk enskilt till rätt person."));
+      omg.n.forEach(function (n, m) {
+        kropp.appendChild(lankrad(n, bas() + "#" + packa({ n: omg.n, m: m, t: omg.p[m], r: omg.r })));
+      });
+
+      // Kontrollänk
+      kropp.appendChild(nytt("h3", "", "Din kontrollänk"));
+      kropp.appendChild(nytt("p", "hjalp", "Omgången sparas i den här webbläsaren. Spara också den här länken, till exempel i ett mejl till dig själv: den tar fram omgången med alla länkar på vilken dator eller telefon som helst. Ge den inte till någon annan, den visar hela lottningen."));
+      kropp.appendChild(lankrad("Kontroll", bas() + "#" + kod));
+
+      // Ta bort
+      var ta = nytt("button", "diskret", "Ta bort omgången från den här webbläsaren");
+      ta.type = "button";
+      ta.addEventListener("click", function () {
+        if (!confirm("Ta bort omgång " + (omg.r || "") + " från den här webbläsaren? Länkar som redan är skickade fortsätter att fungera, och kontrollänken tar fram omgången igen.")) return;
+        sparaLager(lasLager().filter(function (k) { return k !== kod; }));
+        if (location.hash.replace(/^#/, "") === kod) history.replaceState(null, "", bas());
+        ritaOmgangar();
+      });
+      var kn2 = nytt("div", "knapprad"); kn2.appendChild(ta);
+      kropp.appendChild(kn2);
+      return kort;
+    }
+
+    // En kontrollänk som öppnas sparas i den här webbläsaren
+    if (oppna) {
+      var lager = lasLager();
+      if (lager.indexOf(oppna) === -1) { lager.push(oppna); sparaLager(lager); }
+    }
+    ritaOmgangar(oppna);
+    if (oppna) el("sparade").scrollIntoView();
+
+    // Fyll i namn och par från senaste omgången, så att det går lätt att lotta om
+    var senasteKoder = lasLager();
+    for (var s = senasteKoder.length - 1; s >= 0; s--) {
+      try {
+        var sen = lasKod(senasteKoder[s]);
+        if (sen.typ !== "omgang") continue;
+        el("namn").value = sen.omg.n.join("\n");
+        el("par").value = sen.omg.f.map(function (par) { return sen.omg.n[par[0]] + " + " + sen.omg.n[par[1]]; }).join("\n");
+        break;
+      } catch (e) {}
+    }
 
     el("lotta").addEventListener("click", function () {
       var fel = el("fel");
       fel.textContent = "";
-      el("lankar").classList.add("dold");
 
       var namn = rader(el("namn").value);
       if (namn.length < 3) { fel.textContent = "Det behövs minst tre namn."; return; }
@@ -239,7 +458,7 @@
         index[nyckel] = i;
       }
 
-      var forbjudna = new Set();
+      var f = [], sett = {};
       var parrader = rader(el("par").value);
       for (var r = 0; r < parrader.length; r++) {
         var delar = parrader[r].split(/\s*(?:\+|&|,|\boch\b)\s*/i).filter(Boolean);
@@ -249,34 +468,30 @@
           fel.textContent = "Hittar inte " + (a === undefined ? delar[0] : delar[1]) + " bland namnen. Stava likadant som i listan.";
           return;
         }
-        forbjudna.add(a + ">" + b);
-        forbjudna.add(b + ">" + a);
+        if (a === b) { fel.textContent = "Raden \"" + parrader[r] + "\" har samma namn två gånger."; return; }
+        var parNyckel = Math.min(a, b) + "-" + Math.max(a, b);
+        if (!sett[parNyckel]) { sett[parNyckel] = 1; f.push([a, b]); }
       }
 
-      var p = lotta(namn.length, forbjudna);
+      var p = lotta(namn.length, forbjudenMangd(f));
       if (!p) { fel.textContent = "Det går inte att lotta med de här paren. Ta bort något par eller lägg till fler namn."; return; }
 
-      var bas = location.href.split("#")[0];
-      var lista = el("lanklista");
-      lista.textContent = "";
-      namn.forEach(function (n, m) {
-        var lank = bas + "#" + packa({ n: namn, m: m, t: p[m] });
-        var rad = document.createElement("div"); rad.className = "lankrad";
-        var vem = document.createElement("strong"); vem.textContent = n;
-        var falt = document.createElement("input"); falt.type = "text"; falt.readOnly = true; falt.value = lank;
-        falt.setAttribute("aria-label", "Länk till " + n);
-        falt.addEventListener("focus", function () { falt.select(); });
-        var knapp = document.createElement("button"); knapp.type = "button"; knapp.className = "liten"; knapp.textContent = "Kopiera";
-        knapp.addEventListener("click", function () {
-          var klart = function () { knapp.textContent = "Kopierad"; setTimeout(function () { knapp.textContent = "Kopiera"; }, 1500); };
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(lank).then(klart, function () { falt.focus(); falt.select(); });
-          } else { falt.focus(); falt.select(); try { document.execCommand("copy"); klart(); } catch (e) {} }
-        });
-        rad.appendChild(vem); rad.appendChild(falt); rad.appendChild(knapp);
-        lista.appendChild(rad);
-      });
-      el("lankar").classList.remove("dold");
+      var tidigare = lasLager();
+      if (tidigare.length && !confirm("Du har redan en lottning. En ny lottning ger nya länkar till alla. Har du redan skickat länkar ska du inte lotta om, om du inte skickar de nya till alla. Lotta en ny omgång?")) return;
+
+      var omg = { a: 1, r: omgangskod(), d: new Date().toISOString(), n: namn, p: p, f: f };
+      var kod = packa(omg);
+      tidigare.push(kod);
+      if (!sparaLager(tidigare)) {
+        fel.textContent = "Webbläsaren lät inte sidan spara omgången. Spara kontrollänken nedan, annars försvinner länkarna när du stänger sidan.";
+        // Visa ändå omgången, utan att den är sparad
+        el("sparade").classList.remove("dold");
+        el("omgangar").textContent = "";
+        el("omgangar").appendChild(omgangskort(kod, omg, true, kod));
+        return;
+      }
+      ritaOmgangar(kod);
+      el("sparade").scrollIntoView({ behavior: "smooth" });
     });
   }
 
@@ -286,6 +501,7 @@
     el("deltagare").classList.remove("dold");
     el("under").textContent = "Snurra och se vem du ska ge en julklapp";
     el("halsning").textContent = "Hej " + data.n[data.m] + "!";
+    if (data.r) el("fot").textContent = "Löwing Secret Santa, omgång " + data.r;
 
     // Alla utom du själv står på hjulet
     var falt = [], malfalt = 0;
@@ -401,10 +617,12 @@
   // ---------- Start ----------
   var kod = location.hash.replace(/^#/, "");
   if (!kod) {
-    arrangorslage();
+    arrangorslage(null);
   } else {
-    try { deltagarlage(packaUpp(kod)); }
-    catch (e) { document.getElementById("trasig").classList.remove("dold"); }
+    try {
+      var last = lasKod(kod);
+      if (last.typ === "omgang") arrangorslage(kod); else deltagarlage(last.data);
+    } catch (e) { document.getElementById("trasig").classList.remove("dold"); }
   }
   window.addEventListener("hashchange", function () { location.reload(); });
   sno();
