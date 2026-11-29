@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Löwing Secret Santa</title>
+<style>
+  :root {
+    --rod: #b3202a;
+    --morkrod: #7d121b;
+    --gron: #1f6b45;
+    --morkgron: #0f3d2a;
+    --gradde: #fbf5e6;
+    --guld: #e2b54a;
+    --text: #2a1a12;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--gradde);
+    background: radial-gradient(ellipse at top, #1b5a3c 0%, var(--morkgron) 55%, #08241a 100%) fixed;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 16px 48px;
+    overflow-x: hidden;
+  }
+  #sno { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  main { position: relative; z-index: 1; width: 100%; max-width: 560px; text-align: center; }
+  h1 {
+    font-size: clamp(2rem, 8vw, 3.2rem);
+    margin: 8px 0 4px;
+    letter-spacing: 0.02em;
+    color: var(--gradde);
+    text-shadow: 0 2px 0 var(--morkrod), 0 4px 18px rgba(0,0,0,.45);
+  }
+  h1 span { color: var(--guld); }
+  .under { margin: 0 0 20px; font-style: italic; opacity: .9; }
+  .kort {
+    background: var(--gradde);
+    color: var(--text);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    text-align: left;
+    border: 3px solid var(--guld);
+  }
+  .kort h2 { margin: 0 0 8px; font-size: 1.25rem; color: var(--morkrod); }
+  .kort p { margin: 0 0 12px; line-height: 1.45; }
+  label { display: block; font-weight: bold; margin: 14px 0 4px; }
+  .hjalp { font-size: .9rem; opacity: .8; margin: 0 0 6px; }
+  textarea, input[type=text] {
+    width: 100%;
+    font: inherit;
+    padding: 10px;
+    border: 2px solid #cdbf9c;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--text);
+  }
+  textarea { min-height: 150px; resize: vertical; }
+  textarea.liten { min-height: 80px; }
+  button {
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    border: 0;
+    border-radius: 999px;
+    padding: 12px 22px;
+    background: var(--rod);
+    color: #fff;
+    box-shadow: 0 4px 0 var(--morkrod);
+  }
+  button:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--morkrod); }
+  button:disabled { opacity: .5; cursor: default; }
+  button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px solid var(--guld); outline-offset: 2px; }
+  button.liten { padding: 8px 14px; font-size: .9rem; background: var(--gron); box-shadow: 0 3px 0 var(--morkgron); white-space: nowrap; }
+  .fel { color: var(--rod); font-weight: bold; margin-top: 12px; min-height: 1.2em; }
+  .lankrad { display: flex; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid #e3d8ba; }
+  .lankrad strong { flex: 0 0 28%; overflow-wrap: anywhere; }
+  .lankrad input { flex: 1 1 auto; min-width: 0; font-size: .8rem; font-family: ui-monospace, Menlo, monospace; padding: 8px; }
+  .dold { display: none !important; }
+
+  .hjulyta { position: relative; width: min(92vw, 480px); aspect-ratio: 1; margin: 8px auto 20px; }
+  #hjul { width: 100%; height: 100%; display: block; filter: drop-shadow(0 12px 24px rgba(0,0,0,.45)); }
+  .pil {
+    position: absolute; left: 50%; top: -6px; transform: translateX(-50%);
+    width: 0; height: 0;
+    border-left: 16px solid transparent; border-right: 16px solid transparent;
+    border-top: 34px solid var(--guld);
+    filter: drop-shadow(0 3px 2px rgba(0,0,0,.5));
+    z-index: 2;
+  }
+  .halsning { font-size: 1.3rem; margin: 0 0 6px; }
+  #snurra { font-size: 1.2rem; padding: 14px 34px; }
+  #resultat {
+    margin-top: 20px; text-align: center;
+    animation: in .6s ease-out;
+  }
+  #resultat .namn { display: block; font-size: clamp(2rem, 9vw, 3rem); color: var(--rod); font-weight: bold; margin: 6px 0; overflow-wrap: anywhere; }
+  #resultat p { text-align: center; }
+  @keyframes in { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
+  footer { margin-top: 28px; font-size: .85rem; opacity: .7; position: relative; z-index: 1; }
+</style>
+</head>
+<body>
+<canvas id="sno" aria-hidden="true"></canvas>
+<main>
+  <h1>Löwing <span>Secret Santa</span></h1>
+  <p class="under" id="under">Julklappslottning för släkten</p>
+
+  <!-- Arrangörsläge: visas när länken saknar kod -->
+  <section id="arrangor" class="kort dold">
+    <h2>Gör lottningen</h2>
+    <p>Skriv in alla som är med. Sidan lottar så att ingen får sig själv, och ger en personlig länk per person. Skicka varje länk enskilt till rätt person. Du ser inte vem som fick vem.</p>
+
+    <label for="namn">Namn, ett per rad</label>
+    <textarea id="namn" placeholder="Anna&#10;Erik&#10;Karin&#10;Olle"></textarea>
+
+    <label for="par">Par som inte ska få varandra (frivilligt)</label>
+    <p class="hjalp">Ett par per rad, med plus emellan. Till exempel: Anna + Erik</p>
+    <textarea id="par" class="liten" placeholder="Anna + Erik"></textarea>
+
+    <div class="fel" id="fel" role="alert"></div>
+    <p style="margin-top:12px"><button id="lotta" type="button">Lotta och skapa länkar</button></p>
+
+    <div id="lankar" class="dold">
+      <h2 style="margin-top:20px">Personliga länkar</h2>
+      <p class="hjalp">Länkarna hör ihop som en omgång. Lottar du om måste alla få nya länkar.</p>
+      <div id="lanklista"></div>
+    </div>
+  </section>
+
+  <!-- Deltagarläge: visas när länken har en kod -->
+  <section id="deltagare" class="dold">
+    <p class="halsning" id="halsning"></p>
+    <div class="hjulyta">
+      <div class="pil" aria-hidden="true"></div>
+      <canvas id="hjul" role="img" aria-label="Lyckohjul med släktens namn"></canvas>
+    </div>
+    <button id="snurra" type="button">Snurra hjulet</button>
+    <div id="resultat" class="kort dold" aria-live="polite">
+      <p>Du ska köpa julklapp till</p>
+      <span class="namn" id="mottagare"></span>
+      <p>Håll det hemligt. God jul!</p>
+    </div>
+  </section>
+
+  <section id="trasig" class="kort dold">
+    <h2>Länken gick inte att läsa</h2>
+    <p>Den verkar vara avklippt eller ändrad. Be den som skickade den att skicka hela länken igen.</p>
+  </section>
+</main>
+<footer>Löwing Secret Santa</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---------- Kod i länken ----------
+  // Länken bär: vem du är, alla namn och vem du fick. Innehållet är förvrängt
+  // så att det inte går att läsa med blotta ögat. Det är inget lås: den som
+  // öppnar någon annans länk ser den personens lott.
+  var NYCKEL = "tomtegrot-2026-lowing";
+
+  function forvrang(bytes) {
+    var ut = new Uint8Array(bytes.length);
+    for (var i = 0; i < bytes.length; i++) {
+      ut[i] = bytes[i] ^ NYCKEL.charCodeAt(i % NYCKEL.length) ^ ((i * 31 + 7) & 255);
+    }
+    return ut;
+  }
+  function packa(obj) {
+    var bytes = forvrang(new TextEncoder().encode(JSON.stringify(obj)));
+    var s = "";
+    for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+    return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function packaUpp(kod) {
+    var b64 = kod.replace(/-/g, "+").replace(/_/g, "/");
+    while (b64.length % 4) b64 += "=";
+    var s = atob(b64);
+    var bytes = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) bytes[i] = s.charCodeAt(i);
+    var obj = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(forvrang(bytes)));
+    if (!obj || !Array.isArray(obj.n) || obj.n.length < 3) throw new Error("namn");
+    if (!Number.isInteger(obj.m) || !Number.isInteger(obj.t)) throw new Error("index");
+    if (obj.m < 0 || obj.t < 0 || obj.m >= obj.n.length || obj.t >= obj.n.length || obj.m === obj.t) throw new Error("index");
+    return obj;
+  }
+
+  // ---------- Lottning ----------
+  function slumptal(n) {
+    // Jämnt fördelat heltal 0..n-1 ur webbläsarens slumpkälla
+    var gräns = Math.floor(4294967296 / n) * n, x;
+    var buf = new Uint32Array(1);
+    do { crypto.getRandomValues(buf); x = buf[0]; } while (x >= gräns);
+    return x % n;
+  }
+  function lotta(antal, forbjudna) {
+    // forbjudna: mängd av "a>b" där a inte får ge till b
+    for (var forsok = 0; forsok < 50000; forsok++) {
+      var p = [];
+      for (var i = 0; i < antal; i++) p.push(i);
+      for (var j = antal - 1; j > 0; j--) {
+        var k = slumptal(j + 1), tmp = p[j]; p[j] = p[k]; p[k] = tmp;
+      }
+      var ok = true;
+      for (var g = 0; g < antal; g++) {
+        if (p[g] === g || forbjudna.has(g + ">" + p[g])) { ok = false; break; }
+      }
+      if (ok) return p;
+    }
+    return null;
+  }
+  window.__santa = { packa: packa, packaUpp: packaUpp, lotta: lotta };
+
+  function rader(text) {
+    return text.split(/\n/).map(function (r) { return r.trim().replace(/\s+/g, " "); }).filter(Boolean);
+  }
+
+  function arrangorslage() {
+    var el = function (id) { return document.getElementById(id); };
+    el("arrangor").classList.remove("dold");
+
+    el("lotta").addEventListener("click", function () {
+      var fel = el("fel");
+      fel.textContent = "";
+      el("lankar").classList.add("dold");
+
+      var namn = rader(el("namn").value);
+      if (namn.length < 3) { fel.textContent = "Det behövs minst tre namn."; return; }
+      var index = {};
+      for (var i = 0; i < namn.length; i++) {
+        var nyckel = namn[i].toLocaleLowerCase("sv");
+        if (nyckel in index) { fel.textContent = "Namnet " + namn[i] + " står två gånger. Lägg till en bokstav så att de går att skilja åt."; return; }
+        index[nyckel] = i;
+      }
+
+      var forbjudna = new Set();
+      var parrader = rader(el("par").value);
+      for (var r = 0; r < parrader.length; r++) {
+        var delar = parrader[r].split(/\s*(?:\+|&|,|\boch\b)\s*/i).filter(Boolean);
+        if (delar.length !== 2) { fel.textContent = "Raden \"" + parrader[r] + "\" ska ha två namn med plus emellan."; return; }
+        var a = index[delar[0].toLocaleLowerCase("sv")], b = index[delar[1].toLocaleLowerCase("sv")];
+        if (a === undefined || b === undefined) {
+          fel.textContent = "Hittar inte " + (a === undefined ? delar[0] : delar[1]) + " bland namnen. Stava likadant som i listan.";
+          return;
+        }
+        forbjudna.add(a + ">" + b);
+        forbjudna.add(b + ">" + a);
+      }
+
+      var p = lotta(namn.length, forbjudna);
+      if (!p) { fel.textContent = "Det går inte att lotta med de här paren. Ta bort något par eller lägg till fler namn."; return; }
+
+      var bas = location.href.split("#")[0];
+      var lista = el("lanklista");
+      lista.textContent = "";
+      namn.forEach(function (n, m) {
+        var lank = bas + "#" + packa({ n: namn, m: m, t: p[m] });
+        var rad = document.createElement("div"); rad.className = "lankrad";
+        var vem = document.createElement("strong"); vem.textContent = n;
+        var falt = document.createElement("input"); falt.type = "text"; falt.readOnly = true; falt.value = lank;
+        falt.setAttribute("aria-label", "Länk till " + n);
+        falt.addEventListener("focus", function () { falt.select(); });
+        var knapp = document.createElement("button"); knapp.type = "button"; knapp.className = "liten"; knapp.textContent = "Kopiera";
+        knapp.addEventListener("click", function () {
+          var klart = function () { knapp.textContent = "Kopierad"; setTimeout(function () { knapp.textContent = "Kopiera"; }, 1500); };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(lank).then(klart, function () { falt.focus(); falt.select(); });
+          } else { falt.focus(); falt.select(); try { document.execCommand("copy"); klart(); } catch (e) {} }
+        });
+        rad.appendChild(vem); rad.appendChild(falt); rad.appendChild(knapp);
+        lista.appendChild(rad);
+      });
+      el("lankar").classList.remove("dold");
+    });
+  }
+
+  // ---------- Hjulet ----------
+  function deltagarlage(data) {
+    var el = function (id) { return document.getElementById(id); };
+    el("deltagare").classList.remove("dold");
+    el("under").textContent = "Snurra och se vem du ska ge en julklapp";
+    el("halsning").textContent = "Hej " + data.n[data.m] + "!";
+
+    // Alla utom du själv står på hjulet
+    var falt = [], malfalt = 0;
+    data.n.forEach(function (n, i) {
+      if (i === data.m) return;
+      if (i === data.t) malfalt = falt.length;
+      falt.push(n);
+    });
+
+    var canvas = el("hjul"), ctx = canvas.getContext("2d");
+    var farger = ["#b3202a", "#fbf5e6", "#1f6b45", "#e2b54a"];
+    var textfarg = ["#ffffff", "#7d121b", "#ffffff", "#3a2408"];
+    var vinkel = 0, steg = 2 * Math.PI / falt.length;
+
+    function farg(i) {
+      // Undvik att första och sista fältet får samma färg
+      var k = i % farger.length;
+      if (i === falt.length - 1 && k === 0 && falt.length > 1) k = 2;
+      return k;
+    }
+    function rita() {
+      var sida = canvas.clientWidth, dpr = window.devicePixelRatio || 1;
+      if (canvas.width !== Math.round(sida * dpr)) { canvas.width = canvas.height = Math.round(sida * dpr); }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, sida, sida);
+      var c = sida / 2, r = c - 8;
+      ctx.save(); ctx.translate(c, c);
+      for (var i = 0; i < falt.length; i++) {
+        var a0 = vinkel + i * steg, a1 = a0 + steg, k = farg(i);
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, r, a0, a1); ctx.closePath();
+        ctx.fillStyle = farger[k]; ctx.fill();
+        ctx.strokeStyle = "rgba(0,0,0,.25)"; ctx.lineWidth = 1; ctx.stroke();
+
+        ctx.save(); ctx.rotate(a0 + steg / 2);
+        var storlek = Math.max(11, Math.min(sida / 16, (r * steg) / 2.2));
+        ctx.font = "bold " + storlek + "px Georgia, serif";
+        ctx.fillStyle = textfarg[k]; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+        var text = falt[i], maxbredd = r * 0.68;
+        while (ctx.measureText(text).width > maxbredd && storlek > 9) {
+          storlek -= 1; ctx.font = "bold " + storlek + "px Georgia, serif";
+        }
+        ctx.fillText(text, r - 14, 0, maxbredd);
+        ctx.restore();
+      }
+      ctx.beginPath(); ctx.arc(0, 0, r, 0, 2 * Math.PI);
+      ctx.strokeStyle = "#e2b54a"; ctx.lineWidth = 8; ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, 0, r * 0.12, 0, 2 * Math.PI);
+      ctx.fillStyle = "#e2b54a"; ctx.fill();
+      ctx.strokeStyle = "#7d121b"; ctx.lineWidth = 3; ctx.stroke();
+      ctx.restore();
+    }
+    rita();
+    window.addEventListener("resize", rita);
+
+    function visa() {
+      el("mottagare").textContent = data.n[data.t];
+      el("resultat").classList.remove("dold");
+      el("snurra").textContent = "Snurra igen";
+      el("snurra").disabled = false;
+    }
+
+    el("snurra").addEventListener("click", function () {
+      var knapp = el("snurra");
+      knapp.disabled = true;
+      el("resultat").classList.add("dold");
+
+      // Pilen sitter överst (vinkeln -90 grader). Stanna en bit in i rätt fält.
+      var spel = (Math.random() - 0.5) * steg * 0.7;
+      var slut = -Math.PI / 2 - (malfalt + 0.5) * steg + spel;
+      var start = vinkel;
+      var varv = 2 * Math.PI;
+      slut += Math.ceil((start - slut) / varv) * varv + 6 * varv;
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        vinkel = slut; rita(); visa(); return;
+      }
+      var tid = 6500, t0 = null;
+      function bild(nu) {
+        if (t0 === null) t0 = nu;
+        var x = Math.min(1, (nu - t0) / tid);
+        var e = 1 - Math.pow(1 - x, 4);
+        vinkel = start + (slut - start) * e;
+        rita();
+        if (x < 1) requestAnimationFrame(bild); else visa();
+      }
+      requestAnimationFrame(bild);
+    });
+  }
+
+  // ---------- Snö ----------
+  function sno() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var c = document.getElementById("sno"), x = c.getContext("2d"), flingor = [];
+    function storlek() { c.width = innerWidth; c.height = innerHeight; }
+    storlek(); addEventListener("resize", storlek);
+    for (var i = 0; i < 70; i++) {
+      flingor.push({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.5, v: 0.02 + Math.random() * 0.05, s: Math.random() * 6.28 });
+    }
+    var forra = performance.now();
+    (function rita(nu) {
+      var dt = Math.min(0.05, (nu - forra) / 1000); forra = nu;
+      x.clearRect(0, 0, c.width, c.height);
+      x.fillStyle = "rgba(255,255,255,.8)";
+      flingor.forEach(function (f) {
+        f.y += f.v * dt; f.s += dt;
+        if (f.y > 1.02) { f.y = -0.02; f.x = Math.random(); }
+        x.beginPath(); x.arc((f.x + Math.sin(f.s) * 0.01) * c.width, f.y * c.height, f.r, 0, 6.28); x.fill();
+      });
+      requestAnimationFrame(rita);
+    })(forra);
+  }
+
+  // ---------- Start ----------
+  var kod = location.hash.replace(/^#/, "");
+  if (!kod) {
+    arrangorslage();
+  } else {
+    try { deltagarlage(packaUpp(kod)); }
+    catch (e) { document.getElementById("trasig").classList.remove("dold"); }
+  }
+  window.addEventListener("hashchange", function () { location.reload(); });
+  sno();
+})();
+</script>
+</body>
+</html>
