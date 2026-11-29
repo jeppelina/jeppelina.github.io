@@ -120,7 +120,12 @@
     filter: drop-shadow(0 3px 2px rgba(0,0,0,.5));
     z-index: 2;
   }
-  .halsning { font-size: 1.3rem; margin: 0 0 6px; }
+  .halsning {
+    font-size: clamp(2rem, 9vw, 3rem); font-weight: bold; line-height: 1.15;
+    margin: 4px 0 14px; overflow-wrap: anywhere;
+    text-shadow: 0 2px 0 var(--morkrod), 0 4px 14px rgba(0,0,0,.4);
+  }
+  .halsning span { color: var(--guld); }
   #snurra { font-size: 1.2rem; padding: 14px 34px; }
   #resultat {
     margin-top: 20px; text-align: center;
@@ -500,7 +505,10 @@
     var el = function (id) { return document.getElementById(id); };
     el("deltagare").classList.remove("dold");
     el("under").textContent = "Snurra och se vem du ska ge en julklapp";
-    el("halsning").textContent = "Hej " + data.n[data.m] + "!";
+    var hej = el("halsning");
+    hej.textContent = "Hej ";
+    hej.appendChild(nytt("span", "", data.n[data.m]));
+    hej.appendChild(document.createTextNode("!"));
     if (data.r) el("fot").textContent = "Löwing Secret Santa, omgång " + data.r;
 
     // Alla utom du själv står på hjulet
