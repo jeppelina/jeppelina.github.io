@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Statistics and Data Science II</title>
-<meta name="description" content="Course page for Statistics and Data Science II (771A17 and 771A18), MSc programme in Computational Social Science, Linköping University. Lecture slides, interactive tools, dates and links.">
+<meta name="description" content="Course page for Statistics and Data Science II (771A17 and 771A18), MSc programme in Computational Social Science, Linköping University. Lecture slides, interactive tools and links.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="course.css?v=7">
+<link rel="stylesheet" href="course.css?v=8">
 </head>
 <body>
 
@@ -100,25 +100,11 @@
                 <dd>7.5 ECTS at half speed: four lab reports, 3.0 (pass or fail), and a final exam, 4.5 (A to F)</dd>
                 <dt>Codes</dt>
                 <dd>771A17 in the programme, 771A18 as a single subject course</dd>
-                <dt>Teaching</dt>
-                <dd>Mondays, lecture 10:15 to 12:00 and lab 13:15 to 16:00</dd>
                 <dt>Teacher</dt>
-                <dd>Jesper Lindmarker, with a teaching hour on Zoom on Fridays at 11:00 (the link is on Lisam)</dd>
+                <dd>Jesper Lindmarker</dd>
                 <dt>Examiner</dt>
                 <dd>Martin Arvidsson</dd>
             </dl>
-
-            <h3>Dates</h3>
-            <ul class="dates">
-                <li data-date="2026-11-02"><span>Mon 2/11</span>Report 1 (Week 1)</li>
-                <li data-date="2026-11-16"><span>Mon 16/11</span>Report 2 (Weeks 2 and 3)</li>
-                <li data-date="2026-11-30"><span>Mon 30/11</span>Report 3 (Weeks 4 and 5)</li>
-                <li data-date="2026-12-14"><span>Mon 14/12</span>Review session online, and Report 4 (Weeks 6 and 7)</li>
-                <li data-date="2027-01-14"><span>Thu 14/1</span>Exam preparation, 10:15 and 15:15</li>
-                <li data-date="2027-01-19"><span>Tue 19/1</span>Last day to resubmit a failed report</li>
-                <li data-date="2027-01-20"><span>Wed 20/1</span>Final exam, 14:00 to 17:30, in Inspera on campus</li>
-            </ul>
-            <p class="dates-note">Reports are due at 23:59. Rooms change from week to week, so check the schedule.</p>
 
             <h3>Links</h3>
             <ul class="links">
@@ -126,7 +112,6 @@
                 <li><a href="https://studieinfo.liu.se/pdf/en/kursplan/771A17/ht-2026">Syllabus</a> (PDF)</li>
                 <li><a href="https://liu.se/en/education/program/f7mcd">Master's Programme in Computational Social Science</a></li>
                 <li><a href="https://liuonline.sharepoint.com/sites/Lisam_771A17_2026HT_BT">Lisam course room</a>: materials, announcements and submissions (LiU login)</li>
-                <li><a href="https://cloud.timeedit.net/liu/web/schema/ri167XQQ602Z50Qm440167Z6y5YQ8087YY5505g.html">Schedule in TimeEdit</a></li>
                 <li>Free online: <a href="https://avehtari.github.io/ROS-Examples/"><i>Regression and Other Stories</i></a> and <a href="https://openintro.org/book/ims/"><i>Introduction to Modern Statistics</i></a></li>
             </ul>
         </aside>
@@ -386,18 +371,6 @@
 })();
 </script>
 
-<script>
-/* Dates that have passed are greyed out, and the next one is marked. */
-(function () {
-    var now = new Date(), today = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
-    var items = document.querySelectorAll(".dates li[data-date]"), next = false;
-    for (var i = 0; i < items.length; i++) {
-        var d = +items[i].getAttribute("data-date").replace(/-/g, "");
-        if (d < today) items[i].classList.add("past");
-        else if (!next) { items[i].classList.add("next"); next = true; }
-    }
-})();
-</script>
 <script src="tools/line-tools.js?v=3"></script>
 <script src="tools/panel.js?v=3"></script>
 <script src="tools/sampling.js?v=2"></script>

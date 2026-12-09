@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.10.1] - 2026-12-09
+
+### Removed
+- **Course panel without dates or times.** The dates list, the teaching times, the Friday Zoom hour and the TimeEdit link are gone, with the script and styles that marked past and next dates. The panel keeps the description, credits, codes, teacher, examiner and the links.
+
 ## [2.10.0] - 2026-12-09
 
 ### Changed
