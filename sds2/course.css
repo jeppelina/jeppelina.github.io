@@ -360,6 +360,6 @@ main { max-width: var(--wrap); margin: 0 auto; padding: 0 1.25rem; }
     .hero { padding: 2.75rem 0 2rem; }
     .week { flex-wrap: wrap; gap: 0.3rem 0.8rem; }
     .week-no { flex-basis: 100%; }
-    .week-title { flex: 1 1 auto; }
+    .week-title { flex: 1 1 0; min-width: 0; }
     .stat { margin-left: 0; flex-basis: 100%; }
 }

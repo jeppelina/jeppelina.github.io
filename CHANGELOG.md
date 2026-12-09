@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.8.3] - 2026-12-09
+
+### Added
+- **Weeks 4 to 7 slides on the course page.** Each week now carries a Slides link, as Weeks 1 to 3 do, and the titles are the decks' own: "Interactions and squared terms", "Binary outcomes: LPM and logistic regression", "Causal inference and randomisation" and "Natural experiments and difference-in-differences". The September titles they replace had moved one week as the course was rebuilt. The decks are the self-contained renders from the course repo (9 to 16 MB each) with the analytics script added before `</body>`, as for Weeks 2 and 3. Week 0 stays unposted.
+
 ## [2.8.2] - 2026-11-19
 
 ### Fixed
