@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tools: Statistics and Data Science II</title>
+<meta name="description" content="Interactive figures from the lectures of Statistics and Data Science II (771A17 and 771A18), Linköping University: lines, regression, sampling variation, squared terms, logistic regression, marginal effects and random assignment.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../course.css?v=6">
+</head>
+<body class="tools-page">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+    <div class="bar-inner">
+        <span class="bar-code">771A17 &middot; 771A18</span>
+        <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">
+            <span class="menu-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="sr">Menu</span>
+        </button>
+    </div>
+    <nav class="menu" id="menu" hidden>
+        <a href="../#weeks">Weeks</a>
+        <a href="./">Tools</a>
+        <a href="mailto:jesper.lindmarker@liu.se">jesper.lindmarker@liu.se</a>
+        <a href="https://www.jesperlindmarker.com/" class="menu-away">Jesper Lindmarker's site</a>
+    </nav>
+</header>
+
+<main id="main">
+
+    <section class="hero">
+        <p class="eyebrow"><a href="../">Statistics and Data Science II</a></p>
+        <h1>Tools</h1>
+        <p class="lede">Interactive figures from the lectures, in the order the course takes them. Each
+            one says which slide it comes from.</p>
+        <ol class="tool-index">
+            <li><a href="#line">Straight line equation</a><span>Week 1</span></li>
+            <li><a href="#regression-line">Regression line</a><span>Week 1</span></li>
+            <li><a href="#sampling">Sampling variation</a><span>Week 2</span></li>
+            <li><a href="#curve">Moving the curve</a><span>Week 4</span></li>
+            <li><a href="#s-curve">Moving the S-curve</a><span>Week 5</span></li>
+            <li><a href="#marginal">Marginal effects</a><span>Weeks 4 and 5</span></li>
+            <li><a href="#random">Random assignment</a><span>Week 7</span></li>
+        </ol>
+    </section>
+
+    <section class="block" id="tools">
+        <div class="tools-head">
+            <h2>Seven tools</h2>
+            <div class="layout-switch" role="group" aria-label="Layout">
+                <button type="button" data-cols="1" aria-pressed="true">One column</button>
+                <button type="button" data-cols="2" aria-pressed="false">Two columns</button>
+            </div>
+        </div>
+
+        <div class="tool-grid">
+
+        <article class="tool" id="line">
+            <h3>Straight line equation</h3>
+            <p class="tool-from">Week 1 &middot; <a href="../lectures/Lecture_1.html#/moving-the-line">Lecture 1, &ldquo;Moving the line&rdquo;</a></p>
+            <p>Move the intercept and the slope, and see what each one does to the line.</p>
+
+            <div class="knobs">
+                <div class="canvas-wrap"><canvas id="toolLineCv"></canvas></div>
+                <p class="eq">y = <span id="toolLineEq"></span>x</p>
+                <div class="knob-row">
+                    <span class="knob">
+                        <label for="toolLineA">intercept <i>a</i></label>
+                        <input id="toolLineA" type="range" min="0" max="100" step="1">
+                    </span>
+                    <span class="knob">
+                        <label for="toolLineB">slope <i>b</i></label>
+                        <input id="toolLineB" type="range" min="-5" max="5" step="0.05">
+                    </span>
+                    <button type="button" class="reset" id="toolLineReset">Reset</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="tool" id="regression-line">
+            <h3>Regression line</h3>
+            <p class="tool-from">Week 1 &middot; <a href="../lectures/Lecture_1.html#/moving-the-line-on-the-data">Lecture 1, &ldquo;Moving the line on the data&rdquo;</a></p>
+            <p>Fit a line to the data and see how the sum of squared residuals change. Compare with the
+                regression line.</p>
+
+            <div class="knobs">
+                <div class="canvas-wrap"><canvas id="toolFitCv"></canvas></div>
+                <p class="eq">&#375; = <span id="toolFitEq"></span>hours studied</p>
+                <div class="knob-row">
+                    <span class="knob">
+                        <label for="toolFitA">intercept <i>a</i></label>
+                        <input id="toolFitA" type="range" min="60" max="140" step="0.5">
+                    </span>
+                    <span class="knob">
+                        <label for="toolFitB">slope <i>b</i></label>
+                        <input id="toolFitB" type="range" min="-2" max="3" step="0.01">
+                    </span>
+                    <button type="button" class="reset" id="toolFitReset">Reset</button>
+                </div>
+                <div class="knob-row knob-checks">
+                    <label><input id="toolFitLine" type="checkbox"> regression line</label>
+                    <label><input id="toolFitSsr" type="checkbox"> sum of squared residuals</label>
+                    <span class="stat" id="toolFitStat"></span>
+                </div>
+            </div>
+        </article>
+
+        <article class="tool" id="sampling">
+            <h3>Sampling variation</h3>
+            <p class="tool-from">Week 2 &middot; as in <a href="../lectures/Lecture_2.html#/other-samples-of-students">Lecture 2, &ldquo;Other samples of students&rdquo;</a></p>
+            <p>Draw new samples of students from a made-up world in which the line for everyone is
+                &#375; = 100.2 + 0.35 &times; hours studied. Each sample gives its own slope. The spread of
+                the slopes is the sampling distribution, and its standard deviation is the standard error.
+                Try 20 students, then 500.</p>
+
+            <div class="knobs">
+                <div class="figs">
+                    <div class="fig" id="sampA"></div>
+                    <div class="fig" id="sampB"></div>
+                </div>
+                <p class="eq" id="sampEq"></p>
+                <div class="knob-row">
+                    <span class="seg" role="group" aria-label="Students per sample">
+                        <span class="seg-label">Students per sample</span>
+                        <button type="button" data-n="20">20</button><button type="button" data-n="50">50</button><button type="button" data-n="100">100</button><button type="button" data-n="500">500</button>
+                    </span>
+                    <span class="act">
+                        <button type="button" class="go" id="sampOne">Draw a sample</button>
+                        <button type="button" class="go" id="sampMany">Draw 100 samples</button>
+                        <button type="button" class="reset" id="sampClear">Clear</button>
+                    </span>
+                </div>
+                <div class="knob-row"><span class="stat stat-left" id="sampStat"></span></div>
+            </div>
+        </article>
+
+        <article class="tool" id="curve">
+            <h3>Moving the curve</h3>
+            <p class="tool-from">Week 4 &middot; <a href="../lectures/Lecture_4.html#/moving-the-curve">Lecture 4, &ldquo;Moving the curve&rdquo;</a></p>
+            <p>Move the intercept and the slopes for <i>x</i> and <i>x</i>&sup2;. With &beta;<sub>2</sub> = 0 the
+                curve is the straight line. A negative &beta;<sub>2</sub> bends it into an inverted U, a
+                positive one into a U.</p>
+
+            <div class="knobs">
+                <div class="fig" id="curveA"></div>
+                <p class="eq">&#375; = <span id="curveEq"></span></p>
+                <div class="knob-row knob-three">
+                    <span class="knob">
+                        <label for="curveB0">&beta;<sub>0</sub></label>
+                        <input id="curveB0" type="range" min="0" max="100" step="1">
+                    </span>
+                    <span class="knob">
+                        <label for="curveB1">&beta;<sub>1</sub>, for <i>x</i></label>
+                        <input id="curveB1" type="range" min="-20" max="20" step="0.5">
+                    </span>
+                    <span class="knob">
+                        <label for="curveB2">&beta;<sub>2</sub>, for <i>x</i>&sup2;</label>
+                        <input id="curveB2" type="range" min="-4" max="4" step="0.05">
+                    </span>
+                </div>
+                <div class="knob-row knob-checks">
+                    <label><input id="curveLin" type="checkbox" checked> line without <i>x</i>&sup2;</label>
+                    <button type="button" class="reset" id="curveReset">Reset</button>
+                    <span class="stat" id="curveStat"></span>
+                </div>
+            </div>
+        </article>
+
+        <article class="tool" id="s-curve">
+            <h3>Moving the S-curve</h3>
+            <p class="tool-from">Week 5 &middot; <a href="../lectures/Lecture_5.html#/moving-the-s-curve">Lecture 5, &ldquo;Moving the S-curve&rdquo;</a></p>
+            <p>&beta;<sub>1</sub> sets how steep the S is, and its sign which way it goes. &beta;<sub>0</sub>
+                moves it left and right. On the right, the same model is a straight line in log-odds.</p>
+
+            <div class="knobs">
+                <div class="figs">
+                    <div class="fig" id="scurveA"></div>
+                    <div class="fig" id="scurveB"></div>
+                </div>
+                <p class="eq">log-odds = <span id="scurveEq"></span> &times; hours</p>
+                <div class="knob-row">
+                    <span class="knob">
+                        <label for="scurveB0">&beta;<sub>0</sub></label>
+                        <input id="scurveB0" type="range" min="-8" max="4" step="0.1">
+                    </span>
+                    <span class="knob">
+                        <label for="scurveB1">&beta;<sub>1</sub>, for hours</label>
+                        <input id="scurveB1" type="range" min="-0.2" max="0.3" step="0.005">
+                    </span>
+                    <button type="button" class="reset" id="scurveReset">Reset</button>
+                </div>
+                <div class="knob-row"><span class="stat stat-left" id="scurveStat"></span></div>
+            </div>
+        </article>
+
+        <article class="tool" id="marginal">
+            <h3>Marginal effects</h3>
+            <p class="tool-from">Weeks 4 and 5 &middot; Lecture 4,
+                <a href="../lectures/Lecture_4.html#/the-marginal-effect-of-hours-slept">&ldquo;The marginal effect of hours slept&rdquo;</a> and
+                <a href="../lectures/Lecture_4.html#/the-association-at-every-value">&ldquo;The association at every value&rdquo;</a>;
+                Lecture 5, <a href="../lectures/Lecture_5.html#/marginal-effects">&ldquo;Marginal effects&rdquo;</a></p>
+            <p>With a squared term, an interaction or a logistic regression, the slope is not one number: it
+                depends on where you are. Move the slider and read the slope there, with its 95% confidence
+                interval on the right. All three models are from the lectures, on the exam data.</p>
+
+            <div class="knobs">
+                <div class="tabs" role="tablist" aria-label="Model">
+                    <button type="button" role="tab" data-tab="sq" aria-selected="true">Squared term</button>
+                    <button type="button" role="tab" data-tab="ia" aria-selected="false">Interaction</button>
+                    <button type="button" role="tab" data-tab="lg" aria-selected="false">Logistic regression</button>
+                </div>
+                <p class="tab-note" id="margNote"></p>
+                <div class="figs">
+                    <div class="fig" id="margA"></div>
+                    <div class="fig" id="margB"></div>
+                </div>
+                <div class="knob-row">
+                    <span class="knob">
+                        <label for="margS" id="margLab"></label>
+                        <input id="margS" type="range">
+                        <b class="knob-val" id="margV"></b>
+                    </span>
+                    <span class="seg" id="margPresets" role="group" aria-label="Values"></span>
+                </div>
+                <p class="eq eq-left" id="margEq"></p>
+            </div>
+        </article>
+
+        <article class="tool" id="random">
+            <h3>Random assignment</h3>
+            <p class="tool-from">Week 7 &middot; <a href="../lectures/Lecture_7.html#/random-assignment">Lecture 7, &ldquo;Random assignment&rdquo;</a></p>
+            <p>Press Randomise again and again. With 10 people the groups often differ; with 1,000 they are
+                almost alike, also in what nobody measured.</p>
+
+            <div class="knobs">
+                <div class="rand">
+                    <div class="rand-fig"><canvas id="randCv"></canvas></div>
+                    <div class="rand-side">
+                        <div class="knob-row">
+                            <span class="seg" id="randN" role="group" aria-label="People">
+                                <span class="seg-label">People</span>
+                                <button type="button" data-n="10">10</button><button type="button" data-n="20">20</button><button type="button" data-n="50">50</button><button type="button" data-n="100">100</button><button type="button" data-n="1000">1,000</button>
+                            </span>
+                        </div>
+                        <button type="button" class="go go-big" id="randGo">Randomise</button>
+                        <table class="rand-table">
+                            <thead><tr><th></th><th>Control group</th><th>Treatment group</th><th>Difference</th></tr></thead>
+                            <tbody>
+                                <tr><td>People</td><td id="randc0"></td><td id="randt0"></td><td></td></tr>
+                                <tr><td>Women</td><td id="randc1"></td><td id="randt1"></td><td id="randd1"></td></tr>
+                                <tr><td>More motivated (unobserved)</td><td id="randc2"></td><td id="randt2"></td><td id="randd2"></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        </div>
+    </section>
+
+</main>
+
+<footer class="foot">
+    <p>Statistics and Data Science II &middot; Institute for Analytical Sociology, Linköping University</p>
+    <p><a href="mailto:jesper.lindmarker@liu.se">jesper.lindmarker@liu.se</a></p>
+</footer>
+
+<script>
+(function () {
+    var btn = document.getElementById("menuBtn");
+    var menu = document.getElementById("menu");
+
+    function setOpen(open) {
+        btn.setAttribute("aria-expanded", String(open));
+        menu.hidden = !open;
+        document.body.classList.toggle("menu-open", open);
+    }
+
+    btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        setOpen(menu.hidden);
+    });
+
+    document.addEventListener("click", function (e) {
+        if (!menu.hidden && !menu.contains(e.target)) setOpen(false);
+    });
+
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !menu.hidden) { setOpen(false); btn.focus(); }
+    });
+
+    menu.addEventListener("click", function (e) {
+        if (e.target.tagName === "A") setOpen(false);
+    });
+})();
+
+/* One column or two. The choice is kept in this browser only. */
+(function () {
+    var KEY = "sds2-tools-columns";
+    var btns = document.querySelectorAll(".layout-switch button");
+    function set(n, keep) {
+        document.body.classList.toggle("two-cols", n === "2");
+        for (var i = 0; i < btns.length; i++) btns[i].setAttribute("aria-pressed", String(btns[i].getAttribute("data-cols") === n));
+        if (keep) { try { localStorage.setItem(KEY, n); } catch (e) {} }
+        window.dispatchEvent(new Event("resize"));
+    }
+    for (var i = 0; i < btns.length; i++) {
+        btns[i].addEventListener("click", function () { set(this.getAttribute("data-cols"), true); });
+    }
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    if (saved === "2") set("2", false);
+})();
+</script>
+<script src="line-tools.js?v=2"></script>
+<script src="panel.js?v=2"></script>
+<script src="sampling.js?v=1"></script>
+<script src="curve.js?v=1"></script>
+<script src="scurve.js?v=1"></script>
+<script src="marginal.js?v=2"></script>
+<script src="random.js?v=1"></script>
+
+<script src="/assets/js/analytics.js" defer></script>
+</body>
+</html>

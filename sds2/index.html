@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="course.css?v=5">
+<link rel="stylesheet" href="course.css?v=6">
 </head>
 <body>
 
@@ -24,7 +24,7 @@
     </div>
     <nav class="menu" id="menu" hidden>
         <a href="#weeks">Weeks</a>
-        <a href="#tools">Tools</a>
+        <a href="tools/">Tools</a>
         <a href="mailto:jesper.lindmarker@liu.se">jesper.lindmarker@liu.se</a>
         <a href="https://www.jesperlindmarker.com/" class="menu-away">Jesper Lindmarker's site</a>
     </nav>
@@ -52,91 +52,54 @@
             <li class="week is-live">
                 <span class="week-no">Week 1</span>
                 <span class="week-title">From correlation to regression</span>
-                <a class="week-link" href="lectures/Lecture_1.html">Slides</a>
+                <span class="week-links"><a class="week-link" href="lectures/Lecture_1.html">Slides</a><a class="week-link" href="tools/#line">Tools</a></span>
             </li>
             <li class="week is-live">
                 <span class="week-no">Week 2</span>
                 <span class="week-title">Simple to multiple regression</span>
-                <a class="week-link" href="lectures/Lecture_2.html">Slides</a>
+                <span class="week-links"><a class="week-link" href="lectures/Lecture_2.html">Slides</a><a class="week-link" href="tools/#sampling">Tools</a></span>
             </li>
             <li class="week is-live">
                 <span class="week-no">Week 3</span>
                 <span class="week-title">Model specification and diagnostics</span>
-                <a class="week-link" href="lectures/Lecture_3.html">Slides</a>
+                <span class="week-links"><a class="week-link" href="lectures/Lecture_3.html">Slides</a></span>
             </li>
             <li class="week is-live">
                 <span class="week-no">Week 4</span>
                 <span class="week-title">Interactions and squared terms</span>
-                <a class="week-link" href="lectures/Lecture_4.html">Slides</a>
+                <span class="week-links"><a class="week-link" href="lectures/Lecture_4.html">Slides</a><a class="week-link" href="tools/#curve">Tools</a></span>
             </li>
             <li class="week is-live">
                 <span class="week-no">Week 5</span>
                 <span class="week-title">Binary outcomes: LPM and logistic regression</span>
-                <a class="week-link" href="lectures/Lecture_5.html">Slides</a>
+                <span class="week-links"><a class="week-link" href="lectures/Lecture_5.html">Slides</a><a class="week-link" href="tools/#s-curve">Tools</a></span>
             </li>
             <li class="week is-live">
                 <span class="week-no">Week 6</span>
                 <span class="week-title">Causal inference and randomisation</span>
-                <a class="week-link" href="lectures/Lecture_6.html">Slides</a>
+                <span class="week-links"><a class="week-link" href="lectures/Lecture_6.html">Slides</a></span>
             </li>
             <li class="week is-live">
                 <span class="week-no">Week 7</span>
                 <span class="week-title">Natural experiments and difference-in-differences</span>
-                <a class="week-link" href="lectures/Lecture_7.html">Slides</a>
+                <span class="week-links"><a class="week-link" href="lectures/Lecture_7.html">Slides</a><a class="week-link" href="tools/#random">Tools</a></span>
             </li>
         </ol>
     </section>
 
     <section class="block" id="tools">
         <h2>Tools</h2>
-
-        <article class="tool">
-            <h3>Straight line equation</h3>
-            <p>Move the intercept and the slope, and see what each one does to the line.</p>
-
-            <div class="knobs">
-                <div class="canvas-wrap"><canvas id="toolLineCv"></canvas></div>
-                <p class="eq">y = <span id="toolLineEq"></span>x</p>
-                <div class="knob-row">
-                    <span class="knob">
-                        <label for="toolLineA">intercept <i>a</i></label>
-                        <input id="toolLineA" type="range" min="0" max="100" step="1">
-                    </span>
-                    <span class="knob">
-                        <label for="toolLineB">slope <i>b</i></label>
-                        <input id="toolLineB" type="range" min="-5" max="5" step="0.05">
-                    </span>
-                    <button type="button" class="reset" id="toolLineReset">Reset</button>
-                </div>
-            </div>
-        </article>
-
-        <article class="tool">
-            <h3>Regression line</h3>
-            <p>Fit a line to the data and see how the sum of squared residuals change. Compare with the
-                regression line.</p>
-
-            <div class="knobs">
-                <div class="canvas-wrap"><canvas id="toolFitCv"></canvas></div>
-                <p class="eq">&#375; = <span id="toolFitEq"></span>hours studied</p>
-                <div class="knob-row">
-                    <span class="knob">
-                        <label for="toolFitA">intercept <i>a</i></label>
-                        <input id="toolFitA" type="range" min="60" max="140" step="0.5">
-                    </span>
-                    <span class="knob">
-                        <label for="toolFitB">slope <i>b</i></label>
-                        <input id="toolFitB" type="range" min="-2" max="3" step="0.01">
-                    </span>
-                    <button type="button" class="reset" id="toolFitReset">Reset</button>
-                </div>
-                <div class="knob-row knob-checks">
-                    <label><input id="toolFitLine" type="checkbox"> regression line</label>
-                    <label><input id="toolFitSsr" type="checkbox"> sum of squared residuals</label>
-                    <span class="stat" id="toolFitStat"></span>
-                </div>
-            </div>
-        </article>
+        <p class="block-note">Interactive figures from the lectures, from the straight line in Week 1 to
+            random assignment in Week 7.</p>
+        <ol class="tool-index">
+            <li><a href="tools/#line">Straight line equation</a><span>Week 1</span></li>
+            <li><a href="tools/#regression-line">Regression line</a><span>Week 1</span></li>
+            <li><a href="tools/#sampling">Sampling variation</a><span>Week 2</span></li>
+            <li><a href="tools/#curve">Moving the curve</a><span>Week 4</span></li>
+            <li><a href="tools/#s-curve">Moving the S-curve</a><span>Week 5</span></li>
+            <li><a href="tools/#marginal">Marginal effects</a><span>Weeks 4 and 5</span></li>
+            <li><a href="tools/#random">Random assignment</a><span>Week 7</span></li>
+        </ol>
     </section>
 
     <section class="block" id="archive">
@@ -180,7 +143,6 @@
     });
 })();
 </script>
-<script src="tools/line-tools.js?v=2"></script>
 
 <script src="/assets/js/analytics.js" defer></script>
 </body>

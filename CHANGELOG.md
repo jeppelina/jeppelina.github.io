@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.9.0] - 2026-12-09
+
+### Added
+- **A tools page for the course, at `/sds2/tools/`.** Seven interactive figures in the order of the course, each with a line saying which slide it comes from and a link to that slide:
+  - **Straight line equation** and **Regression line** (Week 1), moved here from the course page unchanged
+  - **Sampling variation** (Week 2), new: draw samples of 20 to 500 students from a made-up world shaped like the exam data (the line for everyone 100.2 + 0.35 × hours), fit each one, and watch the slopes pile up; the page compares the standard deviation of the slopes with the standard error R reports for one sample
+  - **Moving the curve** (Week 4), **Moving the S-curve** (Week 5) and **Random assignment** (Week 7), lifted from the slides of the same name
+  - **Marginal effects** (Weeks 4 and 5), three slides in one tool with a tab each: the squared term (Model 5, hours slept), the interaction (Model 3, hours by parents' education) and the logistic regression of passing on hours. The numbers are the ones the decks computed in R, with the 95% confidence interval of each slope
+- **One or two columns.** A switch above the tools, on screens 1000 px wide or more; the choice is kept in the browser. Each figure redraws at the width it gets, so text keeps its size in two columns and on a phone, where two-panel figures stack.
+- `tools/panel.js`, a small SVG plot the new tools share.
+
+### Changed
+- **Course page:** a week with a tool has a Tools link beside Slides, the links sit in one column, and the Tools section is now a list of the seven tools pointing to the new page. The menu's Tools link goes there too.
+- `sitemap.xml`: `/sds2/tools/` added, `/sds2/` lastmod bumped.
+
 ## [2.8.3] - 2026-12-09
 
 ### Added

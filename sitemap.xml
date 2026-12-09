@@ -38,8 +38,14 @@
   </url>
   <url>
     <loc>https://www.jesperlindmarker.com/sds2/</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.jesperlindmarker.com/sds2/tools/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 </urlset>
