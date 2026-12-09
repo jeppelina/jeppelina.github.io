@@ -1267,13 +1267,14 @@ display:block!important;
 // Lecture 7, the review of randomisation (Jesper, 2026-12-07: a button that
 // randomises people into two buckets, a table of two traits, and n to set).
 // n people, each a woman with probability 0.5 and more motivated with
-// probability 0.4; motivation is the unobserved trait, shaded as in Lecture 6.
+// probability 0.4. The colours show women and men; motivation is not drawn,
+// since nobody measured it, and only the table shows it (2026-12-09).
 // Each press draws exactly half of the people at random into the treatment
 // group, and they fall from the crowd into their group.
 var cv=document.getElementById("sdsRCv");if(!cv)return;
 var W=500,H=352,S=2,cx=cv.getContext("2d");
 cv.width=W*S;cv.height=H*S;cv.style.width=W+"px";cv.style.height=H+"px";cx.scale(S,S);
-var LIGHT="#b3a9ee",DARK="#3b2c93",RULE="#c9ccd0",INK="#33383d",MUTED="#858b91",TECH="#2c5f7c";
+var WOMAN="#d08c3a",MAN="#574b90",RULE="#c9ccd0",INK="#33383d",MUTED="#858b91",TECH="#2c5f7c";
 var POOL={x0:16,x1:W-16,y0:30,y1:112};
 var BK=[{x0:20,x1:236,y0:160,y1:318,lab:"Control group",col:INK},
         {x0:264,x1:480,y0:160,y1:318,lab:"Treatment group",col:TECH}];
@@ -1295,15 +1296,15 @@ function slots(){var ord=people.slice();
   return ord;}
 function draw(){cx.clearRect(0,0,W,H);
   cx.font='13px "Source Sans 3",sans-serif';cx.textBaseline="middle";cx.textAlign="left";
-  cx.fillStyle=DARK;cx.beginPath();cx.arc(W-246,12,5,0,6.2832);cx.fill();
-  cx.fillStyle=MUTED;cx.fillText("More motivated",W-236,12);
-  cx.fillStyle=LIGHT;cx.beginPath();cx.arc(W-130,12,5,0,6.2832);cx.fill();
-  cx.fillStyle=MUTED;cx.fillText("Less motivated",W-120,12);
+  cx.fillStyle=WOMAN;cx.beginPath();cx.arc(W-130,12,5,0,6.2832);cx.fill();
+  cx.fillStyle=MUTED;cx.fillText("Women",W-120,12);
+  cx.fillStyle=MAN;cx.beginPath();cx.arc(W-62,12,5,0,6.2832);cx.fill();
+  cx.fillStyle=MUTED;cx.fillText("Men",W-52,12);
   BK.forEach(function(b,g){cx.strokeStyle=g?TECH:RULE;cx.lineWidth=2.5;cx.beginPath();
     cx.moveTo(b.x0,b.y0);cx.lineTo(b.x0,b.y1);cx.lineTo(b.x1,b.y1);cx.lineTo(b.x1,b.y0);cx.stroke();
     cx.fillStyle=b.col;cx.textAlign="center";cx.font='600 15px "Source Sans 3",sans-serif';
     cx.fillText(b.lab,(b.x0+b.x1)/2,b.y1+20);});
-  people.forEach(function(p){cx.fillStyle=p.m?DARK:LIGHT;cx.beginPath();cx.arc(p.x,p.y,r,0,6.2832);cx.fill();});}
+  people.forEach(function(p){cx.fillStyle=p.w?WOMAN:MAN;cx.beginPath();cx.arc(p.x,p.y,r,0,6.2832);cx.fill();});}
 function pct(a,b){return b?Math.round(100*a/b):0;}
 function sgn(d){return d===0?"0":(d<0?"−":"+")+Math.abs(d);}
 function table(done){var ids=["c0","t0","c1","t1","d1","c2","t2","d2"];

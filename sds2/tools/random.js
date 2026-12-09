@@ -1,12 +1,13 @@
 /* Random assignment: Lecture 7's slide of the same name. n people, each a
-   woman with probability 0.5 and more motivated with probability 0.4;
-   motivation is the trait nobody measured, shaded as in Lecture 6. Each press
+   woman with probability 0.5 and more motivated with probability 0.4. The
+   colours show women and men; motivation is not drawn, since nobody measured
+   it, and only the table shows it. Each press
    draws exactly half of the people at random into the treatment group, and
    they fall from the crowd into their group. */
 (function () {
     "use strict";
 
-    var LIGHT = "#b3a9ee", DARK = "#3b2c93", RULE = "#c9ccd0", INK = "#33383d", MUTED = "#858b91", TECH = "#2c5f7c",
+    var WOMAN = "#d08c3a", MAN = "#574b90", RULE = "#c9ccd0", INK = "#33383d", MUTED = "#858b91", TECH = "#2c5f7c",
         FONT = '"Source Sans 3", -apple-system, BlinkMacSystemFont, sans-serif';
 
     function start() {
@@ -64,11 +65,11 @@
         function draw() {
             cx.clearRect(0, 0, W, H);
             cx.font = "13px " + FONT; cx.textBaseline = "middle"; cx.textAlign = "left";
-            var lx = W - 236;
-            cx.fillStyle = DARK; cx.beginPath(); cx.arc(lx, 12, 5, 0, 6.2832); cx.fill();
-            cx.fillStyle = MUTED; cx.fillText("More motivated", lx + 10, 12);
-            cx.fillStyle = LIGHT; cx.beginPath(); cx.arc(lx + 116, 12, 5, 0, 6.2832); cx.fill();
-            cx.fillStyle = MUTED; cx.fillText("Less motivated", lx + 126, 12);
+            var lx = W - 130;
+            cx.fillStyle = WOMAN; cx.beginPath(); cx.arc(lx, 12, 5, 0, 6.2832); cx.fill();
+            cx.fillStyle = MUTED; cx.fillText("Women", lx + 10, 12);
+            cx.fillStyle = MAN; cx.beginPath(); cx.arc(lx + 68, 12, 5, 0, 6.2832); cx.fill();
+            cx.fillStyle = MUTED; cx.fillText("Men", lx + 78, 12);
             BK.forEach(function (b, g) {
                 cx.strokeStyle = g ? TECH : RULE; cx.lineWidth = 2.5; cx.beginPath();
                 cx.moveTo(b.x0, b.y0); cx.lineTo(b.x0, b.y1); cx.lineTo(b.x1, b.y1); cx.lineTo(b.x1, b.y0); cx.stroke();
@@ -76,7 +77,7 @@
                 cx.fillText(b.lab, (b.x0 + b.x1) / 2, b.y1 + 18);
             });
             people.forEach(function (p) {
-                cx.fillStyle = p.m ? DARK : LIGHT; cx.beginPath(); cx.arc(p.x, p.y, r, 0, 6.2832); cx.fill();
+                cx.fillStyle = p.w ? WOMAN : MAN; cx.beginPath(); cx.arc(p.x, p.y, r, 0, 6.2832); cx.fill();
             });
         }
         function pct(a, b) { return b ? Math.round(100 * a / b) : 0; }

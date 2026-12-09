@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.10.0] - 2026-12-09
+
+### Changed
+- **The course page is one page again, and wider.** The seven tools moved back from `/sds2/tools/` to the course page, under a row of links that jump to each one. `/sds2/tools/` now forwards to the course page, keeping the tool it pointed at, and is out of the sitemap.
+- **Two columns by width, no switch.** The tools sit two side by side when the page is wide enough (about 1080 px) and one under the other below that.
+- **A course panel beside the weeks.** On screens 980 px or wider the weeks have a column next to them with a short description, the facts (credits, codes, teaching times, teacher, examiner), the dates (reports, review session, exam preparation, resubmission, final exam; past dates are greyed out and the next one is marked), and links to the course and syllabus at LiU, the programme, the Lisam course room, the TimeEdit schedule and the two free textbooks. On narrow screens it follows the weeks. The facts and dates are from the Study Guide and Lecture 7.
+- **Random assignment shows women and men.** The dots are coloured by sex, the observed trait in the table, instead of by motivation, which nobody measured. Fixed in the tool and in the Lecture 7 deck, re-rendered from the course repo.
+
 ## [2.9.0] - 2026-12-09
 
 ### Added
