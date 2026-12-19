@@ -34,6 +34,10 @@
   .traff { background:var(--rosa); color:#fff; border-radius:8px; font-weight:600; }
   .nara { background:#ffe3ef; border-radius:8px; }
   .runt .p { justify-content:flex-start; }
+  #flikar { display:flex; gap:6px; overflow-x:auto; margin-top:8px; padding-bottom:2px; }
+  #flikar button { flex:0 0 auto; font:inherit; font-size:13px; border:1px solid rgba(255,255,255,.5); background:transparent; color:#fff; border-radius:999px; padding:5px 11px; }
+  #flikar button.aktiv { background:#fff; color:var(--bla); font-weight:600; border-color:#fff; }
+  #flikar:has(button:only-child) { display:none; }
   .knappar { display:flex; gap:8px; margin-top:8px; align-items:center; font-size:13px; }
   .knappar button { font:inherit; font-size:14px; border:0; border-radius:8px; padding:7px 12px; background:#fff; color:var(--bla); font-weight:600; }
   .knappar button.av { background:var(--rosa); color:#fff; }
@@ -49,6 +53,7 @@
 <header>
   <h1>Bordsplacering <small>· Gioia, 19 december</small></h1>
   <input id="sok" type="search" placeholder="Sök namn" autocomplete="off" autocorrect="off" spellcheck="false">
+  <nav id="flikar"></nav>
   <div id="svar"></div>
   <div class="knappar">
     <button id="red">Redigera</button>
@@ -59,21 +64,33 @@
 <main id="borden"></main>
 <footer id="fot"></footer>
 <script>
-let D = {"bord": [{"namn": "Långbord 1", "typ": "lang", "A": ["", "Vsevolod Suschevskiy", "Gustav Löwing", "Navid Modiri", "Tangbin Chen", "Camilla Löwing", "Ashkan Safaee", "Martin Kolk", "Caroline Nilsson", "Rickard Norlander"], "B": ["", "Apollinariia Ermolaeva", "Axel Lindmarker", "Max Thörn", "Mimmi Lounela", "Jesper Lejfjord", "Elina Melakoski", "Johan Danielson", "Susanne Sällström", "Mats Alarik"]}, {"namn": "Långbord 2", "typ": "lang", "A": ["", "Patrik Lindmarker", "Otis", "Wille Löwing", "Gustav Nisser", "Willie Lindmarker", "Chris", "Jacob Rupani", "Adam Persson", ""], "B": ["", "Jerk Tonneman", "Susie Tonneman", "Maël", "Anette Valdar", "Youssef Riahi", "Johanna Bergman", "Thea Tonneman", "Simon Westlund", "Philip Schröder"]}, {"namn": "Långbord 3", "typ": "lang", "A": ["", "Teddy", "Ellika", "Frasse", "Jesper Lindmarker", "Mattias Lind", "Arielle Haslam", "Ruy Ramos", "Rosanna", "José"], "B": ["Adriana", "Kristina Löwing", "Carl Nordlund", "Josefin Löwing", "Loui", "Amanda Collden", "Jacob Odmark", "Rupe", "Kaz Sakamoto", "Sebastian Sonnbrink Alonzo"]}], "antal": 54, "uppdaterad": "19/12 16:16"};
+let D = {"flikar": [{"id": "E", "bord": [{"A": ["", "Vsevolod Suschevskiy", "Gustav Löwing", "Navid Modiri", "Tangbin Chen", "Camilla Löwing", "Ashkan Safaee", "Martin Kolk", "Caroline Nilsson", "Rickard Norlander"], "B": ["", "Apollinariia Ermolaeva", "Axel Lindmarker", "Max Thörn", "Mimmi Lounela", "Jesper Lejfjord", "Elina Melakoski", "Johan Danielson", "Susanne Sällström", "Mats Alarik"], "typ": "lang", "namn": "Långbord 1"}, {"A": ["", "Patrik Lindmarker", "Otis", "Wille Löwing", "Gustav Nisser", "Willie Lindmarker", "Chris", "Jacob Rupani", "Adam Persson", ""], "B": ["", "Jerk Tonneman", "Susie Tonneman", "Maël", "Anette Valdar", "Youssef Riahi", "Johanna Bergman", "Thea Tonneman", "Simon Westlund", "Philip Schröder"], "typ": "lang", "namn": "Långbord 2"}, {"A": ["", "Teddy", "Ellika", "Frasse", "Jesper Lindmarker", "Mattias Lind", "Arielle Haslam", "Ruy Ramos", "Rosanna", "José"], "B": ["Adriana", "Kristina Löwing", "Carl Nordlund", "Josefin Löwing", "Loui", "Amanda Collden", "Jacob Odmark", "Rupe", "Kaz Sakamoto", "Sebastian Sonnbrink Alonzo"], "typ": "lang", "namn": "Långbord 3"}], "namn": "Bäst 13:47"}, {"id": "B", "bord": [{"A": ["Rosanna", "José", "Ellika", "Frasse", "Loui", "Jesper Lindmarker", "", "Martin Kolk", "Caroline Nilsson", "Rickard Norlander"], "B": ["Kaz Sakamoto", "Jacob Odmark", "Amanda Collden", "Ruy Ramos", "Josefin Löwing", "Carl Nordlund", "", "Johan Danielson", "Susanne Sällström", "Mats Alarik"], "typ": "lang", "namn": "Långbord 1"}, {"A": ["Gustav Löwing", "Apollinariia Ermolaeva", "Mimmi Lounela", "Max Thörn", "Youssef Riahi", "Rupe", "", "Simon Westlund", "Adam Persson", "Philip Schröder"], "B": ["Axel Lindmarker", "Vsevolod Suschevskiy", "Camilla Löwing", "Navid Modiri", "Willie Lindmarker", "Otis", "Gustav Nisser", "Jacob Rupani", "Thea Tonneman", ""], "typ": "lang", "namn": "Långbord 2"}, {"A": ["Susie Tonneman", "Anette Valdar", "Wille Löwing", "Jerk Tonneman", "Elina Melakoski", "Johanna Bergman", "Arielle Haslam", "Kristina Löwing", "Adriana", "Tangbin Chen"], "B": ["", "Chris", "Sebastian Sonnbrink Alonzo", "Jesper Lejfjord", "Ashkan Safaee", "Maël", "Mattias Lind", "Patrik Lindmarker", "Teddy", ""], "typ": "lang", "namn": "Långbord 3"}], "namn": "Förslag B"}, {"id": "D", "bord": [{"A": ["Otis", "Wille Löwing", "Mattias Lind", "Kristina Löwing", "Adriana", "Jerk Tonneman", "Chris", "Martin Kolk", "Caroline Nilsson", "Rickard Norlander"], "B": ["", "", "Teddy", "Arielle Haslam", "Patrik Lindmarker", "Maël", "Susie Tonneman", "Johan Danielson", "Susanne Sällström", "Mats Alarik"], "typ": "lang", "namn": "Långbord 1"}, {"A": ["Jacob Rupani", "Thea Tonneman", "", "Youssef Riahi", "Jesper Lindmarker", "Tangbin Chen", "Jesper Lejfjord", "Max Thörn", "Mimmi Lounela", "Vsevolod Suschevskiy"], "B": ["Philip Schröder", "Simon Westlund", "Adam Persson", "", "Carl Nordlund", "Josefin Löwing", "Elina Melakoski", "Navid Modiri", "Apollinariia Ermolaeva", "Axel Lindmarker"], "typ": "lang", "namn": "Långbord 2"}, {"A": ["Camilla Löwing", "Gustav Löwing", "Anette Valdar", "Willie Lindmarker", "Kaz Sakamoto", "Rosanna", "Johanna Bergman", "Ruy Ramos", "Ellika", "Ashkan Safaee"], "B": ["", "Sebastian Sonnbrink Alonzo", "Gustav Nisser", "José", "Jacob Odmark", "Amanda Collden", "Rupe", "Loui", "Frasse", ""], "typ": "lang", "namn": "Långbord 3"}], "namn": "Förslag D"}, {"id": "G", "bord": [{"A": ["Axel Lindmarker", "Mimmi Lounela", "Amanda Collden", "Jacob Odmark", "Kaz Sakamoto", "Carl Nordlund", "Josefin Löwing", "Martin Kolk", "Caroline Nilsson", "Rickard Norlander"], "B": ["Max Thörn", "Navid Modiri", "Rosanna", "José", "Jesper Lindmarker", "", "", "Johan Danielson", "Susanne Sällström", "Mats Alarik"], "typ": "lang", "namn": "Långbord 1"}, {"A": ["Camilla Löwing", "Apollinariia Ermolaeva", "Jesper Lejfjord", "Elina Melakoski", "Frasse", "Ruy Ramos", "Tangbin Chen", "Youssef Riahi", "", "Johanna Bergman"], "B": ["Vsevolod Suschevskiy", "Gustav Löwing", "", "Rupe", "Ellika", "Loui", "Maël", "Anette Valdar", "Willie Lindmarker", "Ashkan Safaee"], "typ": "lang", "namn": "Långbord 2"}, {"A": ["Thea Tonneman", "Adam Persson", "Simon Westlund", "Arielle Haslam", "Teddy", "Mattias Lind", "Susie Tonneman", "Jerk Tonneman", "Chris", ""], "B": ["", "Jacob Rupani", "Philip Schröder", "Patrik Lindmarker", "Kristina Löwing", "Adriana", "Sebastian Sonnbrink Alonzo", "Otis", "Wille Löwing", "Gustav Nisser"], "typ": "lang", "namn": "Långbord 3"}], "namn": "Förslag G"}], "uppdaterad": "19/12 16:46"};
 const RPC = "https://bhurxoknmyfqymtiaycx.supabase.co/rest/v1/rpc/";
 const ANON = "sb_publishable_eVv0YIKYjdwRKQFK_DORCA_QhE4qgiB";
 const ls = { get: k => { try { return localStorage.getItem(k); } catch { return null; } },
              set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} } };
-let V = null, red = false, vald = null, angra = [], sparar = false;
+let V = null, red = false, vald = null, angra = [], sparar = false, F = 0;
+function laddaData(d) {
+  if (d && Array.isArray(d.bord)) d = { flikar: [{ id: "E", namn: "", bord: d.bord }], uppdaterad: d.uppdaterad };
+  const nu = D && D.flikar && D.flikar[F] ? D.flikar[F].id : ls.get("party-flik");
+  D = d;
+  F = Math.max(0, D.flikar.findIndex(f => f.id === nu));
+}
+{ const d0 = D; D = null; laddaData(d0); }
+const T = () => D.flikar[F];
 const $ = id => document.getElementById(id);
 const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
 let platser = [];  // {bi, sida, i, namn, el}
 function rita() {
   const m = $("borden"); m.replaceChildren(); platser = [];
-  D.bord.forEach((b, bi) => {
+  $("flikar").replaceChildren(...D.flikar.map((f, i) => { const b = el("button", i === F ? "aktiv" : "", f.id + (f.namn && f.namn !== f.id ? ": " + f.namn : ""));
+    b.onclick = () => { F = i; ls.set("party-flik", f.id); vald = null; angra = []; $("angra").disabled = true; rita(); }; return b; }));
+  let antal = 0;
+  T().bord.forEach((b, bi) => {
     const kort = el("section", "bord");
     const h = el("h2", "", b.namn);
     const n = b.typ === "lang" ? b.A.filter(Boolean).length + b.B.filter(Boolean).length : b.P.filter(Boolean).length;
+    antal += n;
     h.append(el("span", "", n + " personer"));
     kort.append(h);
     if (b.typ === "lang") {
@@ -93,19 +110,19 @@ function rita() {
     }
     m.append(kort);
   });
-  $("fot").textContent = D.antal + " vid middagen · uppdaterad " + D.uppdaterad;
+  $("fot").textContent = antal + " vid middagen · uppdaterad " + D.uppdaterad;
   platser.forEach(p => {
     p.el.addEventListener("click", () => tryck(p));
     if (vald && vald.bi === p.bi && vald.sida === p.sida && vald.i === p.i) p.el.classList.add("vald");
   });
   sok();
 }
-function lista(bi, sida) { const b = D.bord[bi]; return sida ? b[sida] : b.P; }
+function lista(bi, sida) { const b = T().bord[bi]; return sida ? b[sida] : b.P; }
 function tryck(p) {
   if (!red) return;
   if (!vald) { if (!p.namn) return; vald = { bi: p.bi, sida: p.sida, i: p.i }; rita(); status(p.namn + " vald. Tryck på en annan plats."); return; }
   if (vald.bi === p.bi && vald.sida === p.sida && vald.i === p.i) { vald = null; rita(); status(""); return; }
-  angra.push(JSON.stringify(D));
+  angra.push(JSON.stringify(T().bord));
   const a = lista(vald.bi, vald.sida), b = lista(p.bi, p.sida);
   const x = a[vald.i]; a[vald.i] = b[p.i]; b[p.i] = x;
   vald = null; rita(); spara();
@@ -119,7 +136,7 @@ async function rpc(namn, kropp) {
 async function hamta() {
   try {
     const d = await rpc("party_seating_get", {});
-    if (d && d.data && Array.isArray(d.data.bord)) { D = d.data; V = d.version; rita(); }
+    if (d && d.data && (Array.isArray(d.data.bord) || Array.isArray(d.data.flikar))) { laddaData(d.data); V = d.version; rita(); }
   } catch (e) { status("Kunde inte läsa senaste läget, visar sparad version."); }
 }
 async function spara() {
@@ -128,7 +145,7 @@ async function spara() {
   const nu = new Date(); D.uppdaterad = nu.toLocaleDateString("sv-SE", { day: "2-digit", month: "2-digit" }).replace("-", "/") + " " + nu.toTimeString().slice(0, 5);
   try {
     const d = await rpc("party_seating_save", { p_key: ls.get("party-admin-key"), p_data: D, p_version: V });
-    if (d.error === "conflict") { D = d.data; V = d.version; angra = []; rita(); status("Någon annan hade ändrat. Senaste läget visas, gör om ändringen."); }
+    if (d.error === "conflict") { laddaData(d.data); V = d.version; angra = []; rita(); status("Någon annan hade ändrat. Senaste läget visas, gör om ändringen."); }
     else if (d.error === "wrong_key") { ls.set("party-admin-key", null); slaAv(); status("Fel nyckel. Ändringen sparades inte."); await hamta(); }
     else if (d.error === "locked") { status("För många fel nycklar, låst en stund."); await hamta(); }
     else if (d.error) { status("Kunde inte spara (" + d.error + ")."); }
@@ -144,7 +161,7 @@ $("red").onclick = async () => {
   red = true; document.body.classList.add("red"); $("red").textContent = "Klar"; $("red").classList.add("av"); $("angra").hidden = false; $("angra").disabled = !angra.length;
   status("Tryck på en person, sedan på platsen den ska till.");
 };
-$("angra").onclick = () => { if (!angra.length) return; D = JSON.parse(angra.pop()); vald = null; rita(); spara(); };
+$("angra").onclick = () => { if (!angra.length) return; T().bord = JSON.parse(angra.pop()); vald = null; rita(); spara(); };
 const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 function hitta(p) { return (sida, i) => platser.find(q => q.bi === p.bi && q.sida === sida && q.i === i); }
 function sok() {
@@ -157,7 +174,7 @@ function sok() {
   tr.slice(0, 4).forEach(p => {
     if (!p.el.isConnected) return;
     p.el.classList.add("traff");
-    const b = D.bord[p.bi], f = hitta(p), rad = el("div");
+    const b = T().bord[p.bi], f = hitta(p), rad = el("div");
     const runt = [];
     if (p.sida) {
       const o = p.sida === "A" ? "B" : "A";
