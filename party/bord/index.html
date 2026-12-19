@@ -34,6 +34,14 @@
   .traff { background:var(--rosa); color:#fff; border-radius:8px; font-weight:600; }
   .nara { background:#ffe3ef; border-radius:8px; }
   .runt .p { justify-content:flex-start; }
+  .knappar { display:flex; gap:8px; margin-top:8px; align-items:center; font-size:13px; }
+  .knappar button { font:inherit; font-size:14px; border:0; border-radius:8px; padding:7px 12px; background:#fff; color:var(--bla); font-weight:600; }
+  .knappar button.av { background:var(--rosa); color:#fff; }
+  .knappar button:disabled { opacity:.45; }
+  #status { margin-left:auto; opacity:.85; text-align:right; }
+  body.red .p { cursor:pointer; }
+  body.red .p.tom { color:#b9b09c; }
+  .vald { outline:3px solid var(--rosa); outline-offset:-3px; border-radius:8px; background:#fff0f6; }
   footer { color:var(--dim); font-size:12px; text-align:center; padding:0 0 30px; }
 </style>
 </head>
@@ -42,16 +50,26 @@
   <h1>Bordsplacering <small>· Gioia, 19 december</small></h1>
   <input id="sok" type="search" placeholder="Sök namn" autocomplete="off" autocorrect="off" spellcheck="false">
   <div id="svar"></div>
+  <div class="knappar">
+    <button id="red">Redigera</button>
+    <button id="angra" hidden disabled>Ångra</button>
+    <span id="status"></span>
+  </div>
 </header>
 <main id="borden"></main>
 <footer id="fot"></footer>
 <script>
-const D = {"bord": [{"namn": "Långbord 1", "typ": "lang", "A": ["", "Vsevolod Suschevskiy", "Gustav Löwing", "Navid Modiri", "Tangbin Chen", "Camilla Löwing", "Ashkan Safaee", "Martin Kolk", "Caroline Nilsson", "Rickard Norlander"], "B": ["", "Apollinariia Ermolaeva", "Axel Lindmarker", "Max Thörn", "Mimmi Lounela", "Jesper Lejfjord", "Elina Melakoski", "Johan Danielson", "Susanne Sällström", "Mats Alarik"]}, {"namn": "Långbord 2", "typ": "lang", "A": ["", "Patrik Lindmarker", "Otis", "Wille Löwing", "Gustav Nisser", "Willie Lindmarker", "Chris", "Jacob Rupani", "Adam Persson", ""], "B": ["", "Jerk Tonneman", "Susie Tonneman", "Maël", "Anette Valdar", "Youssef Riahi", "Johanna Bergman", "Thea Tonneman", "Simon Westlund", "Philip Schröder"]}, {"namn": "Långbord 3", "typ": "lang", "A": ["", "Teddy", "Ellika", "Frasse", "Jesper Lindmarker", "Mattias Lind", "Arielle Haslam", "Ruy Ramos", "Rosanna", "José"], "B": ["Adriana", "Kristina Löwing", "Carl Nordlund", "Josefin Löwing", "Loui", "Amanda Collden", "Jacob Odmark", "Rupe", "Kaz Sakamoto", "Sebastian Sonnbrink Alonzo"]}], "antal": 54, "uppdaterad": "19/12 15:58"};
+let D = {"bord": [{"namn": "Långbord 1", "typ": "lang", "A": ["", "Vsevolod Suschevskiy", "Gustav Löwing", "Navid Modiri", "Tangbin Chen", "Camilla Löwing", "Ashkan Safaee", "Martin Kolk", "Caroline Nilsson", "Rickard Norlander"], "B": ["", "Apollinariia Ermolaeva", "Axel Lindmarker", "Max Thörn", "Mimmi Lounela", "Jesper Lejfjord", "Elina Melakoski", "Johan Danielson", "Susanne Sällström", "Mats Alarik"]}, {"namn": "Långbord 2", "typ": "lang", "A": ["", "Patrik Lindmarker", "Otis", "Wille Löwing", "Gustav Nisser", "Willie Lindmarker", "Chris", "Jacob Rupani", "Adam Persson", ""], "B": ["", "Jerk Tonneman", "Susie Tonneman", "Maël", "Anette Valdar", "Youssef Riahi", "Johanna Bergman", "Thea Tonneman", "Simon Westlund", "Philip Schröder"]}, {"namn": "Långbord 3", "typ": "lang", "A": ["", "Teddy", "Ellika", "Frasse", "Jesper Lindmarker", "Mattias Lind", "Arielle Haslam", "Ruy Ramos", "Rosanna", "José"], "B": ["Adriana", "Kristina Löwing", "Carl Nordlund", "Josefin Löwing", "Loui", "Amanda Collden", "Jacob Odmark", "Rupe", "Kaz Sakamoto", "Sebastian Sonnbrink Alonzo"]}], "antal": 54, "uppdaterad": "19/12 16:16"};
+const RPC = "https://bhurxoknmyfqymtiaycx.supabase.co/rest/v1/rpc/";
+const ANON = "sb_publishable_eVv0YIKYjdwRKQFK_DORCA_QhE4qgiB";
+const ls = { get: k => { try { return localStorage.getItem(k); } catch { return null; } },
+             set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} } };
+let V = null, red = false, vald = null, angra = [], sparar = false;
 const $ = id => document.getElementById(id);
 const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
-const platser = [];  // {bord, sida, i, namn, el}
+let platser = [];  // {bi, sida, i, namn, el}
 function rita() {
-  const m = $("borden"); m.replaceChildren();
+  const m = $("borden"); m.replaceChildren(); platser = [];
   D.bord.forEach((b, bi) => {
     const kort = el("section", "bord");
     const h = el("h2", "", b.namn);
@@ -76,7 +94,57 @@ function rita() {
     m.append(kort);
   });
   $("fot").textContent = D.antal + " vid middagen · uppdaterad " + D.uppdaterad;
+  platser.forEach(p => {
+    p.el.addEventListener("click", () => tryck(p));
+    if (vald && vald.bi === p.bi && vald.sida === p.sida && vald.i === p.i) p.el.classList.add("vald");
+  });
+  sok();
 }
+function lista(bi, sida) { const b = D.bord[bi]; return sida ? b[sida] : b.P; }
+function tryck(p) {
+  if (!red) return;
+  if (!vald) { if (!p.namn) return; vald = { bi: p.bi, sida: p.sida, i: p.i }; rita(); status(p.namn + " vald. Tryck på en annan plats."); return; }
+  if (vald.bi === p.bi && vald.sida === p.sida && vald.i === p.i) { vald = null; rita(); status(""); return; }
+  angra.push(JSON.stringify(D));
+  const a = lista(vald.bi, vald.sida), b = lista(p.bi, p.sida);
+  const x = a[vald.i]; a[vald.i] = b[p.i]; b[p.i] = x;
+  vald = null; rita(); spara();
+}
+function status(t) { $("status").textContent = t; }
+async function rpc(namn, kropp) {
+  const r = await fetch(RPC + namn, { method: "POST", headers: { "Content-Type": "application/json", apikey: ANON }, body: JSON.stringify(kropp) });
+  if (!r.ok) throw new Error("fel " + r.status);
+  return r.json();
+}
+async function hamta() {
+  try {
+    const d = await rpc("party_seating_get", {});
+    if (d && d.data && Array.isArray(d.data.bord)) { D = d.data; V = d.version; rita(); }
+  } catch (e) { status("Kunde inte läsa senaste läget, visar sparad version."); }
+}
+async function spara() {
+  if (sparar) return setTimeout(spara, 300);
+  sparar = true; status("Sparar …"); $("angra").disabled = !angra.length;
+  const nu = new Date(); D.uppdaterad = nu.toLocaleDateString("sv-SE", { day: "2-digit", month: "2-digit" }).replace("-", "/") + " " + nu.toTimeString().slice(0, 5);
+  try {
+    const d = await rpc("party_seating_save", { p_key: ls.get("party-admin-key"), p_data: D, p_version: V });
+    if (d.error === "conflict") { D = d.data; V = d.version; angra = []; rita(); status("Någon annan hade ändrat. Senaste läget visas, gör om ändringen."); }
+    else if (d.error === "wrong_key") { ls.set("party-admin-key", null); slaAv(); status("Fel nyckel. Ändringen sparades inte."); await hamta(); }
+    else if (d.error === "locked") { status("För många fel nycklar, låst en stund."); await hamta(); }
+    else if (d.error) { status("Kunde inte spara (" + d.error + ")."); }
+    else { V = d.version; status("Sparat " + nu.toTimeString().slice(0, 5)); }
+  } catch (e) { status("Kunde inte spara. Ingen täckning?"); }
+  sparar = false; $("angra").disabled = !angra.length;
+}
+function slaAv() { red = false; vald = null; document.body.classList.remove("red"); $("red").textContent = "Redigera"; $("red").classList.remove("av"); $("angra").hidden = true; rita(); }
+$("red").onclick = async () => {
+  if (red) { slaAv(); status(""); return; }
+  if (!ls.get("party-admin-key")) { const k = prompt("Nyckel (samma som för OSA-listan)"); if (!k) return; ls.set("party-admin-key", k.trim()); }
+  await hamta();
+  red = true; document.body.classList.add("red"); $("red").textContent = "Klar"; $("red").classList.add("av"); $("angra").hidden = false; $("angra").disabled = !angra.length;
+  status("Tryck på en person, sedan på platsen den ska till.");
+};
+$("angra").onclick = () => { if (!angra.length) return; D = JSON.parse(angra.pop()); vald = null; rita(); spara(); };
 const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 function hitta(p) { return (sida, i) => platser.find(q => q.bi === p.bi && q.sida === sida && q.i === i); }
 function sok() {
@@ -87,6 +155,7 @@ function sok() {
   if (!tr.length) { svar.textContent = "Ingen träff."; return; }
   svar.replaceChildren();
   tr.slice(0, 4).forEach(p => {
+    if (!p.el.isConnected) return;
     p.el.classList.add("traff");
     const b = D.bord[p.bi], f = hitta(p), rad = el("div");
     const runt = [];
@@ -100,9 +169,10 @@ function sok() {
     } else rad.append(el("b", "", p.namn), ": " + b.namn + ", plats " + (p.i + 1) + ".");
     svar.append(rad);
   });
-  if (tr.length === 1) tr[0].el.scrollIntoView({ block: "center", behavior: "smooth" });
+  if (tr.length === 1 && !red) tr[0].el.scrollIntoView({ block: "center", behavior: "smooth" });
 }
 rita();
+hamta();
 $("sok").addEventListener("input", sok);
 </script>
 </body>
