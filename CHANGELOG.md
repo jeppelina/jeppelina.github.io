@@ -11,7 +11,7 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 - **`/coach/` is a fuller site** with an example that changes the workout when something hurts, and what went wrong along the way.
-- **Segregation by Design is now Patchwork City**, at `/simulation/patchwork-city/`. The old address forwards.
+- **Segregation by Design is now Interactive Segregation Measures**, at `/simulation/segregation-measures/`. The old address forwards.
 - **The party invitation is an archive.** The reply form is hidden.
 
 ## [2.10.2] - 2026-12-25
