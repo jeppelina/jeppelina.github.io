@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.10.2] - 2026-12-25
+
+### Changed
+- **Postdoc, not PhD candidate.** Homepage, CV and the EPC 2026 page say postdoctoral researcher; the CV gives the defence date as done.
+
+### Removed
+- **The party seating page** at `/party/bord/`. The party is over.
+
 ## [2.10.1] - 2026-12-09
 
 ### Removed

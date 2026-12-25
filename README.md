@@ -1,6 +1,6 @@
 # jesperlindmarker.com
 
-Personal website for Jesper Lindmarker — quantitative researcher, lecturer, and PhD candidate at Linköping University.
+Personal website for Jesper Lindmarker — quantitative researcher, lecturer, and postdoctoral researcher at Linköping University.
 
 ## About
 
