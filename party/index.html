@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>PARTY DOCTOR PARTY</title>
-<meta name="description" content="Saturday 19 December 2026 at Gioia, Stockholm. Dinner, and then the night continues. RSVP here.">
+<meta name="description" content="Saturday 19 December 2026 at Gioia, Stockholm. The invitation, kept as it was sent.">
 <meta property="og:title" content="PARTY DOCTOR PARTY">
-<meta property="og:description" content="Celebrate that Jesper Lindmarker got his PhD. Saturday 19 December 2026 at Gioia, Stockholm. RSVP here.">
+<meta property="og:description" content="Celebrate that Jesper Lindmarker got his PhD. Saturday 19 December 2026 at Gioia, Stockholm.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jesperlindmarker.com/party/">
 <meta property="og:site_name" content="Jesper Lindmarker">
@@ -95,7 +95,8 @@ section { padding:72px 16px; }
 .rsvp .w { position:relative; }
 .rsvp-st { position:absolute; width:160px; right:-6px; top:-40px; }
 .rsvp h2 { font-family:'Instrument Serif',serif; font-weight:400; font-size:clamp(56px,15vw,110px); line-height:.9; margin-bottom:8px; }
-.rsvp .sub { font-weight:600; margin-bottom:28px; }
+.rsvp .sub { font-weight:600; margin-bottom:14px; }
+.rsvp .more a { font-weight:600; text-underline-offset:4px; color:inherit; }
 .q { font-weight:800; font-size:15px; letter-spacing:.14em; text-transform:uppercase; margin-bottom:12px; }
 .choices { display:grid; gap:12px; }
 @media (min-width:560px) { .choices { grid-template-columns:1.4fr 1fr; } }
@@ -166,7 +167,7 @@ footer .mini { font-size:14px; opacity:.7; margin-top:6px; }
     <h1>Party<i>Doctor</i>Party</h1>
     <p class="why" data-t="why">celebrate that Jesper Lindmarker got his PhD</p>
     <div class="spine"><span data-t="date">Sat 19 Dec</span><span data-t="where">Gioia, Stockholm</span></div>
-    <button class="rsvp-cta" type="button" data-pdp-tour data-t="cta">RSVP ↓</button>
+    <button class="rsvp-cta" type="button" data-pdp-tour data-t="cta">Follow the head ↓</button>
   </div>
 </header>
 
@@ -206,10 +207,12 @@ footer .mini { font-size:14px; opacity:.7; margin-top:6px; }
 
 <section class="rsvp" id="rsvp"><div class="w">
   <div class="pdp-station rsvp-st" data-station data-hattype="party"></div>
-  <h2 data-t="rsvpH">RSVP</h2>
-  <p class="sub" data-t="rsvpSub">Please answer by 5 December.</p>
+  <!-- The party was held on 19 December 2026. The page is kept as it was sent; the form is closed. -->
+  <h2 data-t="rsvpH">Thank you!</h2>
+  <p class="sub" data-t="rsvpSub">The party was on 19 December 2026. This is the invitation, kept as it was sent.</p>
+  <p class="more"><a href="concepts/" data-t="five">See the five versions I chose between</a></p>
 
-  <form id="form" novalidate>
+  <form id="form" novalidate hidden style="display:none">
     <div class="q" data-t="q1">Are you coming?</div>
     <div class="choices">
       <button type="button" class="choice yes" data-attend="dinner" aria-pressed="false"><b data-t="yesBig">Yes, I'm coming to dinner</b><span data-t="yesSmall">and the rest of the night</span></button>
@@ -257,7 +260,7 @@ footer .mini { font-size:14px; opacity:.7; margin-top:6px; }
 
   const T = {
     en: {
-      kicker: "You're invited to", why: 'celebrate that Jesper Lindmarker got his PhD', date: 'Sat 19 Dec', where: "Gioia, Stockholm", cta: 'RSVP ↓',
+      kicker: "You're invited to", why: 'celebrate that Jesper Lindmarker got his PhD', date: 'Sat 19 Dec', where: "Gioia, Stockholm", cta: 'Follow the head ↓',
       bookA: "My PhD", bookB: "research ↗",
       l1: 'Hi!', l2: 'On 17 December I defend my thesis, and two days later I want to celebrate with you.',
       l3: "I've booked the chambre séparée at Gioia, an Italian restaurant in central Stockholm. The evening will go roughly like this:", p1: "Pre-drinks", p2: "Sit-down dinner together", p3: "Celebrating, and on into the night", p4: "After 00.00 we go and get tattoos at <a href=\"https://kollektivetlivet.se/hallen/\" target=\"_blank\" rel=\"noopener\">Hallen</a>", l3b: "I need to know how many we'll be for dinner, so please answer below.",
@@ -270,7 +273,7 @@ footer .mini { font-size:14px; opacity:.7; margin-top:6px; }
       dLater: 'Only later?', vLater: "If you can't make the dinner, <b>come later in the evening</b>. There's an option for that in the form.",
       dBy: 'Answer by', vBy: "<b>5 December</b>, please.",
       note: 'Not peer reviewed. n = 1, and I chose the functional form after looking at the data.',
-      rsvpH: 'RSVP', rsvpSub: "Please answer by 5 December.",
+      rsvpH: 'Thank you!', rsvpSub: 'The party was on 19 December 2026. This is the invitation, kept as it was sent.', five: 'See the five versions I chose between',
       q1: 'Are you coming?', yesBig: "Yes, I'm coming to dinner", yesSmall: 'and the rest of the night', noBig: 'Sadly, no', noSmall: "Can't make it",
       later: "Can't make dinner? Join us later in the evening", laterOn: "✓ I'll join later in the evening",
       nameL: 'Your name', contactL: 'Email or phone', contactH: "So I can reach you if something changes.",
@@ -291,7 +294,7 @@ footer .mini { font-size:14px; opacity:.7; margin-top:6px; }
       icsDesc: "Pre-drinks and dinner in the chambre séparée at Gioia, then the night continues."
     },
     sv: {
-      kicker: 'Du är inbjuden till', why: 'för att fira att Jesper Lindmarker har blivit doktor', date: 'Lör 19 dec', where: "Gioia, Stockholm", cta: 'OSA ↓',
+      kicker: 'Du är inbjuden till', why: 'för att fira att Jesper Lindmarker har blivit doktor', date: 'Lör 19 dec', where: "Gioia, Stockholm", cta: 'Följ huvudet ↓',
       bookA: "Min", bookB: "forskning ↗",
       l1: 'Hej!', l2: 'Den 17 december disputerar jag, och två dagar senare vill jag fira med dig.',
       l3: "Jag har bokat chambre séparéen på Gioia, en italiensk restaurang i centrala Stockholm. Kvällen blir ungefär så här:", p1: "Fördrink", p2: "Sittande middag tillsammans", p3: "Vi firar, och fortsätter in i natten", p4: "Efter 00.00 går vi och tatuerar oss på <a href=\"https://kollektivetlivet.se/hallen/\" target=\"_blank\" rel=\"noopener\">Hallen</a>", l3b: "Jag behöver veta hur många vi blir på middagen, så svara gärna nedan.",
@@ -304,7 +307,7 @@ footer .mini { font-size:14px; opacity:.7; margin-top:6px; }
       dLater: 'Bara senare?', vLater: "Om du inte kan äta middag, <b>kom senare på kvällen</b>. Det finns ett val för det i formuläret.",
       dBy: 'Svara senast', vBy: "<b>5 december</b>, tack.",
       note: 'Inte granskad. n = 1, och jag valde funktionsformen efter att ha tittat på datan.',
-      rsvpH: 'OSA', rsvpSub: 'Svara gärna senast 5 december.',
+      rsvpH: 'Tack!', rsvpSub: 'Festen var den 19 december 2026. Det här är inbjudan, sparad som den skickades.', five: 'Se de fem förslagen jag valde mellan',
       q1: 'Kommer du?', yesBig: 'Ja, jag kommer på middagen', yesSmall: 'och resten av kvällen', noBig: 'Tyvärr inte', noSmall: 'Jag kan inte komma',
       later: 'Kan du inte äta middag? Kom senare på kvällen', laterOn: '✓ Jag kommer senare på kvällen',
       nameL: 'Ditt namn', contactL: 'Mejl eller telefon', contactH: "Så att jag kan nå dig om något ändras.",
@@ -432,7 +435,6 @@ footer .mini { font-size:14px; opacity:.7; margin-top:6px; }
       + '&dates=20261219T170000Z/20261219T230000Z&details=' + encodeURIComponent(t('icsDesc')) + '&location=' + encodeURIComponent('Gioia, Gamla Brogatan 36–38, Stockholm');
   });
 
-  try { const saved = JSON.parse(store.get('pdp-reply') || 'null'); if (saved && saved.p_name) { lastReply = saved; showDone(saved, false); } } catch {}
   applyLang();
 })();
 </script>

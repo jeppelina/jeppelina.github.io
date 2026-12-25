@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Made for someone · Jesper Lindmarker</title>
+<meta name="description" content="Games, apps and tools by Jesper Lindmarker. Each one was made for somebody in particular.">
+<link rel="canonical" href="https://www.jesperlindmarker.com/made/">
+<meta property="og:title" content="Made for someone">
+<meta property="og:description" content="Games, apps and tools by Jesper Lindmarker. Each one was made for somebody in particular.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.jesperlindmarker.com/made/">
+<meta property="og:image" content="https://www.jesperlindmarker.com/made/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing:border-box; margin:0; }
+html { scroll-behavior:smooth; }
+body { font:400 18px/1.55 'Hanken Grotesk',system-ui,sans-serif; background:#fff; color:#14171a; -webkit-font-smoothing:antialiased; }
+img { display:block; } a { color:inherit; } ul,ol { list-style:none; padding:0; }
+:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+
+/* opening */
+.top { min-height:100svh; display:flex; flex-direction:column; overflow:clip; }
+.top nav { padding:26px 5vw; } .top nav a { text-underline-offset:5px; }
+.intro { flex:1; padding:2vh 5vw 5vh; display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:5vw; align-items:end; }
+h1 { font-weight:500; font-size:clamp(52px,8.2vw,132px); line-height:.95; letter-spacing:-.045em; margin-left:-.05em; }
+.intro p { margin-top:26px; font-size:clamp(19px,1.6vw,24px); line-height:1.45; max-width:29em; color:#4b5359; }
+.names { columns:2; column-gap:32px; max-width:460px; justify-self:end; width:100%; } .names li { break-inside:avoid; } .names a { display:block; padding:4px 0; text-decoration:none; } .names a:hover { text-decoration:underline; text-underline-offset:5px; }
+.strip { display:flex; gap:20px; height:clamp(200px,38svh,440px); padding-left:5vw; width:max-content; will-change:transform; }
+.strip a { height:100%; } .strip img { height:100%; width:auto; border-radius:8px 8px 0 0; box-shadow:0 0 0 1px rgba(20,23,26,.1); }
+
+/* chapters: the text and the screen stay put while the screen moves through its states */
+.ch { background:var(--bg); color:var(--fg); height:calc(100svh + (var(--n) - 1) * 75svh); }
+.stage { position:sticky; top:0; min-height:100svh; padding:40px 5vw; display:grid; grid-template-columns:minmax(270px,25vw) minmax(0,1fr); gap:5vw; align-items:center; }
+.flip .stage { grid-template-columns:minmax(0,1fr) minmax(270px,25vw); } .flip .txt { order:2; }
+.who { font-weight:500; color:var(--ac,inherit); }
+h2 { font-weight:500; font-size:clamp(36px,3.9vw,64px); line-height:1; letter-spacing:-.035em; margin:10px 0 20px -.04em; text-wrap:balance; }
+.txt > p + p { margin-top:14px; }
+.steps { margin-top:26px; } .steps li { padding:9px 0 9px 18px; border-left:2px solid color-mix(in srgb,var(--fg) 20%,transparent); font-size:16px; line-height:1.4; opacity:.68; transition:opacity .35s,border-color .35s; } .steps li.on { opacity:1; border-color:var(--ac,var(--fg)); }
+.links { margin-top:30px !important; display:flex; flex-wrap:wrap; gap:12px 24px; align-items:center; }
+.go { display:inline-block; background:var(--fg); color:var(--bg); padding:12px 22px 13px; border-radius:7px; font:600 17px/1.4 'Hanken Grotesk',system-ui,sans-serif; text-decoration:none; border:0; cursor:pointer; transition:opacity .15s; } .go:hover { opacity:.84; }
+.also { text-underline-offset:5px; text-decoration-thickness:1px; padding:6px 0; } .also:hover { text-decoration-thickness:2px; }
+.note { font-size:15px; line-height:1.5; opacity:.78; margin-top:24px !important; }
+.shots { position:relative; aspect-ratio:var(--ar); width:min(100%,calc(80svh * var(--ar))); justify-self:center; }
+.shots figure { position:absolute; inset:0; opacity:0; transition:opacity .5s; } .shots figure.on { opacity:1; }
+.shots img { width:100%; height:100%; object-fit:cover; object-position:top; border-radius:10px; box-shadow:0 0 0 1px color-mix(in srgb,var(--fg) 12%,transparent),0 24px 60px rgba(0,0,0,.2); }
+figcaption { display:none; }
+.phones { display:flex; gap:3vw; justify-content:center; min-width:0; } .phones figure { flex:0 1 min(380px,50svh); min-width:0; } .phones img { width:100%; height:auto; border-radius:26px; box-shadow:0 0 0 1px rgba(255,255,255,.14); } .phones figure:first-child { margin-top:-5vh; } .phones figure:last-child { margin-top:5vh; }
+.small { height:auto; } .small .stage { min-height:0; padding-block:12vh; position:static; } .small .shots { width:min(100%,560px); } .small h2 { font-size:clamp(30px,2.6vw,42px); }
+
+/* law board */
+.board { background:#0c1420; color:#dfe8f4; border-radius:12px; overflow:hidden; box-shadow:0 24px 60px rgba(17,28,43,.28); font-size:16px; width:100%; max-width:980px; justify-self:center; }
+.bh { display:flex; align-items:center; gap:11px; padding:18px 24px; font-weight:600; border-bottom:1px solid #223149; } .clock { margin-left:auto; font:400 15px ui-monospace,Menlo,monospace; color:#9fb1c8; }
+.dot { width:9px; height:9px; border-radius:50%; background:#6fb1ff; }
+.rows { height:416px; overflow:hidden; position:relative; } .lr { position:absolute; left:0; right:0; top:0; height:52px; display:grid; grid-template-columns:9.6em minmax(0,1fr) 9.5em; gap:18px; align-items:center; padding:0 24px; border-bottom:1px solid #182437; transition:transform .5s cubic-bezier(.3,.8,.3,1),opacity .5s; }
+.lr .n,.lr .s { font:500 14.5px ui-monospace,Menlo,monospace; white-space:nowrap; } .lr .n { color:#8fc2ff; } .lr .t { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .lr .s { color:#9fb1c8; } .lr .s.r { color:#7fe0ae; } .lr.in { opacity:0; }
+.diff { padding:20px 24px 24px; background:#101b2b; font-size:16px; } .dn { font:500 14.5px ui-monospace,Menlo,monospace; color:#8fc2ff; } .diff p { margin-top:6px; } ins { text-decoration:none; background:#1d5a41; color:#d8ffe9; padding:1px 4px; border-radius:3px; }
+
+/* race */
+.race { width:100%; max-width:820px; justify-self:center; } .rh { font-weight:500; font-size:22px; }
+.lane { margin-top:26px; display:grid; grid-template-columns:1fr auto; gap:6px; font-variant-numeric:tabular-nums; font-size:20px; } .lane b { font-weight:500; } .lane i { grid-column:1/-1; height:54px; background:rgba(29,26,16,.1); display:block; } .lane em { display:block; height:100%; background:#b32b12; transform-origin:0 50%; scale:.0137 1; } .lane.slow em { background:var(--fg); scale:1; }
+.race .go { margin-top:32px; font-variant-numeric:tabular-nums; } .go:disabled { opacity:1; cursor:default; }
+
+footer { padding:12vh 5vw; display:flex; flex-wrap:wrap; justify-content:space-between; gap:30px; } footer p { max-width:32em; } footer a { text-underline-offset:5px; }
+
+@media (max-width:899px) {
+  body { font-size:17px; }
+  .intro { grid-template-columns:1fr; gap:34px; padding-top:4vh; } .names { justify-self:start; }
+  .ch { height:auto; } .stage,.flip .stage,.small .stage { position:static; min-height:0; grid-template-columns:minmax(0,1fr); gap:30px; padding:72px 5vw; } .flip .txt { order:0; }
+  .steps { display:none; }
+  .shots { aspect-ratio:auto; width:auto; justify-self:stretch; margin:0 -5vw; padding:0 5vw 6px; display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding:0 5vw; scrollbar-width:none; }
+  .shots figure { position:static; opacity:1; flex:0 0 88%; scroll-snap-align:start; } .shots figure:only-child { flex-basis:100%; } .shots img { height:auto; box-shadow:0 0 0 1px color-mix(in srgb,var(--fg) 14%,transparent); } figcaption { display:block; font-size:15px; line-height:1.4; margin-top:12px; }
+  .phones img { height:auto; width:100%; border-radius:18px; } .phones figure { flex:1; margin:0 !important; }
+  .lr { grid-template-columns:minmax(0,1fr) auto; gap:0 12px; height:64px; align-content:center; } .lr .t { grid-column:1/-1; grid-row:2; font-size:15px; } .lr,.bh,.diff { padding-inline:16px; } .rows { height:384px; }
+}
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none !important; } .strip { transform:none !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <nav><a href="/">Jesper Lindmarker</a></nav>
+  <div class="intro">
+    <div><h1>Made for someone</h1><p>I build things for people I know: my kids, my dad, my students, my friends. Scroll to see them, or open one and try it.</p></div>
+    <ul class="names"><li><a href="#game">The Last World War</a></li><li><a href="#routines">Routines</a></li><li><a href="#law">Law watch</a></li><li><a href="#coach">Coach</a></li><li><a href="#weather">Mattmar&#39;s weather</a></li><li><a href="#party">Party Doctor Party</a></li><li><a href="#seating">Bordsplacering</a></li><li><a href="#mello">Familje-Mello</a></li><li><a href="#city">Patchwork City</a></li><li><a href="#fastclogit">fastclogit</a></li><li><a href="#cup">World Cup model</a></li><li><a href="#trust">Trust the Process</a></li></ul>
+  </div>
+  <div class="strip" id="strip" aria-hidden="true"><a href="#game" tabindex="-1"><img src="img/game-2.webp" alt=""></a><a href="#weather" tabindex="-1"><img src="img/weather-1.webp" alt=""></a><a href="#party" tabindex="-1"><img src="img/party-1.webp" alt=""></a><a href="#routines" tabindex="-1"><img src="img/routine-3.webp" alt=""></a><a href="#city" tabindex="-1"><img src="img/city-1.webp" alt=""></a><a href="#mello" tabindex="-1"><img src="img/mello-1.webp" alt=""></a><a href="#seating" tabindex="-1"><img src="img/seating-2.webp" alt=""></a><a href="#cup" tabindex="-1"><img src="img/cup-1.webp" alt=""></a></div>
+</header>
+<main>
+<section class="ch" id="game" style="--bg:#1c1633;--fg:#f4efff;--n:3;--ac:#f5c65b">
+  <div class="stage">
+    <div class="txt">
+      <p class="who">For my three kids</p>
+      <h2>The Last World War</h2>
+      <p>They wanted swords, loot and bosses. I wanted them to learn English. So the words became the weapons.</p>
+      <ol class="steps"><li class=on>Three heroes, one lost book of words.</li><li>Five worlds of levels, with a shop and a blacksmith on the way.</li><li>Hear the word, pick the answer, and the hero strikes.</li></ol>
+      <p class="links"><a class="go" href="/lastworldwar/">Play the game</a></p>
+    </div>
+    <div class="shots" style="--ar:1600/1118" tabindex="-1"><figure class=on><img src="img/game-1.webp" width="1600" height="1118" alt="Title screen: three small heroes look out over a dark land"><figcaption>Three heroes, one lost book of words.</figcaption></figure><figure><img src="img/game-2.webp" width="1600" height="1118" alt="A green pixel-art map with a path between levels"><figcaption>Five worlds of levels, with a shop and a blacksmith on the way.</figcaption></figure><figure><img src="img/game-3.webp" width="1600" height="1118" alt="A hero faces a small plant creature. The word cat is shown with a picture"><figcaption>Hear the word, pick the answer, and the hero strikes.</figcaption></figure></div>
+  </div>
+</section>
+<section class="ch flip" id="routines" style="--bg:#efe8da;--fg:#2a2722;--n:3;--ac:#5c7351">
+  <div class="stage">
+    <div class="txt">
+      <p class="who">For the same kids, before school</p>
+      <h2>Routines</h2>
+      <p>Every morning needed the same reminders, three times over. Now a screen on the wall does the reminding, and I get to drink my coffee.</p>
+      <ol class="steps"><li class=on>One list per child, and a clock that shows when it is time to go.</li><li>Each child has an animal that grows with every tick.</li><li>Everything done: the animal is grown up and gets a gadget for the day.</li></ol>
+      <p class="links"><a class="go" href="/routine-app/">Try the app</a></p>
+    </div>
+    <div class="shots" style="--ar:1600/1117" tabindex="-1"><figure class=on><img src="img/routine-1.webp" width="1600" height="1117" alt="Three empty checklists under a large clock" loading=lazy><figcaption>One list per child, and a clock that shows when it is time to go.</figcaption></figure><figure><img src="img/routine-2.webp" width="1600" height="1117" alt="Some tasks are ticked off and the animals have grown" loading=lazy><figcaption>Each child has an animal that grows with every tick.</figcaption></figure><figure><img src="img/routine-3.webp" width="1600" height="1117" alt="One child has finished everything" loading=lazy><figcaption>Everything done: the animal is grown up and gets a gadget for the day.</figcaption></figure></div>
+  </div>
+</section>
+<section class="ch" id="law" style="--bg:#e3e9f1;--fg:#111c2b;--n:1;--ac:#1f4f96">
+  <div class="stage">
+    <div class="txt">
+      <p class="who">For people who have to keep up with the law</p>
+      <h2>Law watch</h2>
+      <p>Sweden changes its laws almost every working day. Some companies still follow along by hand, one PDF at a time.</p><p>This reads each new law when it is published, compares it word for word with the old text, and passes it to a person who decides what it means.</p>
+      
+      <p class="note">The board replays real laws from December 2026. It is not a live feed.</p>
+    </div>
+    <div class="board" id="board" role="img" aria-label="A board of new Swedish laws. Each one is fetched, compared with the old text and made ready for review."><div class="bh"><span class="dot"></span>Law watch<span class="clock"></span></div><div class="rows"></div><div class="diff"><span class="dn">SFS 2026:2245, 4 kap. 11 a §</span><p>Ett tillstånd <ins>av regeringen</ins> att sända tv eller sökbar text-tv enligt 3 § får förenas med de villkor som anges i 9 § 1–4, 6–9, 14 och 16.</p></div></div>
+  </div>
+</section>
+<section class="ch flip" id="coach" style="--bg:#080c18;--fg:#e8ecf7;--n:1;--ac:#8f95ff">
+  <div class="stage">
+    <div class="txt">
+      <p class="who">For training with a body that complains</p>
+      <h2>Coach</h2>
+      <p>A strength app that knows which muscles are rested and what hurts, and has the workout ready when you walk into the gym.</p><p>It is the biggest thing I have built on my own time, so it has its own page.</p>
+      
+      <p class="links"><a class="go" href="/coach/">Visit Coach</a></p>
+    </div>
+    <div class="phones" style="--ar:700/989" tabindex="-1"><figure class=on><img src="img/coach-1.webp" width="700" height="989" alt="Today&amp;#39;s session: a list of exercises with pictures, sets and reps" loading=lazy><figcaption></figcaption></figure><figure><img src="img/coach-2.webp" width="700" height="989" alt="A question about where it hurts, with a grid of body regions" loading=lazy><figcaption></figcaption></figure></div>
+  </div>
+</section>
+<section class="ch" id="weather" style="--bg:#c9dbea;--fg:#10202f;--n:3;--ac:#17466f">
+  <div class="stage">
+    <div class="txt">
+      <p class="who">For my dad</p>
+      <h2>Mattmar&#39;s weather</h2>
+      <p>My dad follows the weather closely. He got his own weather service, for one small place in Jämtland, with letters big enough to read without glasses.</p>
+      <ol class="steps"><li class=on>The weather right now, and the road camera on the E14.</li><li>Where the rain and snow is, and where it is going.</li><li>Is this winter unusual? Compare with every year since 1940.</li></ol>
+      <p class="links"><a class="go" href="/mattmar/">See the weather in Mattmar</a><a class="also" href="/mattmar/historik/">Weather since 1940</a></p>
+    </div>
+    <div class="shots" style="--ar:1600/1075" tabindex="-1"><figure class=on><img src="img/weather-1.webp" width="1600" height="1075" alt="Minus 9.3 degrees in large type next to a road camera" loading=lazy><figcaption>The weather right now, and the road camera on the E14.</figcaption></figure><figure><img src="img/weather-2.webp" width="1600" height="1075" alt="A radar map of rain and snow over Jämtland" loading=lazy><figcaption>Where the rain and snow is, and where it is going.</figcaption></figure><figure><img src="img/weather-3.webp" width="1600" height="1075" alt="History page with highest and lowest temperatures" loading=lazy><figcaption>Is this winter unusual? Compare with every year since 1940.</figcaption></figure></div>
+  </div>
+</section>
+<section class="ch flip" id="party" style="--bg:#2552b8;--fg:#f6f1e7;--n:3;--ac:#f7a8cb">
+  <div class="stage">
+    <div class="txt">
+      <p class="who">For 54 party guests</p>
+      <h2>Party Doctor Party</h2>
+      <p>I got my PhD in December 2026 and threw a party. The invitation has my head falling down the page as you scroll.</p>
+      <ol class="steps"><li class=on>It starts in a doctoral hat.</li><li>It lands in a gown.</li><li>Then it rides a regression line. Not peer reviewed.</li></ol>
+      <p class="links"><a class="go" href="/party/">Open the invitation</a><a class="also" href="/party/concepts/">The five versions I chose between</a></p>
+    </div>
+    <div class="shots" style="--ar:1600/1075" tabindex="-1"><figure class=on><img src="img/party-1.webp" width="1600" height="1075" alt="Party Doctor Party in large type next to a cut-out head in a doctoral hat" loading=lazy><figcaption>It starts in a doctoral hat.</figcaption></figure><figure><img src="img/party-2.webp" width="1600" height="1075" alt="The letter, with the head in a gown and a crown" loading=lazy><figcaption>It lands in a gown.</figcaption></figure><figure><img src="img/party-3.webp" width="1600" height="1075" alt="The head rides along a regression line" loading=lazy><figcaption>Then it rides a regression line. Not peer reviewed.</figcaption></figure></div>
+  </div>
+</section>
+<section class="ch" id="seating" style="--bg:#e4ddcf;--fg:#22201c;--n:3;--ac:#1f5f5b">
+  <div class="stage">
+    <div class="txt">
+      <p class="who">For whoever has to seat the dinner</p>
+      <h2>Bordsplacering</h2>
+      <p>The same party needed a seating plan. So I made something to think with: drag people into clusters because they would get on, let anyone be in several, and say who really has to sit together.</p><p>Then the computer tries a great many seatings and shows you the best ones. It is in Swedish, and the guests here are invented.</p>
+      <ol class="steps"><li class=on>Clusters to the left. The tables are filled at random, and nearly everything is wrong.</li><li>A suggestion: every couple together, every rule kept, and friends within reach.</li><li>The rules, from who sits side by side to who should not share a table.</li></ol>
+      <p class="links"><a class="go" href="/seating/">Seat a dinner</a></p>
+    </div>
+    <div class="shots" style="--ar:1600/1067" tabindex="-1"><figure class=on><img src="img/seating-1.webp" width="1600" height="1067" alt="Clusters of guests to the left, two long tables to the right, and a list of what is wrong" loading=lazy><figcaption>Clusters to the left. The tables are filled at random, and nearly everything is wrong.</figcaption></figure><figure><img src="img/seating-2.webp" width="1600" height="1067" alt="The same dinner after the computer has suggested seats" loading=lazy><figcaption>A suggestion: every couple together, every rule kept, and friends within reach.</figcaption></figure><figure><img src="img/seating-3.webp" width="1600" height="1067" alt="The list of rules, each marked as kept" loading=lazy><figcaption>The rules, from who sits side by side to who should not share a table.</figcaption></figure></div>
+  </div>
+</section>
+<section class="ch flip" id="mello" style="--bg:#231552;--fg:#f3ecff;--n:1;--ac:#ff7fc0">
+  <div class="stage">
+    <div class="txt">
+      <p class="who">For the family sofa</p>
+      <h2>Familje-Mello</h2>
+      <p>Our own song contest. Everyone picks songs, the TV is the stage, and the phones become voting remotes. Nobody can see who gave what, which keeps the peace.</p>
+      
+      <p class="links"><a class="go" href="/familjemello/">Host a contest</a></p>
+    </div>
+    <div class="shots" style="--ar:1600/1000" tabindex="-1"><figure class=on><img src="img/mello-1.webp" width="1600" height="1000" alt="Start screen with a code to scan and a list of songs" loading=lazy><figcaption>Scan the code to vote from your phone.</figcaption></figure></div>
+  </div>
+</section>
+<section class="ch" id="city" style="--bg:#f2f2ef;--fg:#1b1d1f;--n:3;--ac:#b4532a">
+  <div class="stage">
+    <div class="txt">
+      <p class="who">For students, and people who like maps</p>
+      <h2>Patchwork City</h2>
+      <p>Segregation can be measured in many ways, and the measures disagree. Paint a city, draw a motorway through it, and see what each of them says.</p>
+      <ol class="steps"><li class=on>Two groups, one seam, and a motorway you can drag.</li><li>Colour the map by what the motorway does to the people near it.</li><li>A checkerboard is completely segregated by one measure and well mixed by another.</li></ol>
+      <p class="links"><a class="go" href="/simulation/patchwork-city/">Paint a city</a><a class="also" href="/simulation/">More simulations</a></p>
+    </div>
+    <div class="shots" style="--ar:1600/1000" tabindex="-1"><figure class=on><img src="img/city-1.webp" width="1600" height="1000" alt="A city of orange and blue dots with a motorway" loading=lazy><figcaption>Two groups, one seam, and a motorway you can drag.</figcaption></figure><figure><img src="img/city-2.webp" width="1600" height="1000" alt="The same city with an overlay around the motorway" loading=lazy><figcaption>Colour the map by what the motorway does to the people near it.</figcaption></figure><figure><img src="img/city-3.webp" width="1600" height="1000" alt="A checkerboard city" loading=lazy><figcaption>A checkerboard is completely segregated by one measure and well mixed by another.</figcaption></figure></div>
+  </div>
+</section>
+<section class="ch flip" id="fastclogit" style="--bg:#f3d35c;--fg:#1d1a10;--n:1;--ac:#1d1a10">
+  <div class="stage">
+    <div class="txt">
+      <p class="who">For one impatient sociologist (me)</p>
+      <h2>fastclogit</h2>
+      <p>My research asks who chooses whom among millions of possible couples. The standard R function is excellent, but at that size it takes too long and wants too much memory. So I wrote a faster one.</p><p>Storing the data differently took one of my real models from 95 minutes to 80 seconds.</p>
+      
+      <p class="links"><a class="go" href="https://github.com/jeppelina/fastclogit">Get the R package</a></p>
+    </div>
+    <div class="race" id="race"><p class="rh">1,000,000 rows, 90 columns, the same answer</p>
+<div class="lane"><span>fastclogit</span><b>0.62 s</b><i><em></em></i></div><div class="lane slow"><span>survival::clogit</span><b>45.23 s</b><i><em></em></i></div>
+<button type="button" class="go">Race them in real time</button><p class="note">Measured on one machine, with the sparse version of fastclogit. The bars replay those times. With small data there is little to gain.</p></div>
+  </div>
+</section>
+<section class="ch" id="cup" style="--bg:#0b0b0d;--fg:#ecebe4;--n:3;--ac:#f5e000">
+  <div class="stage">
+    <div class="txt">
+      <p class="who">For one fantasy league</p>
+      <h2>World Cup model</h2>
+      <p>It predicted how every player would score at the 2026 World Cup, and published its own report card after the matches.</p>
+      <ol class="steps"><li class=on>A prediction for every player, posted before kick-off.</li><li>Best in the quarter-finals. Worst surprise: Norway beating Brazil.</li><li>And a rival whose predictions kept changing after the matches.</li></ol>
+      <p class="links"><a class="go" href="/copa/">See the predictions</a><a class="also" href="/copa/evaluate/">Report card</a><a class="also" href="/copa/cacogate/">The Caco-gate affair</a></p>
+    </div>
+    <div class="shots" style="--ar:1600/1000" tabindex="-1"><figure class=on><img src="img/cup-1.webp" width="1600" height="1000" alt="A table of players with predicted growth" loading=lazy><figcaption>A prediction for every player, posted before kick-off.</figcaption></figure><figure><img src="img/cup-2.webp" width="1600" height="1000" alt="Evaluation page with error measures per round" loading=lazy><figcaption>Best in the quarter-finals. Worst surprise: Norway beating Brazil.</figcaption></figure><figure><img src="img/cup-3.webp" width="1600" height="1000" alt="A table comparing posted and later predictions" loading=lazy><figcaption>And a rival whose predictions kept changing after the matches.</figcaption></figure></div>
+  </div>
+</section>
+<section class="ch flip small" id="trust" style="--bg:#ddd6c6;--fg:#29251d;--n:1;--ac:#5b4a2c">
+  <div class="stage">
+    <div class="txt">
+      <p class="who">An early one, unfinished</p>
+      <h2>Trust the Process</h2>
+      <p>An accountant goes looking for his wife at a spiritual retreat. You can play the beginning.</p>
+      
+      <p class="links"><a class="go" href="/trust-the-process/prototype/trust-the-process.html">Play the prototype</a></p>
+    </div>
+    <div class="shots" style="--ar:1200/900" tabindex="-1"><figure class=on><img src="img/trust-1.webp" width="1200" height="900" alt="A lone figure walks towards a retreat at dusk" loading=lazy><figcaption></figcaption></figure></div>
+  </div>
+</section>
+</main>
+<footer>
+  <p>I write most of the code together with an AI. The ideas usually come from the person the thing was made for, and so do the complaints.</p>
+  <p><a href="/">Jesper Lindmarker</a><br><a href="mailto:jesper.lindmarker@gmail.com">jesper.lindmarker@gmail.com</a></p>
+</footer>
+<script>
+(() => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, wide = matchMedia('(min-width:900px)');
+  // Scrolling moves the strip sideways and each chapter through its screens
+  const strip = document.getElementById('strip'), chs = [...document.querySelectorAll('.ch')].filter(c => c.querySelectorAll('.shots figure').length > 1);
+  let tick = false;
+  function upd() {
+    tick = false; const vh = innerHeight;
+    if (!calm && scrollY < vh * 1.2) strip.style.transform = `translateX(${-scrollY * .55}px)`;
+    if (wide.matches) for (const c of chs) { const r = c.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) continue; const n = c.querySelectorAll('.shots figure').length, k = Math.max(0, Math.min(n - 1, Math.floor((-r.top + vh * .3) / (r.height - vh * .4) * n)));
+      if (c._k !== k) { c._k = k; ['.shots figure', '.steps li'].forEach(s => c.querySelectorAll(s).forEach((e, i) => e.classList.toggle('on', i === k))); } }
+  }
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true }); addEventListener('resize', upd); upd();
+
+  // Law board: real titles from Svensk författningssamling, December 2026
+  const LAWS = [['2026:2245', 'Lag om ändring i radio- och tv-lagen'], ['2026:2244', 'Avgifter till Strålsäkerhetsmyndigheten'], ['2026:2243', 'Lag om ändring i lagen om ekonomiska föreningar'], ['2026:2242', 'Statligt stöd till transporter till och från Gotland'], ['2026:2241', 'Transportstyrelsens olycksdatabas'], ['2026:2239', 'Statsbidrag till verksamheter för asylsökande'], ['2026:2236', 'Förordning om elstöd till konsumenter för oktober–december 2026'], ['2026:2233', 'Instruktion för Finansinspektionen'], ['2026:2232', 'Statliga myndigheters beredskap'], ['2026:2231', 'Skydd för personer som rapporterar om missförhållanden'], ['2026:2229', 'Registrering av verkliga huvudmän'], ['2026:2225', 'Miljöledning i statliga myndigheter'], ['2026:2222', 'Ändring i aktiebolagsförordningen'], ['2026:2220', 'Ändring i förordningen om belastningsregister']].reverse();
+  const rows = document.querySelector('.rows'), clock = document.querySelector('.clock'); let list = [], next = 0, on = false;
+  const H = () => wide.matches ? 52 : 64, GL = 'ABCDEFGHKLMNPRSTUVXYZ0123456789';
+  function flip(el, txt) { if (calm) { el.textContent = txt; return; } let f = 0; const id = setInterval(() => { f++; el.textContent = [...txt].map((c, i) => i < f || c === ' ' ? c : GL[Math.random() * GL.length | 0]).join(''); if (f >= txt.length) clearInterval(id); }, 32); }
+  const put = () => list.forEach((r, i) => { r.style.transform = `translateY(${i * H()}px)`; });
+  function add(quiet) {
+    const [n, t] = LAWS[next++ % LAWS.length], r = document.createElement('div'); r.className = 'lr'; r.innerHTML = '<span class="n"></span><span class="t"></span><span class="s"></span>'; const [a, b, s] = r.children; b.textContent = t; rows.append(r); list.unshift(r); while (list.length > 9) list.pop().remove();
+    if (quiet) { a.textContent = 'SFS ' + n; s.textContent = 'For review'; s.classList.add('r'); }
+    else { r.classList.add('in'); r.style.transform = `translateY(${-H()}px)`; r.offsetWidth; r.classList.remove('in'); flip(a, 'SFS ' + n); flip(s, 'Fetched'); setTimeout(() => flip(s, 'Compared'), 2300); setTimeout(() => { flip(s, 'For review'); s.classList.add('r'); }, 5200); }
+    put();
+  }
+  for (let i = 0; i < 8; i++) add(true); addEventListener('resize', put);
+  const time = () => { clock.textContent = new Date().toLocaleTimeString('sv-SE'); }; time();
+  new IntersectionObserver(e => { on = e[0].isIntersecting; }, { threshold: .2 }).observe(document.getElementById('board'));
+  if (!calm) { setInterval(() => { if (on && !document.hidden) add(); }, 2700); setInterval(() => { if (on) time(); }, 1000); }
+
+  // The race runs on a real clock
+  const race = document.getElementById('race'), btn = race.querySelector('button'), lanes = [...race.querySelectorAll('.lane')], T = [0.62, 45.23];
+  btn.addEventListener('click', () => { btn.disabled = true; const t0 = performance.now(); (function f() { const t = (performance.now() - t0) / 1000; lanes.forEach((l, i) => { l.querySelector('em').style.scale = Math.min(t, T[i]) / T[1] + ' 1'; l.querySelector('b').textContent = Math.min(t, T[i]).toFixed(2) + ' s'; }); btn.textContent = t < T[0] ? 'Go!' : t < T[1] ? `One is done. ${Math.ceil(T[1] - t)} seconds to go` : 'Race again'; if (t < T[1]) requestAnimationFrame(f); else btn.disabled = false; })(); });
+})();
+</script>
+<script src="/assets/js/analytics.js" defer></script>
+</body>
+</html>

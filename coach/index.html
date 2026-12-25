@@ -3,363 +3,104 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coach — it knows your body</title>
-<meta name="description" content="A strength coach that learns your goals, your lifts, and your injuries. Show up at the gym and it tells you exactly what to train today.">
+<title>Coach · It knows what hurts</title>
+<meta name="description" content="A strength app that knows your lifts, which muscles are rested and what hurts, and has today's workout ready when you walk in.">
 <link rel="canonical" href="https://www.jesperlindmarker.com/coach/">
 <link rel="icon" href="icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<meta property="og:title" content="Coach — it knows your body">
-<meta property="og:description" content="Learns your goals, your lifts, and your injuries. Show up and it tells you exactly what to train today.">
+<meta property="og:title" content="Coach">
+<meta property="og:description" content="A strength app that knows your lifts, which muscles are rested and what hurts.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.jesperlindmarker.com/coach/">
 <meta property="og:image" content="https://www.jesperlindmarker.com/coach/icon.png">
 <meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#0b1120; --bg-2:#0f172a; --card:#172033; --card-2:#1e293b;
-    --line:rgba(148,163,184,.13); --line-2:rgba(148,163,184,.22);
-    --txt:#e7ecf4; --mut:#93a1b5; --dim:#5f6c81;
-    --accent:#6366f1; --accent-2:#818cf8;
-    --fresh:#10b981; --ready:#84cc16; --working:#f59e0b; --smashed:#f43f5e; --idle:#334155;
-    --maxw:1080px;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--txt);
-    font-family:'Inter',system-ui,-apple-system,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
-  a{color:inherit}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(22px,5vw,48px)}
-  .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-2);font-weight:600;margin:0}
-  h1,h2{letter-spacing:-.03em;font-weight:800;margin:0}
-  h2{font-size:clamp(28px,4vw,40px);line-height:1.06}
-  .muted{color:var(--mut)}
-
-  /* top bar */
-  .top{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);
-    background:color-mix(in srgb,var(--bg) 80%,transparent);border-bottom:1px solid var(--line)}
-  .top-inner{max-width:var(--maxw);margin:0 auto;padding:13px clamp(22px,5vw,48px);display:flex;align-items:center;justify-content:space-between}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none}
-  .brand img{width:26px;height:26px;border-radius:7px}
-  .btn{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:15px;padding:13px 22px;
-    border-radius:13px;text-decoration:none;border:1px solid transparent;transition:transform .15s,background .2s,border-color .2s}
-  .btn:active{transform:scale(.98)}
-  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 12px 30px -12px rgba(99,102,241,.75)}
-  .btn-primary:hover{background:#5457e6}
-  .btn-ghost{border-color:var(--line-2);color:var(--txt)}
-  .btn-ghost:hover{border-color:var(--accent-2)}
-  .btn-sm{padding:9px 16px;font-size:13.5px;border-radius:11px}
-
-  /* hero */
-  .hero{position:relative;overflow:hidden}
-  .hero::before{content:"";position:absolute;inset:-25% -10% auto -10%;height:560px;
-    background:radial-gradient(58% 60% at 68% 0%,rgba(99,102,241,.20),transparent 70%);pointer-events:none}
-  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:86px 0 92px;position:relative}
-  h1{font-size:clamp(44px,6.4vw,68px);line-height:1}
-  .lead{font-size:19px;color:var(--mut);margin:22px 0 0;max-width:32ch}
-  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-
-  /* device / shot frames */
-  .phone{justify-self:center;width:300px;max-width:100%;border-radius:40px;padding:11px;
-    background:linear-gradient(160deg,#212c42,#0c1322);border:1px solid var(--line-2);
-    box-shadow:0 44px 90px -34px rgba(0,0,0,.85)}
-  .phone-screen{position:relative;background:var(--bg);border-radius:30px;overflow:hidden;border:1px solid var(--line);padding:20px 16px 18px}
-  .notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:98px;height:20px;background:#05080f;border-radius:0 0 14px 14px;z-index:2}
-  .scr-top{display:flex;align-items:baseline;justify-content:space-between;margin:14px 2px 4px}
-  .scr-top .h{font-size:17px;font-weight:700}
-  .scr-top .s{font-size:11.5px;color:var(--dim)}
-  .scr-sub{font-size:12px;color:var(--mut);margin:0 2px 8px}
-  .phone .map{width:100%;display:block;margin:2px 0 4px}
-  .legend{display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:center;margin-top:6px}
-  .legend span{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;color:var(--mut)}
-  .legend i{width:8px;height:8px;border-radius:50%}
-  .scr-cta{margin-top:14px;background:var(--accent);color:#fff;text-align:center;font-weight:600;font-size:13.5px;padding:11px;border-radius:12px}
-
-  /* framed screenshot */
-  .shot{justify-self:center;width:300px;max-width:100%;border-radius:30px;overflow:hidden;
-    border:1px solid var(--line-2);background:var(--bg);
-    box-shadow:0 44px 90px -34px rgba(0,0,0,.85);line-height:0}
-  .shot img{width:100%;display:block}
-
-  /* feature rows */
-  .feature{padding:74px 0}
-  .feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-  .feature.reverse .feature-grid{direction:rtl}
-  .feature.reverse .feature-grid>*{direction:ltr}
-  .feature h2{margin-top:14px}
-  .feature p{color:var(--mut);font-size:17px;margin:18px 0 0;max-width:42ch}
-  .metarow{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-  .pill{font-size:12.5px;color:var(--mut);border:1px solid var(--line-2);border-radius:999px;padding:5px 12px}
-  .pill b{color:var(--txt);font-weight:600}
-
-  .band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg-2)}
-
-  /* programmes list */
-  .splitlist{display:flex;flex-direction:column;gap:8px;margin-top:6px}
-  .splitrow{display:flex;align-items:center;justify-content:space-between;gap:16px;
-    background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 16px}
-  .splitrow .nm{font-weight:600;font-size:14.5px}
-  .splitrow .cad{font-size:12px;color:var(--dim)}
-  .splitrow.on{border-color:rgba(99,102,241,.4);background:linear-gradient(90deg,rgba(99,102,241,.10),var(--card))}
-  .splitrow.on .tag{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-2);font-weight:700}
-
-  /* exercise catalog motif */
-  .catalog{display:flex;flex-direction:column;gap:8px;margin-top:6px}
-  .cx{display:flex;align-items:center;gap:13px;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px 14px}
-  .cx .thumb{width:44px;height:44px;flex:none;border-radius:9px;display:grid;place-items:center;font-size:20px;
-    background:var(--card-2);border:1px solid var(--line)}
-  .cx .nm{font-weight:600;font-size:14.5px}
-  .cx .tg{font-size:12px;color:var(--dim);margin-top:2px}
-
-  /* exercise view / progression motif */
-  .ex-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:14px 2px 2px}
-  .ex-head .nm{font-size:16px;font-weight:700;letter-spacing:-.01em}
-  .ex-head .st{font-size:11.5px;color:var(--dim);flex:none}
-  .ex-prev{font-size:11.5px;color:var(--mut);margin:0 2px 12px}
-  .ex-sug{background:linear-gradient(180deg,rgba(99,102,241,.16),rgba(99,102,241,.04));
-    border:1px solid rgba(99,102,241,.42);border-radius:14px;padding:13px 14px}
-  .ex-sug .lb{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2);font-weight:700}
-  .ex-sug .wt{display:flex;align-items:baseline;gap:7px;margin-top:5px}
-  .ex-sug .kg{font-size:29px;font-weight:800;letter-spacing:-.03em;line-height:1}
-  .ex-sug .rp{font-size:13.5px;color:var(--mut);font-weight:600}
-  .ex-sug .delta{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--fresh)}
-  .ex-why{font-size:11.5px;color:var(--mut);line-height:1.45;margin:11px 2px 0}
-  .ex-why b{color:var(--txt);font-weight:600}
-  .ex-sets{display:flex;flex-direction:column;gap:6px;margin-top:13px}
-  .ex-set{display:flex;align-items:center;gap:9px;font-size:12px;background:var(--card);
-    border:1px solid var(--line);border-radius:10px;padding:9px 11px}
-  .ex-set .ix{color:var(--dim);width:36px;flex:none}
-  .ex-set .ld{font-weight:600}
-  .ex-set .rpe{margin-left:auto;color:var(--mut);font-size:11px}
-  .ex-set.done .rpe::after{content:" ✓";color:var(--fresh)}
-  .ex-set.now{border-color:rgba(99,102,241,.45);background:linear-gradient(90deg,rgba(99,102,241,.12),var(--card))}
-  .ex-set.now .ld{color:var(--accent-2)}
-
-  /* intelligence grid */
-  .under{padding:82px 0}
-  .under .intro{color:var(--mut);max-width:52ch;margin:16px 0 0;font-size:17px}
-  .icards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
-  .icard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
-  .icard .n{font-size:13px;letter-spacing:.02em;color:var(--accent-2);font-weight:700}
-  .icard h3{margin:10px 0 7px;font-size:16px;letter-spacing:-.01em;font-weight:700}
-  .icard p{margin:0;color:var(--mut);font-size:13.7px;line-height:1.5}
-
-  /* final */
-  .final{text-align:center;padding:96px 0}
-  .final h2{max-width:16ch;margin:0 auto}
-  .final p{color:var(--mut);margin:16px auto 0;max-width:40ch;font-size:17px}
-
-  footer{border-top:1px solid var(--line);padding:30px 0;color:var(--dim);font-size:13px}
-  .foot-inner{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
-  footer a{color:var(--mut);text-decoration:none}
-  footer a:hover{color:var(--txt)}
-
-  @media(max-width:760px){
-    .hero-grid{grid-template-columns:1fr;gap:44px;padding:56px 0 68px;text-align:center}
-    .lead{margin-inline:auto}.cta-row{justify-content:center}
-    .feature{padding:56px 0}
-    .feature-grid{grid-template-columns:1fr;gap:36px}
-    .feature.reverse .feature-grid{direction:ltr}
-    .feature p{margin-inline:auto}.metarow{justify-content:flex-start}
-    .icards{grid-template-columns:1fr}
-  }
+:root { --bg:#080c18; --up:#101729; --ink:#e9edf8; --soft:#a4afc6; --line:#263048; --hi:#9297ff; --hurt:#ff6b81; }
+* { box-sizing:border-box; margin:0; } html { scroll-behavior:smooth; }
+body { font:400 18px/1.55 'Hanken Grotesk',system-ui,sans-serif; background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased; }
+img,svg { display:block; } a { color:inherit; text-underline-offset:5px; } button { font:inherit; color:inherit; cursor:pointer; } ul,ol { list-style:none; padding:0; }
+:focus-visible { outline:2px solid var(--hi); outline-offset:3px; }
+.w { max-width:1240px; margin:0 auto; padding:0 5vw; }
+nav { display:flex; justify-content:space-between; align-items:center; padding-block:24px; } nav b { display:flex; align-items:center; gap:11px; font-weight:600; } nav img { width:30px; border-radius:7px; }
+h1 { font-weight:500; font-size:clamp(50px,7vw,104px); line-height:.96; letter-spacing:-.045em; margin-left:-.04em; }
+h2 { font-weight:500; font-size:clamp(34px,4vw,60px); line-height:1.02; letter-spacing:-.035em; text-wrap:balance; }
+.p { color:var(--soft); margin-top:20px; max-width:34em; }
+.hero { display:grid; grid-template-columns:1.25fr 1fr; gap:6vw; align-items:center; padding-block:5vh 14vh; } .hero .p { font-size:21px; line-height:1.45; }
+.cta { display:inline-block; background:var(--hi); color:#0a0d1c; font-weight:600; text-decoration:none; border-radius:8px; padding:13px 24px; margin-top:32px; } .cta:hover { background:#a9adff; } .sm { font-size:16px; color:var(--soft); margin-top:14px; }
+.scr { width:min(100%,360px); height:auto; border-radius:28px; box-shadow:0 0 0 1px var(--line); justify-self:center; }
+.up { background:var(--up); padding-block:14vh; }
+.demo { display:grid; grid-template-columns:minmax(0,1fr) 300px minmax(0,1.15fr); gap:4vw; align-items:start; margin-top:7vh; }
+.pick { display:grid; gap:8px; } .pick button { background:none; border:1px solid var(--line); border-radius:8px; padding:14px 18px; text-align:left; } .pick button:hover { border-color:var(--soft); } .pick button[aria-pressed=true] { background:var(--ink); color:var(--bg); border-color:var(--ink); font-weight:600; }
+.map svg { width:100%; height:auto; } .map polygon,.map circle { transition:fill .4s; } .key { display:flex; gap:20px; justify-content:center; font-size:16px; color:var(--soft); margin-top:14px; } .key i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:8px; }
+.ses li { padding:14px 0; border-bottom:1px solid var(--line); display:grid; grid-template-columns:1fr auto; gap:2px 14px; } .ses li:first-child { padding-top:0; } .ses b { font-weight:500; } .ses span { color:var(--soft); } .ses .why { grid-column:1/-1; font-size:16px; color:var(--hi); } .ses s { color:var(--soft); }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:7vw; align-items:center; padding-block:14vh; } .facts { margin-top:34px; } .facts li { padding:14px 0; border-top:1px solid var(--line); } .facts b { font-weight:600; }
+.story { margin-top:6vh; } .story li { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:5vw; padding:28px 0; border-top:1px solid var(--line); } .story b { font-weight:500; font-size:24px; line-height:1.25; letter-spacing:-.01em; } .story p { color:var(--soft); max-width:36em; }
+.end { padding-block:14vh; } footer { border-top:1px solid var(--line); padding-block:28px; color:var(--soft); }
+@media (max-width:900px) { .hero,.two,.demo,.story li { grid-template-columns:minmax(0,1fr); } .story li { gap:8px; } .map { max-width:300px; margin:auto; } .up,.two,.end { padding-block:84px; } .pick { grid-template-columns:1fr 1fr; } }
+@media (prefers-reduced-motion:reduce) { * { transition:none !important; } html { scroll-behavior:auto; } }
 </style>
 </head>
 <body>
-
-<div class="top">
-  <div class="top-inner">
-    <a class="brand" href="#top"><img src="icon.png" alt="">Coach</a>
-    <a class="btn btn-primary btn-sm" href="https://workout-coach-delta.vercel.app/">Early access</a>
-  </div>
-</div>
-
-<header class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div>
-      <p class="eyebrow">Your strength coach</p>
-      <h1 style="margin-top:16px">It knows<br>your body.</h1>
-      <p class="lead">Coach learns your goals, your lifts, and the injuries you train around. Walk into the gym and it tells you exactly what to do today.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://workout-coach-delta.vercel.app/">
-          Open Coach
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a class="btn btn-ghost" href="#what">What it does</a>
-      </div>
-    </div>
-
-    <div class="phone">
-      <div class="phone-screen">
-        <div class="notch"></div>
-        <div class="scr-top"><span class="h">This week</span><span class="s">Wed · Push day</span></div>
-        <p class="scr-sub">Chest and quads still smashed. Back and hamstrings ready.</p>
-        <img class="map" src="bodymap.svg" alt="Body map with each muscle coloured by how recovered it is">
-        <div class="legend">
-          <span><i style="background:var(--fresh)"></i>fresh</span>
-          <span><i style="background:var(--ready)"></i>ready</span>
-          <span><i style="background:var(--working)"></i>working</span>
-          <span><i style="background:var(--smashed)"></i>smashed</span>
-          <span><i style="background:var(--idle)"></i>idle</span>
-        </div>
-        <div class="scr-cta">Plan today's session</div>
-      </div>
-    </div>
-  </div>
+<nav class="w"><b><img src="icon.png" alt="">Coach</b><a href="/made/">More things I have made</a></nav>
+<header class="hero w">
+  <div><h1>It knows what hurts</h1><p class="p">Coach is a strength app. It knows your lifts, which muscles are rested and what bothers you, and it has today's workout ready when you walk into the gym.</p><a class="cta" href="https://workout-coach-delta.vercel.app/">Open Coach</a><p class="sm">By invitation for now. You need an account to log in.</p></div>
+  <img class="scr" src="img/session.png" width="920" height="1300" alt="Today's session in the app: exercises with pictures, sets, reps and how hard each should feel">
 </header>
-
-<!-- 1 · the core promise -->
-<section class="feature band" id="what">
-  <div class="wrap feature-grid">
-    <div>
-      <p class="eyebrow">At the gym</p>
-      <h2>Exactly what to do,<br>in order.</h2>
-      <p>Open the app and today's session is already built: the right exercises for your goals, the sets and reps, the effort to aim for, sequenced for the workout. You just lift.</p>
-      <div class="metarow">
-        <span class="pill">sets · reps · <b>target RPE</b></span>
-        <span class="pill">built from <b>your recovery</b></span>
-        <span class="pill"><b>no</b> planning</span>
-      </div>
-    </div>
-    <div class="shot"><img src="img/session.png" alt="Today's session: a list of exercises, each with a demonstration image, sets, reps and target effort"></div>
+<section class="up"><div class="w">
+  <h2>Tell it what bothers you today</h2>
+  <p class="p">Most apps offer to skip the exercise. Coach asks which kind of load provokes the pain, and finds another way to train the same muscles.</p>
+  <div class="demo">
+    <div class="pick" id="pick" role="group" aria-label="What bothers you"></div>
+    <div class="map"><div id="map"></div><p class="key"><span><i style="background:#7d83f5"></i>Trained today</span><span><i style="background:var(--hurt)"></i>Hurts</span></p></div>
+    <ol class="ses" id="ses" aria-live="polite"></ol>
   </div>
+  <p class="sm" style="margin-top:40px">A simplified example. The app looks at much more: 40 kinds of load, from deep knee bends to hanging by the fingers.</p>
+</div></section>
+<section class="two w">
+  <img class="scr" src="img/injury.png" width="920" height="1565" loading="lazy" alt="The app asks where it bothers you, with a grid of body regions">
+  <div><h2>The thinking is done before you arrive</h2>
+    <ul class="facts">
+      <li><b>Rest.</b> It follows 43 muscles and plans from the ones that have recovered.</li>
+      <li><b>Weight.</b> It suggests what to put on the bar from how your last sets went and how hard they felt.</li>
+      <li><b>Plan.</b> Seven programmes, from two to six days a week, with a lighter week built in.</li>
+      <li><b>Choice.</b> More than 700 exercises with pictures. Swap one, and it ranks what fits instead.</li>
+    </ul></div>
 </section>
-
-<!-- 2 · the niche: injuries -->
-<section class="feature reverse">
-  <div class="wrap feature-grid">
-    <div>
-      <p class="eyebrow">The part most apps skip</p>
-      <h2>It trains around<br>your injuries.</h2>
-      <p>Tell Coach where it bothers you. It translates that into the exact movements and loads to avoid, then rebuilds every session around them: dropping what provokes the pain, keeping the muscle worked, easing effort where it needs to.</p>
-      <div class="metarow">
-        <span class="pill"><b>34</b> movement stressors</span>
-        <span class="pill"><b>11</b> body regions</span>
-        <span class="pill">graded by <b>severity</b></span>
-      </div>
-    </div>
-    <div class="shot"><img src="img/injury.png" alt="Injury assessment asking where it bothers you, with a grid of body regions"></div>
-  </div>
-</section>
-
-<!-- 3 · exercise library -->
-<section class="feature band">
-  <div class="wrap feature-grid">
-    <div>
-      <p class="eyebrow">The library</p>
-      <h2>700+ lifts,<br>every one illustrated.</h2>
-      <p>Each exercise carries a demonstration image, the muscles it works, and coaching cues. Swap any lift and Coach ranks the alternatives that actually fit: your goals, your gym, and what you have trained recently.</p>
-      <div class="metarow">
-        <span class="pill"><b>700+</b> strength exercises</span>
-        <span class="pill"><b>43</b> muscles mapped</span>
-        <span class="pill">smart <b>swap</b> &amp; search</span>
-      </div>
-    </div>
-    <div>
-      <div class="catalog">
-        <div class="cx"><span class="thumb">🏋️</span><div><div class="nm">Barbell Squat</div><div class="tg">Quads · Glutes · Core</div></div></div>
-        <div class="cx"><span class="thumb">💪</span><div><div class="nm">Romanian Deadlift</div><div class="tg">Hamstrings · Glutes</div></div></div>
-        <div class="cx"><span class="thumb">🤸</span><div><div class="nm">Pull-up</div><div class="tg">Lats · Biceps</div></div></div>
-        <div class="cx"><span class="thumb">🏋️</span><div><div class="nm">Incline Bench Press</div><div class="tg">Chest · Front delts · Triceps</div></div></div>
-      </div>
-      <p style="font-size:13px;color:var(--dim);margin:14px 2px 0">Every entry: image, muscle involvement, cues, and how to progress it.</p>
-    </div>
-  </div>
-</section>
-
-<!-- 4 · programmes -->
-<section class="feature reverse">
-  <div class="wrap feature-grid">
-    <div>
-      <p class="eyebrow">The plan</p>
-      <h2>A programme that adapts, not a PDF.</h2>
-      <p>Pick how often you train. Coach fits a proven split and scales the volume to match, tracks your hard sets per muscle against evidence-based ranges, and schedules a lighter week before you stall.</p>
-    </div>
-    <div>
-      <div class="splitlist">
-        <div class="splitrow on"><div><div class="nm">Full body 3×/week</div><div class="cad">A / B / C rotation</div></div><span class="tag">Yours</span></div>
-        <div class="splitrow"><div><div class="nm">Upper / Lower 4×/week</div><div class="cad">2× frequency per muscle</div></div><span class="cad">4 days</span></div>
-        <div class="splitrow"><div><div class="nm">Push / Pull / Legs 6×/week</div><div class="cad">advanced, high frequency</div></div><span class="cad">6 days</span></div>
-        <div class="splitrow"><div><div class="nm">Full body 2×/week</div><div class="cad">volume auto-scaled up</div></div><span class="cad">2 days</span></div>
-      </div>
-      <p style="font-size:13px;color:var(--dim);margin:14px 2px 0">Seven templates. Deload scheduled roughly every six weeks, earlier if you are grinding.</p>
-    </div>
-  </div>
-</section>
-
-<!-- 5 · smart progression -->
-<section class="feature band" id="progression">
-  <div class="wrap feature-grid">
-    <div>
-      <p class="eyebrow">Smart progression</p>
-      <h2>It puts the number<br>on the bar.</h2>
-      <p>No more guessing at the rack or repeating last week by default. Coach reads your history with the lift, where you sit in the rep range, the effort you logged, and the direction you have been trending, then suggests the weight for the set in front of you.</p>
-      <div class="metarow">
-        <span class="pill">your <b>training history</b></span>
-        <span class="pill">the <b>rep range</b></span>
-        <span class="pill">logged <b>RPE</b></span>
-        <span class="pill"><b>progression trend</b></span>
-      </div>
-    </div>
-
-    <div class="phone">
-      <div class="phone-screen">
-        <div class="notch"></div>
-        <div class="ex-head"><span class="nm">Barbell Squat</span><span class="st">Set 3 of 4</span></div>
-        <p class="ex-prev">Last time: 82.5 kg × 8 at RPE 7.5</p>
-        <div class="ex-sug">
-          <div class="lb">Suggested</div>
-          <div class="wt"><span class="kg">85</span><span class="rp">kg × 8 · RPE 8</span><span class="delta">+2.5 kg</span></div>
-        </div>
-        <p class="ex-why">Last session came in <b>under target effort</b> and you are mid rep range, so the load steps up rather than the reps.</p>
-        <div class="ex-sets">
-          <div class="ex-set done"><span class="ix">Set 1</span><span class="ld">82.5 kg × 8</span><span class="rpe">RPE 7</span></div>
-          <div class="ex-set done"><span class="ix">Set 2</span><span class="ld">85 kg × 8</span><span class="rpe">RPE 7.5</span></div>
-          <div class="ex-set now"><span class="ix">Set 3</span><span class="ld">85 kg × 8</span><span class="rpe">now</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 6 · intelligence -->
-<section class="under">
-  <div class="wrap">
-    <p class="eyebrow">Under the hood</p>
-    <h2>Not a workout randomiser.</h2>
-    <p class="intro">Every session is the output of a real model of your training, not a shuffle of exercises. A few of the moving parts:</p>
-    <div class="icards">
-      <div class="icard"><div class="n">Recovery model</div><h3>It tracks 43 muscles</h3><p>Freshness and weekly volume per muscle, not a blunt "chest day". That heatmap on the home screen is the state it plans from.</p></div>
-      <div class="icard"><div class="n">Volume science</div><h3>Between too little and too much</h3><p>Each muscle is steered inside its productive weekly range, from the minimum that grows to the most you can recover from.</p></div>
-      <div class="icard"><div class="n">Injury routing</div><h3>34 movement stressors</h3><p>Pain becomes mechanical stressors, then every candidate lift is checked against them and excluded, substituted, or eased.</p></div>
-      <div class="icard"><div class="n">Mesocycles</div><h3>Deloads before you stall</h3><p>Rising effort or repeated stalls trigger a lighter week automatically, halving volume and capping the effort.</p></div>
-      <div class="icard"><div class="n">Selection</div><h3>Every lift is scored</h3><p>Goal fit, equipment, recency, and your own more/less feedback combine into the pick, so it rotates without drifting.</p></div>
-      <div class="icard"><div class="n">Progression</div><h3>It reads your last sets</h3><p>The next set is suggested from how the recent ones actually went, nudging weight or reps and flagging anything odd.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="final band">
-  <div class="wrap">
-    <h2>Show up. It handles the rest.</h2>
-    <p>Open Coach, glance at the map, and start. The thinking is already done.</p>
-    <div class="cta-row" style="justify-content:center;margin-top:30px">
-      <a class="btn btn-primary" href="https://workout-coach-delta.vercel.app/">
-        Open Coach
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap foot-inner">
-    <span>Coach is a personal project by <a href="https://www.jesperlindmarker.com/">Jesper Lindmarker</a>. Invite only for now.</span>
-    <a href="https://www.jesperlindmarker.com/">← jesperlindmarker.com</a>
-  </div>
-</footer>
-
+<section class="up"><div class="w">
+  <h2>What it got wrong first</h2>
+  <p class="p">I took it to the gym for the first time on 20 April 2026. Most of what is good about it comes from things that went badly.</p>
+  <ul class="story">
+    <li><b>It told me to bench press 17 kg</b><p>It had too little to go on and guessed low. Starting weights now follow the lifts you have already logged.</p></li>
+    <li><b>It thought new users had been away forever</b><p>No earlier workout was read as an endless break, so beginners got a short, careful comeback session on their first day. Now new means new.</p></li>
+    <li><b>It was bad at telling time</b><p>It believed a workout took 40 percent longer than it does, and cut good sessions down to four exercises. Now it fills the time you have.</p></li>
+    <li><b>It gave a sore shoulder an incline press</b><p>I test it on invented lifters: one with a bad shoulder, one who hates squats, one who has never trained. The first of them caught this before a real person did. Every change now has to get past all of them.</p></li>
+    <li><b>It fell in love with the kneeling jump squat</b><p>An exercise nobody asked for kept winning the place where the squat should be. It is no longer a favourite.</p></li>
+  </ul>
+</div></section>
+<section class="end w"><h2>Want to try it?</h2><p class="p">It is a personal project, and I let people in a few at a time. Write to me and tell me what you train for, or what hurts.</p><a class="cta" href="mailto:jesper.lindmarker@gmail.com?subject=Coach">Ask for an invitation</a></section>
+<footer><div class="w">Made by <a href="/">Jesper Lindmarker</a>. Coach is not medical advice. If something really hurts, see someone who can look at it.</div></footer>
+<script src="bodymap.js"></script>
+<script>
+(() => {
+  const BASE = [['Barbell squat', '4 × 5–8', ['quadriceps', 'glutes', 'gluteal']], ['Incline bench press', '3 × 6–10', ['chest', 'triceps', 'shoulders']], ['Pull-ups', '3 × 6–10', ['middle_back', 'biceps', 'lats']], ['Romanian deadlift', '3 × 8–12', ['hamstrings', 'glutes', 'lower_back']], ['Dumbbell curl', '3 × 10–15', ['biceps', 'forearms']]];
+  const CASES = {
+    'Nothing': { hurt: [], swap: {} },
+    'Shoulder': { hurt: ['shoulders'], swap: { 1: ['Dumbbell floor press', '3 × 8–12', ['chest', 'triceps'], 'Same muscles, and the floor stops the arm before the sore range'], 2: ['Chest-supported row', '3 × 8–12', ['middle_back', 'biceps'], 'Pulls towards you, so nothing goes overhead'] } },
+    'Knee': { hurt: ['knees'], swap: { 0: ['Box squat', '4 × 6–8', ['quadriceps', 'glutes'], 'Still a squat. The box keeps it out of the deep bend'] } },
+    'Lower back': { hurt: ['lower_back'], swap: { 0: ['Leg press', '4 × 8–10', ['quadriceps', 'glutes'], 'Heavy for the legs, with no bar on the spine'], 3: ['Lying leg curl', '3 × 10–12', ['hamstrings'], 'Works the hamstrings without bending over'] } }
+  };
+  const pick = document.getElementById('pick'), map = document.getElementById('map'), ses = document.getElementById('ses');
+  function show(k) {
+    const c = CASES[k], list = BASE.map((b, i) => c.swap[i] ? [...c.swap[i], b[0]] : b), used = new Set(list.flatMap(x => x[2]));
+    [...pick.children].forEach(b => b.setAttribute('aria-pressed', String(b.textContent === k)));
+    const fill = m => c.hurt.includes(m) ? '#ff6b81' : used.has(m) ? '#7d83f5' : '#2a3550', view = (v, dx) => `<g transform="translate(${dx} 0)">${v.map(([m, ps]) => ps.map(p => `<polygon points="${p}" fill="${fill(m)}"/>`).join('')).join('')}</g>`;
+    map.innerHTML = `<svg viewBox="0 0 210 222" role="img" aria-label="Front and back of a body with today's muscles marked">${view(BODY.front, 0)}${view(BODY.back, 110)}${k === 'Knee' ? '<circle cx="34" cy="150" r="6" fill="#ff6b81"/><circle cx="65" cy="150" r="6" fill="#ff6b81"/>' : ''}</svg>`;
+    ses.innerHTML = list.map(x => `<li><b>${x[0]}</b><span>${x[1]}</span>${x[3] ? `<span class="why">${x[3]}</span><s>${x[4]}</s>` : ''}</li>`).join('');
+  }
+  Object.keys(CASES).forEach(k => { const b = document.createElement('button'); b.textContent = k; b.onclick = () => show(k); pick.append(b); }); show('Shoulder');
+})();
+</script>
 <script src="/assets/js/analytics.js" defer></script>
 </body>
 </html>

@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.11.0] - Unreleased
+
+### Added
+- **Portfolio at `/made/`.** Twelve things built for someone in particular, each shown with its real interface and a link.
+- **Seating planner at `/seating/`.** The tool from the PhD party, with invented guests. The calculations run in the browser instead of on a local server.
+- **"Made" in the homepage menu.**
+
+### Changed
+- **`/coach/` is a fuller site** with an example that changes the workout when something hurts, and what went wrong along the way.
+- **Segregation by Design is now Patchwork City**, at `/simulation/patchwork-city/`. The old address forwards.
+- **The party invitation is an archive.** The reply form is hidden.
+
 ## [2.10.2] - 2026-12-25
 
 ### Changed

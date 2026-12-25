@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Bordsplacering · Jesper Lindmarker</title>
+<meta name="description" content="A seating planner: put people who would get on in clusters, add rules, and let the computer suggest seats. In Swedish, with invented guests.">
+<link rel="canonical" href="https://www.jesperlindmarker.com/seating/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --bg:#f5f2ec; --kort:#fff; --text:#22201c; --svag:#6f6a61; --linje:#ddd6ca;
+  --accent:#1f5f5b; --accent-ljus:#e1eeec; --rod:#b3261e; --rod-ljus:#fbe9e7;
+  --gul:#8a5a00; --gul-ljus:#fff4d6; --gron:#2e7d32; --gron-ljus:#e7f4e8;
+}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:var(--bg)}
+button,input,select{font:inherit}
+button{border:1px solid var(--linje);background:#fff;border-radius:6px;padding:5px 10px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.primar{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.liten{padding:1px 6px;font-size:12px}
+input[type=text],input[type=number],select{border:1px solid var(--linje);border-radius:5px;padding:3px 6px;background:#fff}
+input[type=number]{width:58px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px 16px;background:#fff;border-bottom:1px solid var(--linje);position:sticky;top:0;z-index:5}
+header h1{font-size:17px;margin:0;font-weight:650}
+header h1 small{font-weight:400;color:var(--svag);font-size:13px;margin-left:6px}
+#status{padding:4px 10px;border-radius:6px;font-weight:550}
+#status.ok{background:var(--gron-ljus);color:var(--gron)}
+#status.fel{background:var(--rod-ljus);color:var(--rod)}
+#antal{color:var(--svag)}
+#flikar{display:flex;gap:4px}
+#flikar button{border-radius:6px 6px 0 0;border-bottom-width:3px}
+#flikar button.aktiv{border-bottom-color:var(--accent);font-weight:600}
+#flikar .prick{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.knappar{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+#banner[hidden]{display:none}
+#banner{margin:8px 16px 0;padding:8px 12px;border-radius:6px;background:var(--gul-ljus);color:var(--gul);display:flex;justify-content:space-between;gap:12px}
+main{display:grid;grid-template-columns:340px 1fr;gap:14px;padding:14px 16px;align-items:start}
+aside{background:#fff;border:1px solid var(--linje);border-radius:10px;position:sticky;top:64px;max-height:calc(100vh - 80px);display:flex;flex-direction:column}
+.aflikar{display:flex;border-bottom:1px solid var(--linje)}
+.aflikar button{flex:1;border:0;border-radius:0;padding:9px;background:none;border-bottom:3px solid transparent}
+.aflikar button.aktiv{border-bottom-color:var(--accent);font-weight:600}
+.panel{padding:10px 12px;overflow:auto}
+.hjalp{color:var(--svag);font-size:12.5px;margin:2px 0 8px}
+.rad{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.gastrad{display:flex;align-items:center;gap:6px;padding:3px 4px;border-radius:6px;cursor:pointer}
+.gastrad:hover{background:#f6f4f0}
+.gastrad.ute{opacity:.5}
+.gastrad .platskod{margin-left:auto;font-size:12px;color:var(--svag);white-space:nowrap}
+.gastrad .platskod.ingen{color:var(--rod);font-weight:600}
+.redigera{margin:2px 0 8px 18px;padding:8px;border-left:3px solid var(--accent-ljus);display:grid;gap:5px;font-size:13px}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:2px 7px 2px 0;border-radius:5px;background:#f1eee8;border:1px solid var(--linje);cursor:grab;user-select:none;max-width:100%}
+.chip .farg{width:5px;align-self:stretch;border-radius:5px 0 0 5px;background:#ccc}
+.chip.kanske{border-style:dashed}
+.chip .x{cursor:pointer;color:var(--svag);padding:0 2px}
+.chip .x:hover{color:var(--rod)}
+.kluster{border:1px solid var(--linje);border-radius:8px;padding:7px 8px;margin-bottom:8px;background:#fcfbf9}
+.kluster.vald{outline:2px solid var(--accent)}
+.kluster .huvud{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.kluster .huvud input[type=text]{flex:1;min-width:0}
+.kluster .medl{display:flex;flex-wrap:wrap;gap:4px;min-height:26px;padding:3px;border-radius:5px}
+.handtag{cursor:grab;padding:1px 6px;border-radius:5px;background:var(--accent-ljus);color:var(--accent);font-size:12px;white-space:nowrap}
+.badge{font-size:11.5px;padding:1px 6px;border-radius:10px;white-space:nowrap}
+.badge.ok{background:var(--gron-ljus);color:var(--gron)}
+.badge.delvis{background:var(--gul-ljus);color:var(--gul)}
+.badge.inte{background:var(--rod-ljus);color:var(--rod)}
+.over{background:var(--accent-ljus)!important;outline:2px dashed var(--accent)}
+.nyttkluster{border:2px dashed var(--linje);border-radius:8px;padding:10px;text-align:center;color:var(--svag);margin-bottom:10px;cursor:pointer}
+.regel{border:1px solid var(--linje);border-radius:8px;padding:7px 8px;margin-bottom:7px;display:grid;gap:5px}
+.regel.av{opacity:.55}
+#bordyta{min-width:0}
+.bord{background:#fff;border:1px solid var(--linje);border-radius:10px;padding:10px 12px;margin-bottom:14px}
+.bord .huvud{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.bord .huvud input[type=text]{font-weight:600;width:170px}
+.bord .fyllnad{color:var(--svag)}
+.bord .fyllnad.full{color:var(--rod);font-weight:600}
+.langbord{overflow-x:auto;padding-bottom:4px}
+.sida{display:flex;gap:4px}
+.skiva{height:26px;margin:4px 0;border-radius:4px;background:#e9e2d4;color:#8b8271;font-size:12px;display:flex;align-items:center;justify-content:center;letter-spacing:.05em}
+.plats{position:relative;flex:0 0 76px;width:76px;height:50px;border:1px dashed #cfc7b8;border-radius:6px;background:#faf8f4;font-size:12px;line-height:1.2;padding:3px 4px 3px 8px;overflow:hidden}
+.plats .nr{position:absolute;right:3px;bottom:1px;font-size:10px;color:#b0a796}
+.plats.upptagen{border-style:solid;background:#fff;cursor:grab}
+.plats .farg{position:absolute;left:0;top:0;bottom:0;width:5px}
+.plats .namn{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.plats.kanske{border-style:dashed;border-color:#9b8f78}
+.plats.dubbel{background:var(--rod-ljus);border-color:var(--rod)}
+.plats .las{position:absolute;right:2px;top:1px;font-size:11px;opacity:0;cursor:pointer;background:none;border:0;padding:0}
+.plats:hover .las,.plats .las.pa{opacity:1}
+.plats.g-vald{outline:3px solid var(--accent);z-index:1}
+.plats.g-partner{outline:3px solid #7b5ea7}
+.plats.g-van{outline:3px solid #5aa59f}
+.plats.g-regel{outline:3px dotted #c77d00}
+.runt{position:relative;margin:6px auto}
+.runt .plats{position:absolute}
+.runt .mittskiva{position:absolute;border-radius:50%;background:#e9e2d4;color:#8b8271;display:flex;align-items:center;justify-content:center;font-size:12px}
+.lista-fel{background:#fff;border:1px solid var(--linje);border-radius:10px;padding:10px 14px;margin-bottom:14px}
+.lista-fel li.fel{color:var(--rod)}
+.lista-fel li.varn{color:var(--gul)}
+table.jamfor{border-collapse:collapse;width:100%;background:#fff;border:1px solid var(--linje);border-radius:10px;overflow:hidden}
+table.jamfor th,table.jamfor td{padding:6px 8px;border-bottom:1px solid var(--linje);text-align:left;vertical-align:top}
+table.jamfor th{font-weight:600;background:#faf8f4}
+table.jamfor tr.aktiv td{background:var(--accent-ljus)}
+dialog{border:1px solid var(--linje);border-radius:10px;padding:16px 18px;max-width:460px}
+dialog h3{margin:0 0 8px}
+dialog label{display:block;margin:8px 0}
+#utskrift{display:none}
+body.skriver #utskrift{display:block;position:fixed;inset:0;overflow:auto;background:#888;z-index:50}
+.verktyg{position:sticky;top:0;background:#fff;padding:8px 14px;display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--linje)}
+.sidor{display:flex;flex-direction:column;align-items:center;gap:14px;padding:14px}
+.a4{width:210mm;min-height:297mm;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.a4.lista{padding:16mm 18mm;font-family:Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif}
+.a4.lista h2{margin:0 0 4mm;font-size:20pt}
+.a4.lista .kol{display:grid;grid-template-columns:1fr 1fr;gap:10mm;font-size:11.5pt}
+.a4.lista ol{margin:0;padding-left:7mm}
+.a4.lista h4{margin:0 0 2mm;font-size:12pt}
+.a4.lista .index{columns:2;column-gap:10mm;font-size:11pt}
+.a4.lista .index div{break-inside:avoid}
+.a4.kortark{height:297mm;overflow:hidden}
+.tkort{height:148.5mm;border-bottom:1px dashed #bbb;display:flex;flex-direction:column}
+.tkort .halva{height:74.25mm;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;font-family:Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif}
+.tkort .halva.upp{transform:rotate(180deg);border-bottom:1px dotted #ddd}
+.tkort .halva .knamn{font-size:30pt;text-align:center;padding:0 12mm;line-height:1.15}
+.tkort .halva .kkod{position:absolute;right:8mm;bottom:5mm;font-size:8pt;color:#aaa;font-family:system-ui,sans-serif}
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}
+  body.skriver > *:not(#utskrift){display:none!important}
+  body.skriver #utskrift{position:static;background:#fff;overflow:visible}
+  .verktyg{display:none!important}
+  .sidor{padding:0;gap:0;display:block}
+  .a4{box-shadow:none;page-break-after:always;break-after:page;min-height:0}
+  .a4.lista{min-height:297mm}
+}
+@media (max-width:820px){main{grid-template-columns:minmax(0,1fr)}header,aside{position:static}aside{max-height:none}.panel{max-height:60vh}#jamfor{overflow-x:auto}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Bordsplacering <small>exempel med påhittade gäster</small></h1>
+  <span id="status">Laddar…</span>
+  <span id="antal"></span>
+  <nav id="flikar"></nav>
+  <div class="knappar">
+    <button class="primar" id="b-forslag">Ta fram förslag…</button>
+    <button id="b-angra" title="Ångra senaste ändringen">Ångra</button>
+    <button id="b-lista">Lista per bord</button>
+    <button id="b-kort">Placeringskort</button>
+    <button id="b-om" title="Ta bort dina ändringar och börja om med de påhittade gästerna">Börja om</button>
+  </div>
+</header>
+<div id="banner" hidden><span id="banner-text"></span><button class="liten" id="banner-stang">Stäng</button></div>
+<main>
+  <aside>
+    <div class="aflikar">
+      <button data-panel="gaster">Gäster</button>
+      <button data-panel="kluster">Kluster</button>
+      <button data-panel="regler">Regler</button>
+    </div>
+    <div class="panel" id="panel"></div>
+  </aside>
+  <section id="bordyta">
+    <div id="bordlista"></div>
+    <div class="rad" style="margin:-4px 0 14px">
+      <button id="b-langbord">+ Långbord</button>
+      <button id="b-runtbord">+ Runt bord</button>
+    </div>
+    <div id="problem"></div>
+    <div id="jamfor"></div>
+  </section>
+</main>
+
+<dialog id="d-forslag">
+  <h3>Ta fram förslag</h3>
+  <p class="hjalp">Optimeringen utgår från ett alternativ, behåller dess låsta platser och placerar om resten efter klustren och reglerna. Första förslaget sätter klustren först, det andra blandar grupperna mer, ett tredje tar en ny slump.</p>
+  <label>Utgå från <select id="f-fran"></select></label>
+  <label>Skriv till <input type="text" id="f-till" value="B,C" size="10"> <span class="hjalp">(skrivs över)</span></label>
+  <label>Tid per förslag <select id="f-sek"><option value="4">4 s</option><option value="8" selected>8 s</option><option value="15">15 s</option></select></label>
+  <div class="rad" style="justify-content:flex-end;margin-top:12px">
+    <span id="f-rakna" class="hjalp" hidden>Räknar…</span>
+    <button id="f-avbryt">Avbryt</button>
+    <button class="primar" id="f-kor">Kör</button>
+  </div>
+</dialog>
+
+<div id="utskrift">
+  <div class="verktyg"><button class="primar" id="u-skriv">Skriv ut</button><button id="u-stang">Stäng</button><label id="u-kod-l"><input type="checkbox" id="u-kod" checked> Liten platskod på korten</label><span class="hjalp" id="u-info"></span></div>
+  <div class="sidor" id="u-sidor"></div>
+</div>
+
+<script src="motor.js"></script>
+<script>
+"use strict";
+let L = null, V = null, K = {}, alt = "A";
+let panel = "gaster", vald = null, oppen = null, drag = null;
+let sparar = false, vantar = false;
+const angra = [];
+const $ = id => document.getElementById(id);
+const FARGER = ["#4e79a7","#f28e2b","#e15759","#76b7b2","#59a14f","#edc948","#b07aa1","#ff9da7","#9c755f","#bab0ac"];
+
+function h(tag, attrs, ...barn) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === "class") e.className = v;
+    else if (k === "text") e.textContent = v;
+    else if (k === "value") e.value = v;
+    else if (k === "checked") e.checked = !!v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const b of barn.flat()) if (b != null && b !== false) e.append(b.nodeType ? b : document.createTextNode(String(b)));
+  return e;
+}
+
+// ------------------------------------------------------------ data
+const gast = id => L.gaster.find(g => g.id === id);
+const ska = g => g && g.med !== false && !g.utesluten;
+const Alt = () => L.alternativ[alt];
+const kontroll = () => K[alt] || null;
+function grupper() { return [...new Set(L.gaster.map(g => g.grupp).filter(Boolean))].sort(); }
+function farg(grupp) { const i = grupper().indexOf(grupp); return i < 0 ? "#d6d0c4" : FARGER[i % FARGER.length]; }
+function bordPlatser(b) {
+  const ut = [];
+  if ((b.typ || "lang") === "lang") {
+    for (const s of ["A", "B"]) for (let i = 1; i <= b.per_sida; i++) ut.push({ sid: `${b.id}:${s}${i}`, bord: b.id, sida: s, pos: i - 1, n: +b.per_sida });
+  } else for (let i = 1; i <= b.platser; i++) ut.push({ sid: `${b.id}:${i}`, bord: b.id, sida: "", pos: i - 1, n: +b.platser });
+  return ut;
+}
+function platsKod(sid) {
+  const [bid, rest] = sid.split(":");
+  const i = L.bord.findIndex(b => b.id === bid);
+  return i < 0 ? sid : `${i + 1}·${rest}`;
+}
+function platsText(sid) {
+  const [bid, rest] = sid.split(":");
+  const b = L.bord.find(x => x.id === bid);
+  const bn = b ? b.namn : bid;
+  return /^[AB]/.test(rest) ? `${bn}, sida ${rest[0]} plats ${rest.slice(1)}` : `${bn}, plats ${rest}`;
+}
+function vemPa() {
+  const v = {};
+  for (const [gid, sid] of Object.entries(Alt().platser)) (v[sid] = v[sid] || []).push(gid);
+  return v;
+}
+function klusterNamn(k) {
+  if (k.namn) return k.namn;
+  const n = k.medlemmar.map(id => (gast(id)?.namn || "?").split(" ")[0]);
+  return n.length ? n.slice(0, 3).join(", ") + (n.length > 3 ? ` +${n.length - 3}` : "") : "Tomt kluster";
+}
+function namnPa(ref) {
+  const k = L.kluster.find(x => x.id === ref);
+  if (k) return `klustret ”${klusterNamn(k)}”`;
+  const g = gast(ref);
+  return g ? g.namn : (ref || "?");
+}
+function beskrivRegel(r) {
+  switch (r.typ) {
+    case "mittemot": return `${namnPa(r.a)} mittemot ${namnPa(r.b)}, förskjuten ${r.min} till ${r.max} platser`;
+    case "samma_bord": return `${namnPa(r.a)} vid samma bord som ${namnPa(r.b)}`;
+    case "inte_samma_bord": return `${namnPa(r.a)} inte vid samma bord som ${namnPa(r.b)}`;
+    case "bord": return `${namnPa(r.a)} vid ${L.bord.find(b => b.id === r.bord)?.namn || r.bord}`;
+    case "kant": return `${namnPa(r.a)} nära kanten (bland de ${r.tolerans ?? 3} yttersta platserna)`;
+    case "granne": return `${namnPa(r.a)} och ${namnPa(r.b)}: ${beskrivParkrav(r)}`;
+    case "mitten": return `${namnPa(r.a)} nära mitten av bordet (högst ${r.tolerans} platser från mitten)`;
+    case "blanda_grupper": return "Blanda grupperna mellan borden";
+    case "jamn": return "Jämn fördelning mellan borden";
+  }
+  return r.typ;
+}
+const PARVIKTER = [[4, "lite"], [8, "normal"], [16, "viktigt"], [30, "mycket viktigt"]];
+function parnyckel(a, b) { return [a, b].sort().join("+"); }
+function allaPar() {
+  const ut = [], sett = new Set();
+  for (const g of L.gaster) {
+    const p = gast(g.partner);
+    if (!ska(g) || !ska(p)) continue;
+    const n = parnyckel(g.id, p.id);
+    if (!sett.has(n)) { sett.add(n); ut.push([g, p, n]); }
+  }
+  return ut.sort((x, y) => x[0].namn.localeCompare(y[0].namn, "sv"));
+}
+function parkrav(n) { return (L.parkrav || {})[n] || {}; }
+function beskrivParkrav(k) {
+  const typ = k.krav || "max";
+  if (typ === "max") return `högst ${k.steg ?? 2} steg ifrån varandra`;
+  return { mittemot: "mittemot varandra", bredvid: "bredvid varandra", fritt: "inget krav" }[typ];
+}
+function parRedigerare(n) {
+  const k = parkrav(n);
+  const satt = f => andra(() => { L.parkrav = L.parkrav || {}; const ny = { ...parkrav(n) }; f(ny); L.parkrav[n] = ny; });
+  const typ = k.krav || "max";
+  return h("span", { class: "rad", onclick: e => e.stopPropagation() },
+    h("select", { onchange: e => satt(x => { x.krav = e.target.value; }) },
+      [["max", "högst n steg"], ["mittemot", "mittemot"], ["bredvid", "bredvid"], ["fritt", "inget krav"]].map(([v, t]) => h("option", { value: v, selected: typ === v }, t))),
+    typ === "max" ? h("input", { type: "number", min: 1, max: 12, value: k.steg ?? 2, title: "Högst så många steg", onchange: e => satt(x => { x.steg = Math.max(1, +e.target.value); }) }) : null,
+    typ !== "fritt" ? h("select", { title: "Hur viktigt", onchange: e => satt(x => { x.vikt = +e.target.value; }) },
+      PARVIKTER.map(([v, t]) => h("option", { value: v, selected: +(k.vikt ?? L.meta.parvikt ?? 8) === v }, t))) : null);
+}
+function kantRegel(id) { return L.regler.find(r => r.typ === "kant" && r.a === id); }
+function vaxlaKant(id) {
+  andra(() => {
+    const r = kantRegel(id);
+    if (r) L.regler = L.regler.filter(x => x !== r);
+    else L.regler.push({ id: nyttId("r", L.regler), typ: "kant", a: id, tolerans: 3, vikt: 3, aktiv: true });
+  });
+}
+const KANTER = [["bada", "båda ändarna är kant"], ["start", "kant vid plats 1"], ["slut", "kant vid sista platsen"], ["ingen", "ingen kant"]];
+function nyttId(prefix, lista) { let i = lista.length + 1; while (lista.some(x => x.id === prefix + i)) i++; return prefix + i; }
+function ordnaPar(ids) {
+  const ut = [], sett = new Set();
+  for (const id of ids) {
+    if (sett.has(id)) continue;
+    ut.push(id); sett.add(id);
+    const p = gast(id)?.partner;
+    if (p && ids.includes(p) && !sett.has(p)) { ut.push(p); sett.add(p); }
+  }
+  return ut;
+}
+
+// ------------------------------------------------------------ server
+async function hamta() {
+  const r = await bordFetch("/lage");
+  const d = await r.json();
+  L = d.lage; V = d.version; K = d.kontroll;
+  if (!L.alternativ[alt]) alt = L.aktivt && L.alternativ[L.aktivt] ? L.aktivt : Object.keys(L.alternativ)[0];
+  rita();
+}
+function andra(fn) {
+  const fore = JSON.stringify(L);
+  angra.push(fore);
+  if (angra.length > 150) angra.shift();
+  const A0 = L.alternativ[alt], skyddat = A0 && A0.skyddad ? alt : null;
+  const platsFore = skyddat ? JSON.stringify([A0.platser, A0.last]) : "";
+  fn();
+  const A1 = skyddat && L.alternativ[skyddat];
+  if (A1 && A1.skyddad && JSON.stringify([A1.platser, A1.last]) !== platsFore) {
+    L = JSON.parse(angra.pop()); alt = skyddat;
+    banner(`Alternativ ${skyddat} är skyddat, så ingen plats ändrades. Lås upp det med knappen 🔒 uppe till höger om flikarna, eller kopiera det med + och ändra i kopian.`);
+    rita();
+    return;
+  }
+  rita();
+  spara();
+}
+async function spara() {
+  if (sparar) { vantar = true; return; }
+  sparar = true;
+  L.aktivt = alt;
+  try {
+    const r = await bordFetch("/spara", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ version: V, lage: L }) });
+    const d = await r.json();
+    if (r.status === 409) {
+      L = d.lage; V = d.version; K = d.kontroll; vantar = false;
+      if (!L.alternativ[alt]) alt = Object.keys(L.alternativ)[0];
+      banner("Placeringen hade ändrats i en annan flik. Sidan har läst in den, och din senaste ändring sparades inte.");
+    } else if (!r.ok) { banner("Kunde inte spara: " + d.fel); sparar = false; vantar = false; await hamta(); return; }
+    else { V = d.version; K = d.kontroll; }
+  } catch (e) { banner("Något gick fel när ändringen skulle sparas."); }
+  sparar = false;
+  rita();
+  if (vantar) { vantar = false; spara(); }
+}
+setInterval(async () => {
+  if (sparar || !V) return;
+  try {
+    const d = await (await bordFetch("/version")).json();
+    if (d.version !== V && !sparar) { await hamta(); banner("Placeringen ändrades i en annan flik och har lästs in på nytt."); }
+  } catch (e) { /* servern borta en stund */ }
+}, 2500);
+function banner(text) { $("banner-text").textContent = text; $("banner").hidden = false; }
+$("banner-stang").onclick = () => { $("banner").hidden = true; };
+
+// ------------------------------------------------------------ handlingar
+function flyttaGast(gid, sid) {
+  const plac = Alt().platser, last = new Set(Alt().last);
+  const annan = Object.entries(plac).find(([g, s]) => s === sid && g !== gid)?.[0];
+  if (annan && last.has(annan)) { banner(`${gast(annan).namn} är låst på den platsen. Lås upp först.`); return; }
+  if (plac[gid] === sid) return;
+  andra(() => {
+    const gammal = plac[gid];
+    plac[gid] = sid;
+    if (annan) { if (gammal) plac[annan] = gammal; else delete plac[annan]; }
+  });
+}
+function taBortPlats(gid) {
+  if (!(gid in Alt().platser)) return;
+  andra(() => { delete Alt().platser[gid]; Alt().last = Alt().last.filter(x => x !== gid); });
+}
+function vaxlaLas(gid) {
+  andra(() => {
+    const l = Alt().last;
+    const i = l.indexOf(gid);
+    if (i >= 0) l.splice(i, 1); else l.push(gid);
+  });
+}
+function placeraKluster(kid, sid) {
+  const k = L.kluster.find(x => x.id === kid);
+  const bid = sid.split(":")[0];
+  const b = L.bord.find(x => x.id === bid);
+  const ps = bordPlatser(b);
+  const p0 = ps.find(p => p.sid === sid);
+  const last = new Set(Alt().last);
+  const medl = ordnaPar(k.medlemmar.filter(id => ska(gast(id)) && !last.has(id)));
+  const medlSet = new Set(medl);
+  const vem = vemPa();
+  // Platser vid bordet som inte är låsta av någon utanför klustret, närmast först.
+  const fria = ps.filter(p => !(vem[p.sid] || []).some(g => last.has(g)));
+  const nyckel = p => {
+    if (b.typ === "rund") { let d = Math.abs(p.pos - p0.pos); return [Math.min(d, p.n - d), 0, 0]; }
+    return [Math.abs(p.pos - p0.pos), p.pos < p0.pos ? 1 : 0, p.sida === p0.sida ? 0 : 1];
+  };
+  fria.sort((x, y) => { const a = nyckel(x), c = nyckel(y); return a[0] - c[0] || a[1] - c[1] || a[2] - c[2]; });
+  const malPl = fria.slice(0, medl.length);
+  const malSet = new Set(malPl.map(p => p.sid));
+  const plac = Alt().platser;
+  // De som sitter på målplatserna och inte hör till klustret flyttas till platserna klustret lämnar.
+  const undanflyttade = malPl.flatMap(p => (vem[p.sid] || []).filter(g => !medlSet.has(g)));
+  const lamnade = medl.map(id => plac[id]).filter(sid => sid && !malSet.has(sid));
+  let utan = 0;
+  andra(() => {
+    medl.forEach((id, i) => { if (i < malPl.length) plac[id] = malPl[i].sid; else delete plac[id]; });
+    undanflyttade.forEach((id, i) => { if (i < lamnade.length) plac[id] = lamnade[i]; else { delete plac[id]; utan++; } });
+  });
+  if (medl.length > malPl.length) banner(`Bordet hade bara ${malPl.length} olåsta platser; ${medl.length - malPl.length} i klustret fick ingen plats.`);
+  else if (utan) banner(`${utan} som satt där fick ingen ny plats och ligger nu bland gästerna utan plats.`);
+}
+function laggTillIKluster(kid, gid) {
+  andra(() => {
+    const k = L.kluster.find(x => x.id === kid);
+    for (const id of [gid, gast(gid)?.partner]) if (id && ska(gast(id)) && !k.medlemmar.includes(id)) k.medlemmar.push(id);
+  });
+}
+function nyttKluster(gid) {
+  andra(() => {
+    const k = { id: nyttId("k", L.kluster), namn: "", vikt: 1, medlemmar: [] };
+    if (gid) for (const id of [gid, gast(gid)?.partner]) if (id && ska(gast(id))) k.medlemmar.push(id);
+    L.kluster.unshift(k);
+  });
+}
+function taBortUrKluster(kid, gid) {
+  andra(() => {
+    const k = L.kluster.find(x => x.id === kid);
+    const bort = new Set([gid, gast(gid)?.partner]);
+    k.medlemmar = k.medlemmar.filter(x => !bort.has(x));
+  });
+}
+function valj(typ, id) {
+  vald = vald && vald.typ === typ && vald.id === id ? null : { typ, id };
+  rita();
+}
+
+// ------------------------------------------------------------ dra och släpp
+function dragbar(el, data) {
+  el.draggable = true;
+  el.addEventListener("dragstart", e => { drag = data; e.dataTransfer.setData("text/plain", data.id); e.dataTransfer.effectAllowed = "move"; e.stopPropagation(); });
+  el.addEventListener("dragend", () => { drag = null; document.querySelectorAll(".over").forEach(x => x.classList.remove("over")); });
+}
+function mal(el, tar, fn) {
+  el.addEventListener("dragover", e => { if (drag && tar.includes(drag.typ)) { e.preventDefault(); el.classList.add("over"); } });
+  el.addEventListener("dragleave", () => el.classList.remove("over"));
+  el.addEventListener("drop", e => { el.classList.remove("over"); if (drag && tar.includes(drag.typ)) { e.preventDefault(); e.stopPropagation(); const d = drag; drag = null; fn(d); } });
+}
+
+// ------------------------------------------------------------ rita
+function markeringar() {
+  const m = {};
+  if (!vald) return m;
+  if (vald.typ === "gast") {
+    const g = gast(vald.id);
+    for (const k of L.kluster) if (k.medlemmar.includes(vald.id)) for (const id of k.medlemmar) m[id] = "g-van";
+    for (const r of L.regler) if (r.a === vald.id && r.b && gast(r.b)) m[r.b] = "g-regel"; else if (r.b === vald.id && gast(r.a)) m[r.a] = "g-regel";
+    if (g?.partner) m[g.partner] = "g-partner";
+    m[vald.id] = "g-vald";
+  } else if (vald.typ === "kluster") {
+    const k = L.kluster.find(x => x.id === vald.id);
+    for (const id of k?.medlemmar || []) m[id] = "g-van";
+  }
+  return m;
+}
+
+function rita() {
+  if (!L) return;
+  ritaHuvud();
+  ritaPanel();
+  ritaBord();
+  ritaProblem();
+  ritaJamfor();
+}
+
+function ritaHuvud() {
+  const k = kontroll();
+  const s = $("status");
+  if (!k) { s.textContent = "…"; s.className = ""; }
+  else if (k.ok) { s.textContent = `✓ Alla ${k.antal.placeras} sitter exakt en gång, inget bord för fullt`; s.className = "ok"; }
+  else { s.textContent = `✗ ${k.fel.length} fel`; s.className = "fel"; }
+  if (k) $("antal").textContent = `${k.antal.placeras} att placera (${k.antal.kanske} kanske) · ${k.antal.platser} platser`;
+  const nav = $("flikar");
+  nav.replaceChildren(...Object.keys(L.alternativ).map(a => {
+    const ka = K[a];
+    return h("button", { class: a === alt ? "aktiv" : "", title: L.alternativ[a].beskrivning || "", onclick: () => { alt = a; L.aktivt = a; rita(); spara(); } },
+      h("span", { class: "prick", style: `background:${ka ? (ka.ok ? "var(--gron)" : "var(--rod)") : "#ccc"}` }),
+      `${a}: ${L.alternativ[a].namn || ""}${L.alternativ[a].skyddad ? " 🔒" : ""}`);
+  }), h("button", { title: "Kopiera det här alternativet till ett nytt", onclick: () => kopieraAlt(alt) }, "+"),
+  h("button", { title: Alt().skyddad ? "Skyddat: platserna kan inte ändras och förslag skriver inte över det. Klicka för att låsa upp." : "Skydda alternativet: platserna kan inte ändras och förslag skriver inte över det.",
+    onclick: () => vaxlaSkydd(alt) }, Alt().skyddad ? `🔒 ${alt} skyddat` : `🔓 Skydda ${alt}`));
+  document.querySelectorAll(".aflikar button").forEach(b => b.classList.toggle("aktiv", b.dataset.panel === panel));
+}
+
+function gastChip(g, extra) {
+  const c = h("span", { class: "chip" + (g.kanske ? " kanske" : ""), title: g.namn + (g.kanske ? " (kanske)" : "") + (g.grupp ? ` · ${g.grupp}` : "") },
+    h("span", { class: "farg", style: `background:${farg(g.grupp)}` }), g.namn + (g.kanske ? " ?" : ""), extra || null);
+  dragbar(c, { typ: "gast", id: g.id });
+  return c;
+}
+
+function ritaPanel() {
+  const p = $("panel");
+  const scroll = p.scrollTop;
+  p.replaceChildren();
+  if (panel === "gaster") ritaGaster(p);
+  else if (panel === "kluster") ritaKluster(p);
+  else ritaRegler(p);
+  p.scrollTop = scroll;
+}
+
+let sok = "", baraOplacerade = false;
+function ritaGaster(p) {
+  const plac = Alt().platser;
+  const sokf = h("input", { type: "text", placeholder: "Sök namn", value: sok, style: "flex:1",
+    oninput: e => { sok = e.target.value; const pos = e.target.selectionStart; ritaPanel(); const n = $("panel").querySelector("input"); n.focus(); n.setSelectionRange(pos, pos); } });
+  p.append(h("div", { class: "rad" }, sokf,
+    h("label", { class: "hjalp", style: "margin:0" }, h("input", { type: "checkbox", checked: baraOplacerade, onchange: e => { baraOplacerade = e.target.checked; rita(); } }), " bara utan plats")));
+  p.append(h("p", { class: "hjalp" }, "Dra ett namn till en plats, till ett kluster, eller hit för att ta bort platsen. Klicka för att redigera och se vilka hen hör ihop med."));
+  const lista = h("div", {});
+  mal(lista, ["gast"], d => taBortPlats(d.id));
+  const s = sok.toLowerCase();
+  const gs = L.gaster.filter(g => g.med !== false && (!s || g.namn.toLowerCase().includes(s)))
+    .filter(g => !baraOplacerade || (ska(g) && !plac[g.id]))
+    .sort((a, b) => (ska(b) - ska(a)) || (!!plac[a.id] - !!plac[b.id]) || a.namn.localeCompare(b.namn, "sv"));
+  for (const g of gs) {
+    const sid = plac[g.id];
+    const rad = h("div", { class: "gastrad" + (ska(g) ? "" : " ute"), onclick: () => { oppen = oppen === g.id ? null : g.id; valj("gast", g.id); } },
+      gastChip(g),
+      g.partner && gast(g.partner) && ska(gast(g.partner)) ? h("span", { class: "hjalp", style: "margin:0", title: "Sällskap: " + gast(g.partner).namn }, "♥") : null,
+      h("span", { class: "platskod" + (ska(g) && !sid ? " ingen" : "") }, !ska(g) ? "placeras inte" : sid ? platsKod(sid) : "ingen plats"));
+    lista.append(rad);
+    if (oppen === g.id) lista.append(gastEditor(g));
+  }
+  p.append(lista);
+  p.append(h("div", { class: "rad", style: "margin-top:10px" },
+    h("button", { onclick: () => { const n = prompt("Namn på gästen"); if (n) andra(() => L.gaster.push({ id: "h" + Date.now().toString(36), namn: n.trim(), svar: "", partner: null, grupp: "", kanske: false, med: true, utesluten: false, kalla: "hand" })); } }, "+ Lägg till gäst")));
+  const borta = L.gaster.filter(g => g.med === false);
+  if (borta.length) p.append(h("p", { class: "hjalp" }, "Inte längre anmälda till middagen: " + borta.map(g => g.namn).join(", ")));
+}
+
+function gastEditor(g) {
+  const dl = h("datalist", { id: "dl-grupper" }, grupper().map(x => h("option", { value: x })));
+  const ed = h("div", { class: "redigera", onclick: e => e.stopPropagation() },
+    h("label", {}, "Namn på kortet ", h("input", { type: "text", value: g.namn, onchange: e => andra(() => { g.namn = e.target.value.trim() || g.namn; }) })),
+    h("label", {}, "Grupp ", h("input", { type: "text", list: "dl-grupper", value: g.grupp || "", placeholder: "t.ex. Jobbet, Släkten",
+      onchange: e => andra(() => { g.grupp = e.target.value.trim(); }) }), dl),
+    g.svar && g.svar !== g.namn ? h("span", { class: "hjalp", style: "margin:0" }, `Svar i OSA: ${g.svar}`) : null,
+    g.partner && ska(gast(g.partner)) && ska(g) ? h("div", {}, h("div", { class: "hjalp", style: "margin:0" }, `Sällskap: ${gast(g.partner).namn}. Krav för paret:`), parRedigerare(parnyckel(g.id, g.partner))) : null,
+    g.notis ? h("span", { class: "hjalp", style: "margin:0" }, g.notis) : null,
+    ska(g) ? h("label", {}, h("input", { type: "checkbox", checked: !!kantRegel(g.id), onchange: () => vaxlaKant(g.id) }), " Nära kanten (önskemål)") : null,
+    ska(g) ? h("label", {}, "Ny bordsgranne ", refValj("", v => {
+      if (!v || v === g.id) return;
+      andra(() => L.regler.push({ id: nyttId("r", L.regler), typ: "granne", a: g.id, b: v, krav: "bredvid", vikt: 16, aktiv: true }));
+    }, true)) : null,
+    L.regler.filter(r => r.typ === "granne" && (r.a === g.id || r.b === g.id)).length
+      ? h("span", { class: "hjalp", style: "margin:0" }, "Bordsgrannar: " + L.regler.filter(r => r.typ === "granne" && (r.a === g.id || r.b === g.id)).map(r => gast(r.a === g.id ? r.b : r.a)?.namn).join(", ") + " (ändras under Regler)") : null,
+    h("label", {}, h("input", { type: "checkbox", checked: g.kanske, onchange: e => andra(() => { g.kanske = e.target.checked; }) }), " Kanske"),
+    h("label", {}, h("input", { type: "checkbox", checked: g.utesluten, onchange: e => andra(() => {
+      g.utesluten = e.target.checked;
+      if (g.utesluten) for (const a of Object.values(L.alternativ)) { delete a.platser[g.id]; a.last = a.last.filter(x => x !== g.id); }
+    }) }), " Ska inte placeras"),
+    L.kluster.some(k => k.medlemmar.includes(g.id)) ? h("span", { class: "hjalp", style: "margin:0" }, "Kluster: " + L.kluster.filter(k => k.medlemmar.includes(g.id)).map(klusterNamn).join("; ")) : null,
+    g.kalla === "hand" ? h("button", { class: "liten", onclick: () => { if (confirm(`Ta bort ${g.namn}?`)) andra(() => {
+      L.gaster = L.gaster.filter(x => x.id !== g.id);
+      for (const k of L.kluster) k.medlemmar = k.medlemmar.filter(x => x !== g.id);
+      for (const a of Object.values(L.alternativ)) { delete a.platser[g.id]; a.last = a.last.filter(x => x !== g.id); }
+    }); } }, "Ta bort gästen") : null);
+  return ed;
+}
+
+function ritaKluster(p) {
+  p.append(h("p", { class: "hjalp" }, "Ett kluster är personer som passar ihop, två eller fler. Samma person får finnas i flera kluster. Ett par följer alltid med. Dra ⠿ till en plats för att sätta klustret där. Viktigare kluster väger tyngre i förslagen."));
+  const ny = h("div", { class: "nyttkluster", onclick: () => nyttKluster() }, "+ Nytt kluster (eller släpp ett namn här)");
+  mal(ny, ["gast"], d => nyttKluster(d.id));
+  p.append(ny);
+  const kk = kontroll()?.kluster || {};
+  for (const k of L.kluster) {
+    const st = kk[k.id];
+    const badge = st ? h("span", { class: "badge " + (st.nara === st.av ? "ok" : st.nara > 0 ? "delvis" : "inte"), title: "Hur många i klustret som har någon från klustret bredvid, mittemot eller snett emot" }, `${st.nara} av ${st.av} nära`) : null;
+    const handtag = h("span", { class: "handtag", title: "Dra till en plats vid ett bord" }, "⠿ till bord");
+    dragbar(handtag, { typ: "kluster", id: k.id });
+    const medl = h("div", { class: "medl" }, k.medlemmar.filter(id => gast(id)).map(id => gastChip(gast(id), h("span", { class: "x", title: "Ta bort ur klustret", onclick: e => { e.stopPropagation(); taBortUrKluster(k.id, id); } }, "×"))));
+    if (!k.medlemmar.length) medl.append(h("span", { class: "hjalp" }, "Släpp namn här"));
+    const kort = h("div", { class: "kluster" + (vald?.typ === "kluster" && vald.id === k.id ? " vald" : ""), onclick: () => valj("kluster", k.id) },
+      h("div", { class: "huvud" },
+        handtag,
+        h("span", { style: "flex:1" }),
+        h("select", { title: "Vikt", onclick: e => e.stopPropagation(), onchange: e => andra(() => { k.vikt = +e.target.value; }) },
+          [[1, "normal"], [2, "viktigt"], [3, "mycket viktigt"]].map(([v, t]) => h("option", { value: v, selected: +k.vikt === v }, t))),
+        h("button", { class: "liten" + (kantRegel(k.id) ? " primar" : ""), title: kantRegel(k.id) ? "Klustret önskas nära kanten. Klicka för att ta bort önskemålet." : "Önska att klustret sitter nära kanten", onclick: e => { e.stopPropagation(); vaxlaKant(k.id); } }, "kant"),
+        h("button", { class: "liten", title: "Ta bort klustret", onclick: e => { e.stopPropagation(); if (!k.medlemmar.length || confirm("Ta bort klustret?")) andra(() => { L.kluster = L.kluster.filter(x => x.id !== k.id); L.regler = L.regler.filter(r => r.a !== k.id && r.b !== k.id); }); } }, "×")),
+      medl, badge ? h("div", { style: "margin-top:4px" }, badge) : null);
+    mal(kort, ["gast"], d => laggTillIKluster(k.id, d.id));
+    p.append(kort);
+  }
+}
+
+function refValj(varde, onchange, baraGaster) {
+  const s = h("select", { onchange: e => onchange(e.target.value) },
+    h("option", { value: "" }, "välj…"),
+    baraGaster ? null : h("optgroup", { label: "Kluster" }, L.kluster.map(k => h("option", { value: k.id, selected: varde === k.id }, klusterNamn(k)))),
+    h("optgroup", { label: "Gäster" }, L.gaster.filter(ska).sort((a, b) => a.namn.localeCompare(b.namn, "sv")).map(g => h("option", { value: g.id, selected: varde === g.id }, g.namn))));
+  return s;
+}
+
+let nyRegel = { typ: "samma_bord", a: "", b: "", bord: "" };
+function ritaRegler(p) {
+  p.append(h("p", { class: "hjalp" }, "Reglerna styr förslagen. Bocka ur en regel för att stänga av den utan att ta bort den."));
+  const st = Object.fromEntries((kontroll()?.regler || []).map(r => [r.id, r.ok]));
+  for (const r of L.regler) {
+    const ok = st[r.id];
+    const falt = [];
+    if (r.typ === "mittemot") falt.push(h("label", {}, "förskjuten ", h("input", { type: "number", min: 0, max: 6, value: r.min, onchange: e => andra(() => { r.min = +e.target.value; }) }), " till ",
+      h("input", { type: "number", min: 0, max: 6, value: r.max, onchange: e => andra(() => { r.max = +e.target.value; }) }), " platser"));
+    if (r.typ === "granne") falt.push(h("select", { onchange: e => andra(() => { r.krav = e.target.value; }) },
+        [["bredvid", "bredvid"], ["mittemot", "mittemot"], ["max", "högst n steg"]].map(([v, t]) => h("option", { value: v, selected: (r.krav || "max") === v }, t))),
+      (r.krav || "max") === "max" ? h("input", { type: "number", min: 1, max: 12, value: r.steg ?? 2, title: "Högst så många steg", onchange: e => andra(() => { r.steg = Math.max(1, +e.target.value); }) }) : null);
+    if (r.typ === "kant") falt.push(h("label", {}, "bland de ", h("input", { type: "number", min: 1, max: 10, value: r.tolerans ?? 3, onchange: e => andra(() => { r.tolerans = Math.max(1, +e.target.value); }) }), " yttersta"));
+    if (r.typ === "mitten") falt.push(h("label", {}, "högst ", h("input", { type: "number", min: 0, max: 10, value: r.tolerans, onchange: e => andra(() => { r.tolerans = +e.target.value; }) }), " platser från mitten"));
+    p.append(h("div", { class: "regel" + (r.aktiv ? "" : " av") },
+      h("div", { class: "rad" },
+        h("input", { type: "checkbox", checked: r.aktiv, title: "På eller av", onchange: e => andra(() => { r.aktiv = e.target.checked; }) }),
+        h("span", { style: "flex:1" }, beskrivRegel(r)),
+        r.aktiv && ok !== undefined ? h("span", { class: "badge " + (ok ? "ok" : "inte") }, ok ? "uppfylld" : "inte uppfylld") : null),
+      h("div", { class: "rad" }, ...falt,
+        h("label", {}, "vikt ", h("input", { type: "number", min: 0, max: 50, step: 0.5, value: r.vikt, onchange: e => andra(() => { r.vikt = +e.target.value; }) })),
+        h("button", { class: "liten", style: "margin-left:auto", onclick: () => andra(() => { L.regler = L.regler.filter(x => x !== r); }) }, "Ta bort"))));
+  }
+  p.append(h("h4", { style: "margin:14px 0 6px" }, "Ny regel"));
+  const typ = h("select", { onchange: e => { nyRegel.typ = e.target.value; ritaPanel(); } },
+    [["granne", "bordsgrannar"], ["kant", "nära kanten"], ["samma_bord", "samma bord"], ["inte_samma_bord", "inte samma bord"], ["bord", "vid ett visst bord"], ["mittemot", "mittemot, förskjuten"], ["mitten", "nära mitten av bordet"], ["blanda_grupper", "blanda grupperna"], ["jamn", "jämn fördelning"]]
+      .map(([v, t]) => h("option", { value: v, selected: nyRegel.typ === v }, t)));
+  const rader = [h("label", {}, "Typ ", typ)];
+  if (!["blanda_grupper", "jamn"].includes(nyRegel.typ)) rader.push(h("label", {}, "Vem ", refValj(nyRegel.a, v => { nyRegel.a = v; }, nyRegel.typ === "granne")));
+  if (["samma_bord", "inte_samma_bord", "mittemot", "granne"].includes(nyRegel.typ)) rader.push(h("label", {}, "Och ", refValj(nyRegel.b, v => { nyRegel.b = v; }, nyRegel.typ === "granne")));
+  if (nyRegel.typ === "bord") rader.push(h("label", {}, "Bord ", h("select", { onchange: e => { nyRegel.bord = e.target.value; } }, h("option", { value: "" }, "välj…"), L.bord.map(b => h("option", { value: b.id, selected: nyRegel.bord === b.id }, b.namn)))));
+  rader.push(h("button", { class: "primar", onclick: () => {
+    const r = { id: nyttId("r", L.regler), typ: nyRegel.typ, aktiv: true, vikt: nyRegel.typ === "mittemot" ? 10 : ["blanda_grupper", "jamn"].includes(nyRegel.typ) ? 0.5 : 5 };
+    if (!["blanda_grupper", "jamn"].includes(r.typ)) { if (!nyRegel.a) return alert("Välj vem regeln gäller."); r.a = nyRegel.a; }
+    if (["samma_bord", "inte_samma_bord", "mittemot", "granne"].includes(r.typ)) { if (!nyRegel.b) return alert("Välj den andra."); r.b = nyRegel.b; }
+    if (r.typ === "granne") { if (r.a === r.b) return alert("Välj två olika personer."); r.krav = "bredvid"; r.vikt = 16; }
+    if (r.typ === "bord") { if (!nyRegel.bord) return alert("Välj bord."); r.bord = nyRegel.bord; }
+    if (r.typ === "mittemot") { r.min = 1; r.max = 2; }
+    if (r.typ === "mitten") r.tolerans = 2;
+    if (r.typ === "kant") { r.tolerans = 3; r.vikt = 3; }
+    andra(() => L.regler.push(r));
+    nyRegel = { typ: nyRegel.typ, a: "", b: "", bord: "" };
+  } }, "Lägg till regel"));
+  p.append(h("div", { style: "display:grid;gap:6px" }, rader));
+  p.append(h("h4", { style: "margin:16px 0 4px" }, "Par och sällskap"));
+  p.append(h("p", { class: "hjalp" }, "Ett steg är bredvid eller mittemot. Snett emot är två steg, två platser bort på samma sida också. Standard är högst 2 steg, med normal vikt."));
+  const parSt = {};
+  for (const w of kontroll()?.varningar || []) parSt[w] = true;
+  for (const [a, b, n] of allaPar()) {
+    const brutet = Object.keys(parSt).some(w => w.startsWith(`${a.namn} och ${b.namn} sitter inte`) || w.startsWith(`${b.namn} och ${a.namn} sitter inte`));
+    p.append(h("div", { class: "regel" + ((parkrav(n).krav === "fritt") ? " av" : "") },
+      h("div", { class: "rad" }, h("span", { style: "flex:1" }, `${a.namn} och ${b.namn}`),
+        parkrav(n).krav !== "fritt" ? h("span", { class: "badge " + (brutet ? "inte" : "ok") }, brutet ? "inte uppfyllt" : "uppfyllt") : null),
+      parRedigerare(n)));
+  }
+}
+
+function ritaPlats(p, vem, mark, last) {
+  const gs = vem[p.sid] || [];
+  const el = h("div", { class: "plats", "data-sid": p.sid }, h("span", { class: "nr" }, p.sida + (p.pos + 1)));
+  if (gs.length) {
+    const g = gast(gs[0]);
+    el.classList.add("upptagen");
+    if (g?.kanske) el.classList.add("kanske");
+    if (gs.length > 1) el.classList.add("dubbel");
+    if (mark[gs[0]]) el.classList.add(mark[gs[0]]);
+    el.append(h("span", { class: "farg", style: `background:${farg(g?.grupp)}` }),
+      h("span", { class: "namn", title: gs.map(id => gast(id)?.namn).join(" + ") + (g?.grupp ? ` · ${g.grupp}` : "") }, gs.map(id => gast(id)?.namn || id).join(" + ")),
+      h("button", { class: "las" + (last.has(gs[0]) ? " pa" : ""), title: last.has(gs[0]) ? "Låst: förslagen flyttar inte personen. Klicka för att låsa upp." : "Lås platsen", onclick: e => { e.stopPropagation(); vaxlaLas(gs[0]); } }, last.has(gs[0]) ? "🔒" : "🔓"));
+    el.addEventListener("click", () => valj("gast", gs[0]));
+    dragbar(el, { typ: "gast", id: gs[0] });
+  }
+  mal(el, ["gast", "kluster"], d => d.typ === "gast" ? flyttaGast(d.id, p.sid) : placeraKluster(d.id, p.sid));
+  return el;
+}
+
+function ritaBord() {
+  const yta = $("bordlista");
+  const vem = vemPa(), mark = markeringar(), last = new Set(Alt().last);
+  const pb = Object.fromEntries((kontroll()?.per_bord || []).map(x => [x.id, x]));
+  yta.replaceChildren(...L.bord.map((b, bi) => {
+    const ps = bordPlatser(b);
+    const n = ps.filter(p => vem[p.sid]).length;
+    const huvud = h("div", { class: "huvud" },
+      h("input", { type: "text", value: b.namn, onchange: e => andra(() => { b.namn = e.target.value.trim() || b.namn; }) }),
+      h("select", { onchange: e => andra(() => {
+        b.typ = e.target.value;
+        if (b.typ === "rund") { b.platser = b.platser || Math.max(4, 2 * (b.per_sida || 5)); } else { b.per_sida = b.per_sida || Math.ceil((b.platser || 10) / 2); }
+      }) }, h("option", { value: "lang", selected: b.typ !== "rund" }, "långbord"), h("option", { value: "rund", selected: b.typ === "rund" }, "runt bord")),
+      b.typ === "rund"
+        ? h("label", {}, h("input", { type: "number", min: 2, max: 30, value: b.platser, onchange: e => andra(() => { b.platser = Math.max(2, +e.target.value); }) }), " platser")
+        : h("label", {}, h("input", { type: "number", min: 1, max: 40, value: b.per_sida, onchange: e => andra(() => { b.per_sida = Math.max(1, +e.target.value); }) }), " per sida"),
+      b.typ === "rund" ? null : h("select", { title: "Vilken ände räknas som kant", onchange: e => andra(() => { b.kant = e.target.value; }) },
+        KANTER.map(([v, t]) => h("option", { value: v, selected: (b.kant || "bada") === v }, t))),
+      h("span", { class: "fyllnad" + (n > ps.length ? " full" : "") }, `${n} av ${ps.length} platser`),
+      h("button", { class: "liten", style: "margin-left:auto", onclick: () => {
+        if (n && !confirm(`${b.namn} har ${n} placerade. Ta bort bordet? De blir utan plats.`)) return;
+        andra(() => {
+          L.bord = L.bord.filter(x => x !== b);
+          for (const a of Object.values(L.alternativ)) for (const [g, s] of Object.entries(a.platser)) if (s.startsWith(b.id + ":")) delete a.platser[g];
+          L.regler = L.regler.filter(r => r.bord !== b.id);
+        });
+      } }, "Ta bort bord"));
+    let kropp;
+    if (b.typ === "rund") {
+      const N = ps.length, R = Math.max(80, N * 15), W = 2 * R + 90;
+      kropp = h("div", { class: "runt", style: `width:${W}px;height:${W - 20}px` },
+        h("div", { class: "mittskiva", style: `left:${W / 2 - R + 45}px;top:${(W - 20) / 2 - R + 45}px;width:${2 * R - 90}px;height:${2 * R - 90}px` }, b.namn));
+      ps.forEach((p, i) => {
+        const v = 2 * Math.PI * i / N - Math.PI / 2;
+        const el = ritaPlats(p, vem, mark, last);
+        el.style.left = `${W / 2 + R * Math.cos(v) - 38}px`;
+        el.style.top = `${(W - 20) / 2 + R * Math.sin(v) - 25}px`;
+        kropp.append(el);
+      });
+    } else {
+      kropp = h("div", { class: "langbord" },
+        h("div", { class: "sida" }, ps.filter(p => p.sida === "A").map(p => ritaPlats(p, vem, mark, last))),
+        h("div", { class: "skiva", style: `width:${b.per_sida * 80 - 4}px;justify-content:space-between;padding:0 8px` },
+          h("span", {}, ["bada", "start"].includes(b.kant || "bada") ? "◂ kant" : ""), b.namn,
+          h("span", {}, ["bada", "slut"].includes(b.kant || "bada") ? "kant ▸" : "")),
+        h("div", { class: "sida" }, ps.filter(p => p.sida === "B").map(p => ritaPlats(p, vem, mark, last))));
+    }
+    return h("div", { class: "bord" }, huvud, kropp);
+  }));
+}
+
+function ritaProblem() {
+  const k = kontroll();
+  const yta = $("problem");
+  if (!k || (!k.fel.length && !k.varningar.length)) { yta.replaceChildren(); return; }
+  yta.replaceChildren(h("div", { class: "lista-fel" }, h("strong", {}, `Kontroll av alternativ ${alt}`),
+    h("ul", {}, k.fel.map(x => h("li", { class: "fel" }, x)), k.varningar.map(x => h("li", { class: "varn" }, x)))));
+}
+
+function ritaJamfor() {
+  const rader = Object.keys(L.alternativ).map(a => {
+    const k = K[a], A = L.alternativ[a];
+    if (!k) return null;
+    const rok = k.regler.filter(r => r.ok).length;
+    return h("tr", { class: a === alt ? "aktiv" : "" },
+      h("td", {}, h("strong", {}, a)),
+      h("td", {}, A.namn || "", h("div", { class: "hjalp", style: "margin:0" }, A.beskrivning || "")),
+      h("td", { style: `color:${k.ok ? "var(--gron)" : "var(--rod)"}` }, k.ok ? "OK" : `${k.fel.length} fel`),
+      h("td", {}, `${k.antal.placerade} av ${k.antal.placeras}`),
+      h("td", {}, `${k.par.ok} av ${k.par.alla}`),
+      h("td", {}, `${k.kluster_sammanlagt.nara} av ${k.kluster_sammanlagt.av}`),
+      h("td", {}, `${rok} av ${k.regler.length}`),
+      h("td", {}, k.poang),
+      h("td", {}, h("div", { class: "rad" },
+        h("button", { class: "liten", onclick: () => { alt = a; rita(); } }, "Visa"),
+        h("button", { class: "liten", onclick: () => kopieraAlt(a) }, "Kopiera"),
+        h("button", { class: "liten", onclick: () => { const n = prompt("Namn på alternativet", A.namn || ""); if (n != null) andra(() => { A.namn = n.trim(); }); } }, "Byt namn"),
+        Object.keys(L.alternativ).length > 1 ? h("button", { class: "liten", onclick: () => { if (confirm(`Ta bort alternativ ${a}?`)) andra(() => { delete L.alternativ[a]; if (alt === a) alt = Object.keys(L.alternativ)[0]; }); } }, "Ta bort") : null)));
+  });
+  $("jamfor").replaceChildren(h("h3", { style: "margin:0 0 8px" }, "Jämför alternativen"),
+    h("table", { class: "jamfor" },
+      h("tr", {}, ["", "Namn", "Kontroll", "Placerade", "Par ihop", "Har klustervän nära", "Regler uppfyllda", "Poäng", ""].map(t => h("th", {}, t))),
+      rader),
+    h("p", { class: "hjalp" }, "”Har klustervän nära” räknar, kluster för kluster, hur många som har minst en från samma kluster bredvid, mittemot eller snett emot. Poängen är optimeringens samlade mått: högre är bättre."));
+}
+
+function vaxlaSkydd(a) {
+  const A = L.alternativ[a];
+  if (A.skyddad && !confirm(`Lås upp alternativ ${a}? Då kan platserna ändras och förslag kan skriva över det.`)) return;
+  angra.push(JSON.stringify(L));
+  A.skyddad = !A.skyddad;
+  rita(); spara();
+}
+function kopieraAlt(fran) {
+  const bokstav = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").find(x => !L.alternativ[x]);
+  if (!bokstav) return;
+  andra(() => {
+    const c = JSON.parse(JSON.stringify(L.alternativ[fran]));
+    c.namn = `Kopia av ${fran}`;
+    delete c.skyddad;
+    c.beskrivning = "";
+    L.alternativ[bokstav] = c;
+    alt = bokstav;
+  });
+}
+
+// ------------------------------------------------------------ förslag
+$("b-forslag").onclick = () => {
+  $("f-fran").replaceChildren(...Object.keys(L.alternativ).map(a => h("option", { value: a, selected: a === alt }, `${a}: ${L.alternativ[a].namn || ""}`)));
+  const lediga = "BCDEFGH".split("").filter(x => x !== alt).slice(0, 2);
+  $("f-till").value = lediga.join(",");
+  $("d-forslag").showModal();
+};
+$("f-avbryt").onclick = () => $("d-forslag").close();
+$("f-kor").onclick = async () => {
+  const fran = $("f-fran").value;
+  const till = $("f-till").value.split(",").map(x => x.trim().toUpperCase()).filter(x => /^[A-Z]$/.test(x));
+  if (!till.length) return alert("Ange vilka alternativ som ska skrivas, till exempel B,C.");
+  if (till.includes(fran) && !confirm(`${fran} skrivs över av förslaget. Fortsätt?`)) return;
+  while (sparar) await new Promise(r => setTimeout(r, 100));
+  $("f-rakna").hidden = false; $("f-kor").disabled = true;
+  try {
+    const r = await bordFetch("/forslag", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ version: V, fran, till, sekunder: +$("f-sek").value }) });
+    const d = await r.json();
+    if (d.lage) { angra.push(JSON.stringify(L)); L = d.lage; V = d.version; K = d.kontroll; }
+    if (r.ok) { alt = till[0]; $("d-forslag").close(); }
+    else banner(d.fel || "Förslaget misslyckades.");
+  } catch (e) { banner("Något gick fel i beräkningen."); }
+  $("f-rakna").hidden = true; $("f-kor").disabled = false;
+  rita();
+};
+
+$("b-angra").onclick = () => {
+  if (!angra.length) return banner("Inget att ångra.");
+  L = JSON.parse(angra.pop());
+  if (!L.alternativ[alt]) alt = Object.keys(L.alternativ)[0];
+  rita(); spara();
+};
+document.querySelectorAll(".aflikar button").forEach(b => b.onclick = () => { panel = b.dataset.panel; rita(); });
+$("b-langbord").onclick = () => andra(() => L.bord.push({ id: nyttId("b", L.bord), namn: `Långbord ${L.bord.length + 1}`, typ: "lang", per_sida: 8 }));
+$("b-runtbord").onclick = () => andra(() => L.bord.push({ id: nyttId("b", L.bord), namn: `Bord ${L.bord.length + 1}`, typ: "rund", platser: 10 }));
+document.addEventListener("keydown", e => { if ((e.metaKey || e.ctrlKey) && e.key === "z" && !/INPUT|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); $("b-angra").click(); } if (e.key === "Escape" && vald) { vald = null; rita(); } });
+
+// ------------------------------------------------------------ utskrift
+function sorteradePlatser() {
+  const plac = Alt().platser;
+  const ordning = [];
+  for (const b of L.bord) for (const p of bordPlatser(b)) {
+    const gid = Object.keys(plac).find(g => plac[g] === p.sid);
+    if (gid && gast(gid)) ordning.push({ g: gast(gid), p, b });
+  }
+  return ordning;
+}
+function visaUtskrift(typ) {
+  const sidor = $("u-sidor");
+  sidor.replaceChildren();
+  const k = kontroll();
+  $("u-info").textContent = k && !k.ok ? `Obs: alternativ ${alt} har ${k.fel.length} fel i kontrollen.` : `Alternativ ${alt}: ${Alt().namn || ""}`;
+  $("u-kod-l").hidden = typ !== "kort";
+  if (typ === "lista") {
+    const plac = Alt().platser;
+    for (const b of L.bord) {
+      const ps = bordPlatser(b);
+      const namn = p => { const gid = Object.keys(plac).find(g => plac[g] === p.sid); return gid ? gast(gid)?.namn + (gast(gid)?.kanske ? " (kanske)" : "") : "–"; };
+      const sida = h("div", { class: "a4 lista" }, h("h2", {}, b.namn));
+      if (b.typ === "rund") sida.append(h("ol", {}, ps.map(p => h("li", {}, namn(p)))));
+      else sida.append(h("div", { class: "kol" }, ["A", "B"].map(s => h("div", {}, h("h4", {}, `Sida ${s}`), h("ol", {}, ps.filter(p => p.sida === s).map(p => h("li", {}, namn(p))))))),
+        h("p", { style: "color:#777;font-size:10pt;margin-top:6mm" }, "Plats 1 på sida A sitter mittemot plats 1 på sida B."));
+      sidor.append(sida);
+    }
+    const alla = sorteradePlatser().sort((x, y) => x.g.namn.localeCompare(y.g.namn, "sv"));
+    sidor.append(h("div", { class: "a4 lista" }, h("h2", {}, "Alla i bokstavsordning"),
+      h("div", { class: "index" }, alla.map(x => h("div", {}, `${x.g.namn}: ${x.b.namn}, ${x.p.sida ? "sida " + x.p.sida + " " : ""}plats ${x.p.pos + 1}`)))));
+  } else {
+    const kod = $("u-kod").checked;
+    const alla = sorteradePlatser();
+    for (let i = 0; i < alla.length; i += 2) {
+      const ark = h("div", { class: "a4 kortark" });
+      for (const x of alla.slice(i, i + 2)) {
+        ark.append(h("div", { class: "tkort" },
+          h("div", { class: "halva upp" }, h("div", { class: "knamn" }, x.g.namn)),
+          h("div", { class: "halva" }, h("div", { class: "knamn" }, x.g.namn), kod ? h("span", { class: "kkod" }, platsKod(x.p.sid)) : null)));
+      }
+      sidor.append(ark);
+    }
+    $("u-info").textContent += ` · ${alla.length} kort, två per A4. Vik längs den prickade linjen, klipp längs den streckade.`;
+  }
+  document.body.classList.add("skriver");
+}
+$("b-om").onclick = () => { if (confirm("Ta bort dina ändringar och börja om med exemplet?")) { bordAterstall(); angra.length = 0; alt = "A"; vald = null; hamta(); } };
+$("b-lista").onclick = () => visaUtskrift("lista");
+$("b-kort").onclick = () => visaUtskrift("kort");
+$("u-kod").onchange = () => visaUtskrift("kort");
+$("u-skriv").onclick = () => window.print();
+$("u-stang").onclick = () => document.body.classList.remove("skriver");
+
+hamta().catch(() => banner("Kunde inte läsa placeringen."));
+</script>
+<script src="/assets/js/analytics.js" defer></script>
+</body>
+</html>
