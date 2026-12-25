@@ -42,4 +42,12 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://www.jesperlindmarker.com/made/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://www.jesperlindmarker.com/coach/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
 </urlset>

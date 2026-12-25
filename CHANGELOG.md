@@ -2,12 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
-## [2.11.0] - Unreleased
+## [2.11.0] - 2026-12-26
 
 ### Added
 - **Portfolio at `/made/`.** Twelve things built for someone in particular, each shown with its real interface and a link.
 - **Seating planner at `/seating/`.** The tool from the PhD party, with invented guests. The calculations run in the browser instead of on a local server.
-- **"Made" in the homepage menu.**
+- **"Made" in the homepage menu**, with `/made/` and `/coach/` in the sitemap.
 
 ### Changed
 - **`/coach/` is a fuller site** with an example that changes the workout when something hurts, and what went wrong along the way.
