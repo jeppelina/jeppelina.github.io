@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 ## [2.15.1] - 2026-12-26
 
 ### Changed
-- **The heading on `/made/` is now "Things made".**
+- **The heading on `/made/` is now "Projects".**
 
 ## [2.15.0] - 2026-12-26
 
