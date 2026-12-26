@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.12.0] - 2026-12-26
+
+### Added
+- **A carousel at the top of `/made/`.** It shows nine projects, five seconds each, with buttons for previous, pause and next. It replaces the row of screenshots that moved sideways when scrolling.
+
+### Changed
+- **Familje-Mello is explained properly**: the Eurovision idea, music videos from YouTube, a tournament and voting for everybody. Four new pictures show an invented contest, with drawn YouTube players instead of real videos.
+- **The World Cup model says how it went**: second of 31 in the fantasy league.
+
 ## [2.11.1] - 2026-12-26
 
 ### Changed
