@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.13.0] - 2026-12-26
+
+### Added
+- **Research and projects side by side on the home page**, directly below the introduction. Each has a picture, one sentence and three links.
+
+### Changed
+- **The second button in the introduction goes to Projects.** Teaching is now a link in the research card, and stays in the menu.
+- **The carousel on `/made/` has a clear frame**, with the caption and the buttons inside it.
+
 ## [2.12.0] - 2026-12-26
 
 ### Added

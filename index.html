@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/style.css?v=4">
+    <link rel="stylesheet" href="assets/css/style.css?v=5">
     <!-- Favicon (simple SVG) -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>J</text></svg>">
     <!-- Canonical URL -->
@@ -105,7 +105,7 @@
                 </p>
                 <div class="hero-cta">
                     <a href="#research" class="btn btn-primary">Research</a>
-                    <a href="#teaching" class="btn btn-outline">Teaching</a>
+                    <a href="/made/" class="btn btn-outline">Projects</a>
                 </div>
             </div>
             <div class="hero-image">
@@ -115,6 +115,38 @@
         <div class="scroll-indicator" aria-hidden="true">
             <span>Scroll</span>
             <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Research and projects, side by side -->
+    <section class="duo" aria-label="Research and projects">
+        <div class="container duo-grid">
+            <article class="duo-card">
+                <a class="duo-image" href="#research" tabindex="-1" aria-hidden="true"><img src="assets/images/duo-research.webp" alt="" width="1200" height="750"></a>
+                <div class="duo-body">
+                    <h2><a href="#research">Research</a></h2>
+                    <p>Who ends up with whom, and what that says about the boundaries between groups in Sweden.</p>
+                    <ul>
+                        <li><a href="#papers"><strong>Papers</strong><span>Partner choice, segregation and health</span></a></li>
+                        <li><a href="/simulation/"><strong>Simulations</strong><span>Try the ideas in your browser</span></a></li>
+                        <li><a href="#teaching"><strong>Teaching</strong><span>Statistics and data science</span></a></li>
+                    </ul>
+                    <a class="duo-more" href="#research">Read about the research &rarr;</a>
+                </div>
+            </article>
+            <article class="duo-card">
+                <a class="duo-image" href="/made/" tabindex="-1" aria-hidden="true"><img src="assets/images/duo-projects.webp" alt="" width="1200" height="750"></a>
+                <div class="duo-body">
+                    <h2><a href="/made/">Projects</a></h2>
+                    <p>Software I build to solve specific problems, for customers, for teaching and for home.</p>
+                    <ul>
+                        <li><a href="/made/#law"><strong>Law watch</strong><span>Shows what changed in Swedish law</span></a></li>
+                        <li><a href="/made/#coach"><strong>Coach</strong><span>Plans strength training around recovery</span></a></li>
+                        <li><a href="/made/#mello"><strong>Familje-Mello</strong><span>A song contest with YouTube videos</span></a></li>
+                    </ul>
+                    <a class="duo-more" href="/made/">See all twelve projects &rarr;</a>
+                </div>
+            </article>
         </div>
     </section>
 
