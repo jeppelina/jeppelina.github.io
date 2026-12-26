@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coach · It knows what hurts</title>
-<meta name="description" content="A strength app that knows your lifts, which muscles are rested and what hurts, and has today's workout ready when you walk in.">
+<title>Coach · Strength training that adapts</title>
+<meta name="description" content="A strength training app that plans each session from your lifts, your recovery and what hurts.">
 <link rel="canonical" href="https://www.jesperlindmarker.com/coach/">
 <link rel="icon" href="icon.png">
 <meta property="og:title" content="Coach">
-<meta property="og:description" content="A strength app that knows your lifts, which muscles are rested and what hurts.">
+<meta property="og:description" content="A strength training app that plans each session from your lifts, your recovery and what hurts.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.jesperlindmarker.com/coach/">
 <meta property="og:image" content="https://www.jesperlindmarker.com/coach/icon.png">
@@ -42,44 +42,44 @@ h2 { font-weight:500; font-size:clamp(34px,4vw,60px); line-height:1.02; letter-s
 </style>
 </head>
 <body>
-<nav class="w"><b><img src="icon.png" alt="">Coach</b><a href="/made/">More things I have made</a></nav>
+<nav class="w"><b><img src="icon.png" alt="">Coach</b><a href="/made/">More projects</a></nav>
 <header class="hero w">
-  <div><h1>It knows what hurts</h1><p class="p">Coach is a strength app. It knows your lifts, which muscles are rested and what bothers you, and it has today's workout ready when you walk into the gym.</p><a class="cta" href="https://workout-coach-delta.vercel.app/">Open Coach</a><p class="sm">By invitation for now. You need an account to log in.</p></div>
+  <div><h1>Strength training that adapts</h1><p class="p">Coach plans each session from what you have lifted before, which muscles have recovered and what hurts today.</p><a class="cta" href="https://workout-coach-delta.vercel.app/">Open Coach</a><p class="sm">Accounts are by invitation for now.</p></div>
   <img class="scr" src="img/session.png" width="920" height="1300" alt="Today's session in the app: exercises with pictures, sets, reps and how hard each should feel">
 </header>
 <section class="up"><div class="w">
-  <h2>Tell it what bothers you today</h2>
-  <p class="p">Most apps offer to skip the exercise. Coach asks which kind of load provokes the pain, and finds another way to train the same muscles.</p>
+  <h2>Training around pain</h2>
+  <p class="p">A sore shoulder should not end the session. Coach asks which kind of load provokes the pain, and finds another way to train the same muscles.</p>
   <div class="demo">
     <div class="pick" id="pick" role="group" aria-label="What bothers you"></div>
     <div class="map"><div id="map"></div><p class="key"><span><i style="background:#7d83f5"></i>Trained today</span><span><i style="background:var(--hurt)"></i>Hurts</span></p></div>
     <ol class="ses" id="ses" aria-live="polite"></ol>
   </div>
-  <p class="sm" style="margin-top:40px">A simplified example. The app looks at much more: 40 kinds of load, from deep knee bends to hanging by the fingers.</p>
+  <p class="sm" style="margin-top:40px">A simplified example. The app separates 40 kinds of load, from deep knee bends to hanging by the fingers.</p>
 </div></section>
 <section class="two w">
   <img class="scr" src="img/injury.png" width="920" height="1565" loading="lazy" alt="The app asks where it bothers you, with a grid of body regions">
-  <div><h2>The thinking is done before you arrive</h2>
+  <div><h2>What it plans for you</h2>
     <ul class="facts">
-      <li><b>Rest.</b> It follows 43 muscles and plans from the ones that have recovered.</li>
-      <li><b>Weight.</b> It suggests what to put on the bar from how your last sets went and how hard they felt.</li>
+      <li><b>Recovery.</b> It follows 43 muscles and plans from the ones that have recovered.</li>
+      <li><b>Weight.</b> It suggests weights from how your last sets went and how hard they felt.</li>
       <li><b>Plan.</b> Seven programmes, from two to six days a week, with a lighter week built in.</li>
-      <li><b>Choice.</b> More than 700 exercises with pictures. Swap one, and it ranks what fits instead.</li>
+      <li><b>Choice.</b> More than 700 exercises with pictures. If you swap one, it ranks the alternatives.</li>
     </ul></div>
 </section>
 <section class="up"><div class="w">
-  <h2>What it got wrong first</h2>
-  <p class="p">I took it to the gym for the first time on 20 April 2026. Most of what is good about it comes from things that went badly.</p>
+  <h2>Tested and corrected</h2>
+  <p class="p">Coach has been used in the gym since 20 April 2026. Every change is also tested on simulated lifters with different experience, injuries and preferences. These are some of the problems that testing has found and fixed.</p>
   <ul class="story">
-    <li><b>It told me to bench press 17 kg</b><p>It had too little to go on and guessed low. Starting weights now follow the lifts you have already logged.</p></li>
-    <li><b>It thought new users had been away forever</b><p>No earlier workout was read as an endless break, so beginners got a short, careful comeback session on their first day. Now new means new.</p></li>
-    <li><b>It was bad at telling time</b><p>It believed a workout took 40 percent longer than it does, and cut good sessions down to four exercises. Now it fills the time you have.</p></li>
-    <li><b>It gave a sore shoulder an incline press</b><p>I test it on invented lifters: one with a bad shoulder, one who hates squats, one who has never trained. The first of them caught this before a real person did. Every change now has to get past all of them.</p></li>
-    <li><b>It fell in love with the kneeling jump squat</b><p>An exercise nobody asked for kept winning the place where the squat should be. It is no longer a favourite.</p></li>
+    <li><b>Starting weights</b><p>The first suggestions were far too light, such as a 17 kg bench press. Starting weights now follow the lifts you have already logged.</p></li>
+    <li><b>New users</b><p>Having no earlier workout was read as a long break, so new users got a short comeback session. They now get a normal first session.</p></li>
+    <li><b>Session length</b><p>The time estimate was 40 percent too high, which cut sessions down to four exercises. Sessions now fill the time you have.</p></li>
+    <li><b>Injuries</b><p>A simulated lifter with a sore shoulder was given an incline press. The error was found in testing, and the same case is now checked at every change.</p></li>
+    <li><b>Exercise choice</b><p>An unusual exercise, the kneeling jump squat, kept being chosen as the main squat. The ranking has been corrected.</p></li>
   </ul>
 </div></section>
-<section class="end w"><h2>Want to try it?</h2><p class="p">It is a personal project, and I let people in a few at a time. Write to me and tell me what you train for, or what hurts.</p><a class="cta" href="mailto:jesper.lindmarker@gmail.com?subject=Coach">Ask for an invitation</a></section>
-<footer><div class="w">Made by <a href="/">Jesper Lindmarker</a>. Coach is not medical advice. If something really hurts, see someone who can look at it.</div></footer>
+<section class="end w"><h2>Request access</h2><p class="p">New users are added a few at a time. Write a few lines about how you train and I will get back to you.</p><a class="cta" href="mailto:jesper.lindmarker@gmail.com?subject=Coach">Write to me</a></section>
+<footer><div class="w">Made by <a href="/">Jesper Lindmarker</a>. Coach is not medical advice. See a doctor or physiotherapist about pain that does not go away.</div></footer>
 <script src="bodymap.js"></script>
 <script>
 (() => {

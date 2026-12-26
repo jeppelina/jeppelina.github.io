@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.11.1] - 2026-12-26
+
+### Changed
+- **`/made/` is now "Things I have built".** The text says what each thing is and which problem it solves, instead of who it was made for. Law watch, Coach and the research tools come first.
+- **Plainer text on `/coach/`.**
+- **The homepage menu says "Projects"** instead of "Made".
+
 ## [2.11.0] - 2026-12-26
 
 ### Added
