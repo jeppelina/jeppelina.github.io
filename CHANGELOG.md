@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.14.0] - 2026-12-26
+
+### Changed
+- **Calmer look for the whole site.** One typeface, Hanken Grotesk, the same as on `/made/` and `/coach/`. It replaces Playfair Display, Inter and JetBrains Mono. White background, near-black text and one blue instead of cream and terracotta. Orange and blue remain as group colours in the simulations.
+- **The home page has less decoration**: no colour blobs, scroll hint, small capital labels above headings, or movement on hover. Papers are an open list on light grey instead of dark cards.
+- **Small text in the home page simulation is larger.**
+- The same style on `/simulation/` and three of its simulations, `/cv/`, `/cookbook/` and the 404 page. Projects is in the menu on `/simulation/` and `/cv/`.
+
 ## [2.13.0] - 2026-12-26
 
 ### Added

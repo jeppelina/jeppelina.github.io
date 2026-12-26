@@ -6,22 +6,20 @@
     <title>Hierarchy or homophily? — Jesper Lindmarker</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>J</text></svg>">
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
-            --font-sans: 'Inter', -apple-system, sans-serif;
-            --font-serif: 'Playfair Display', Georgia, serif;
-            --font-mono: 'JetBrains Mono', monospace;
-            --color-bg: #FAFAF8;
-            --color-text: #1a1a1a;
-            --color-text-muted: #6b6b6b;
-            --color-accent: #B44A2D;
+            --font-sans: 'Hanken Grotesk', system-ui, sans-serif;
+            --color-bg: #ffffff;
+            --color-text: #14171a;
+            --color-text-muted: #565e65;
+            --color-accent: #1f4f96;
             --color-accent-2: #3B6994;
             --color-accent-3: #6B7553;
-            --color-border: #e8e6e1;
+            --color-border: #dcdfe3;
         }
 
         body {
@@ -39,9 +37,9 @@
             justify-content: space-between;
             border-bottom: 1px solid var(--color-border);
         }
-        .header h1 { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 400; }
-        .header h1 em { color: var(--color-accent); }
-        .header a { font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-text-muted); text-decoration: none; }
+        .header h1 { font-family: var(--font-sans); font-size: 1.2rem; font-weight: 600; }
+        .header h1 em { color: var(--color-text-muted); font-style: normal; font-weight: 400; }
+        .header a { font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size: 0.8rem; color: var(--color-text-muted); text-decoration: none; }
         .header a:hover { color: var(--color-accent); }
 
         /* Layout */
@@ -81,10 +79,8 @@
         /* Matrix block */
         .matrix-block { }
         .matrix-title {
-            font-family: var(--font-mono);
+            font-family: var(--font-sans); font-variant-numeric: tabular-nums;
             font-size: 0.65rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
             color: var(--color-text-muted);
             margin-bottom: 0.15rem;
         }
@@ -108,14 +104,14 @@
         }
         .m-label {
             display: flex; align-items: center; justify-content: center;
-            font-family: var(--font-mono);
+            font-family: var(--font-sans); font-variant-numeric: tabular-nums;
             font-size: 0.7rem;
             color: var(--color-text-muted);
         }
         .m-cell {
             display: flex; align-items: center; justify-content: center;
             border-radius: 4px;
-            font-family: var(--font-mono);
+            font-family: var(--font-sans); font-variant-numeric: tabular-nums;
             font-size: 0.78rem;
             font-weight: 500;
             cursor: pointer;
@@ -148,7 +144,7 @@
         }
         .cell-editor-label span:first-child { color: var(--color-text-muted); }
         .cell-editor-label span:last-child {
-            font-family: var(--font-mono); color: var(--color-accent);
+            font-family: var(--font-sans); font-variant-numeric: tabular-nums; color: var(--color-accent);
         }
         .cell-arrow { color: var(--color-text); }
 
@@ -208,17 +204,16 @@
             font-weight: 500; color: white; background: var(--color-accent);
             border: none; border-radius: 6px; cursor: pointer; transition: all 0.2s;
         }
-        .btn-match:hover { background: #d04e2e; }
+        .btn-match:hover { background: #173d75; }
         .btn-reset {
-            padding: 0.55rem 0.8rem; font-family: var(--font-mono); font-size: 0.7rem;
+            padding: 0.55rem 0.8rem; font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size: 0.7rem;
             color: var(--color-text-muted); background: transparent;
             border: 1px solid var(--color-border); border-radius: 6px; cursor: pointer;
         }
         .btn-reset:hover { border-color: var(--color-text-muted); }
 
         .results-title {
-            font-family: var(--font-mono); font-size: 0.65rem;
-            text-transform: uppercase; letter-spacing: 0.08em;
+            font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size: 0.65rem;
             color: var(--color-text-muted); margin-bottom: 0.5rem;
             padding-top: 0.75rem; border-top: 1px solid var(--color-border);
         }
@@ -231,32 +226,32 @@
             font-size: 0.74rem;
         }
         .endo-bar .label {
-            font-family: var(--font-mono);
+            font-family: var(--font-sans); font-variant-numeric: tabular-nums;
             color: var(--color-text-muted);
         }
         .endo-bar .track {
             height: 8px;
-            background: #f1ede5;
+            background: #eceef1;
             border-radius: 4px;
             overflow: hidden;
         }
         .endo-bar .fill { height: 100%; border-radius: 4px; transition: width 0.4s ease; }
         .endo-bar .val {
-            font-family: var(--font-mono); font-weight: 500;
+            font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-weight: 500;
             text-align: right;
         }
         .result-row {
             display: flex; justify-content: space-between; align-items: center;
-            padding: 0.35rem 0; border-bottom: 1px solid #f5f4f0;
+            padding: 0.35rem 0; border-bottom: 1px solid #f1f2f4;
             font-size: 0.78rem;
         }
-        .result-value { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 500; }
+        .result-value { font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size: 0.8rem; font-weight: 500; }
         .result-value.highlight { color: var(--color-accent); font-size: 0.95rem; }
 
         .insight {
             margin-top: 0.85rem; padding: 0.75rem;
-            background: #FFF8F6; border-left: 3px solid var(--color-accent);
-            border-radius: 0 6px 6px 0; font-size: 0.78rem;
+            border-top: 1px solid var(--color-border);
+             font-size: 0.78rem;
             line-height: 1.55; display: none;
         }
         .insight strong { color: var(--color-accent); }
@@ -281,10 +276,8 @@
         }
         details.research-note summary {
             cursor: pointer;
-            font-family: var(--font-mono);
+            font-family: var(--font-sans); font-variant-numeric: tabular-nums;
             font-size: 0.65rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
             color: var(--color-text);
             user-select: none;
             padding: 0.2rem 0;
@@ -299,7 +292,7 @@
             right: 0;
             top: 50%;
             transform: translateY(-50%);
-            font-family: var(--font-mono);
+            font-family: var(--font-sans); font-variant-numeric: tabular-nums;
             font-size: 0.95rem;
             color: var(--color-text-muted);
         }
@@ -325,7 +318,7 @@
 </head>
 <body>
     <div class="header">
-        <h1>Hierarchy or homophily? <em>— who matches whom</em></h1>
+        <h1>Hierarchy or homophily? <em>Who matches whom</em></h1>
         <a href="../../">&larr; Back to site</a>
     </div>
 
@@ -574,7 +567,7 @@
                 cell.className = 'm-cell readonly';
                 cell.dataset.i = i; cell.dataset.j = j;
                 cell.textContent = '—';
-                cell.style.background = '#f5f4f0';
+                cell.style.background = '#f1f2f4';
                 matchEl.appendChild(cell);
             }
         }
@@ -753,7 +746,7 @@
         insightEl.style.display = 'none';
         // Reset realized matrix to placeholder
         const cells = matchEl.querySelectorAll('.m-cell');
-        cells.forEach(c => { c.textContent = '—'; c.style.background = '#f5f4f0'; c.style.color = '#1a1a1a'; });
+        cells.forEach(c => { c.textContent = '—'; c.style.background = '#f1f2f4'; c.style.color = '#1a1a1a'; });
         draw();
     }
 
@@ -800,7 +793,7 @@
         ctx.clearRect(0, 0, W, H);
 
         // Tier guide lines
-        ctx.strokeStyle = '#f0eee8';
+        ctx.strokeStyle = '#eceef1';
         ctx.lineWidth = 1;
         for (let g = 0; g < N_GROUPS; g++) {
             const y = 22 + g * 50;

@@ -6,21 +6,19 @@
     <title>Matching Simulation — Jesper Lindmarker</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>J</text></svg>">
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
-            --font-sans: 'Inter', -apple-system, sans-serif;
-            --font-serif: 'Playfair Display', Georgia, serif;
-            --font-mono: 'JetBrains Mono', monospace;
-            --color-bg: #FAFAF8;
-            --color-text: #1a1a1a;
-            --color-text-muted: #6b6b6b;
-            --color-accent: #B44A2D;
+            --font-sans: 'Hanken Grotesk', system-ui, sans-serif;
+            --color-bg: #ffffff;
+            --color-text: #14171a;
+            --color-text-muted: #565e65;
+            --color-accent: #1f4f96;
             --color-accent-2: #3B6994;
-            --color-border: #e8e6e1;
+            --color-border: #dcdfe3;
         }
 
         body {
@@ -38,9 +36,9 @@
             justify-content: space-between;
             border-bottom: 1px solid var(--color-border);
         }
-        .header h1 { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 400; }
-        .header h1 em { color: var(--color-accent); }
-        .header a { font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-text-muted); text-decoration: none; }
+        .header h1 { font-family: var(--font-sans); font-size: 1.2rem; font-weight: 600; }
+        .header h1 em { color: var(--color-text-muted); font-style: normal; font-weight: 400; }
+        .header a { font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size: 0.8rem; color: var(--color-text-muted); text-decoration: none; }
         .header a:hover { color: var(--color-accent); }
 
         /* Main layout: canvas left, panel right */
@@ -96,8 +94,8 @@
             margin-bottom: 3px;
         }
         .control-label span:first-child { font-size: 0.78rem; font-weight: 500; }
-        .control-value { font-family: var(--font-mono); font-size: 0.7rem; color: var(--color-accent); }
-        .control-hint { font-size: 0.68rem; color: #aaa; margin-top: 2px; }
+        .control-value { font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size: 0.7rem; color: var(--color-accent); }
+        .control-hint { font-size: 0.68rem; color: var(--color-text-muted); margin-top: 2px; }
 
         input[type="range"] {
             -webkit-appearance: none; width: 100%; height: 4px;
@@ -114,9 +112,9 @@
             font-weight: 500; color: white; background: var(--color-accent);
             border: none; border-radius: 6px; cursor: pointer; transition: all 0.2s;
         }
-        .btn-match:hover { background: #d04e2e; }
+        .btn-match:hover { background: #173d75; }
         .btn-reset {
-            padding: 0.55rem 0.8rem; font-family: var(--font-mono); font-size: 0.7rem;
+            padding: 0.55rem 0.8rem; font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size: 0.7rem;
             color: var(--color-text-muted); background: transparent;
             border: 1px solid var(--color-border); border-radius: 6px; cursor: pointer;
         }
@@ -130,24 +128,23 @@
 
         /* Results */
         .results-title {
-            font-family: var(--font-mono); font-size: 0.65rem;
-            text-transform: uppercase; letter-spacing: 0.08em;
+            font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size: 0.65rem;
             color: var(--color-text-muted); margin-bottom: 0.5rem;
             padding-top: 0.75rem; border-top: 1px solid var(--color-border);
         }
         .result-row {
             display: flex; justify-content: space-between; align-items: center;
-            padding: 0.35rem 0; border-bottom: 1px solid #f5f4f0;
+            padding: 0.35rem 0; border-bottom: 1px solid #f1f2f4;
         }
         .result-label { font-size: 0.75rem; }
-        .result-value { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 500; }
+        .result-value { font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size: 0.8rem; font-weight: 500; }
         .result-value.highlight { color: var(--color-accent); font-size: 0.95rem; }
 
         .insight {
             grid-column: span 2;
             margin-top: 0.75rem; padding: 0.75rem;
-            background: #FFF8F6; border-left: 3px solid var(--color-accent);
-            border-radius: 0 6px 6px 0; font-size: 0.78rem;
+            border-top: 1px solid var(--color-border);
+             font-size: 0.78rem;
             line-height: 1.55; display: none;
         }
         .insight strong { color: var(--color-accent); }
@@ -170,10 +167,8 @@
         }
         details.research-note summary {
             cursor: pointer;
-            font-family: var(--font-mono);
+            font-family: var(--font-sans); font-variant-numeric: tabular-nums;
             font-size: 0.65rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
             color: var(--color-text);
             user-select: none;
             padding: 0.2rem 0;
@@ -188,7 +183,7 @@
             right: 0;
             top: 50%;
             transform: translateY(-50%);
-            font-family: var(--font-mono);
+            font-family: var(--font-sans); font-variant-numeric: tabular-nums;
             font-size: 0.95rem;
             color: var(--color-text-muted);
         }
@@ -217,15 +212,13 @@
             gap: 0.2rem;
         }
         .paper-ref-label {
-            font-family: var(--font-mono);
-            font-size: 0.62rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
+            font-family: var(--font-sans); font-variant-numeric: tabular-nums;
+            font-size: 0.8rem;
             color: var(--color-text-muted);
         }
         .paper-ref-title {
-            font-family: var(--font-serif);
-            font-style: italic;
+            font-family: var(--font-sans);
+            
             color: var(--color-text);
             font-size: 0.95rem;
             line-height: 1.35;
@@ -254,7 +247,7 @@
             .panel { padding: 0 1rem 1rem; }
             .panel-grid { grid-template-columns: 1fr; }
             .insight { grid-column: span 1; }
-            canvas { max-width: 100%; height: auto; }
+            canvas { max-width: 100%; height: auto !important; }
             .research-note-wrap { padding: 0.5rem 1rem 0.5rem 1rem; }
             .paper-ref-wrap { padding: 0 1rem 1rem 1rem; }
         }
@@ -262,7 +255,7 @@
 </head>
 <body>
     <div class="header">
-        <h1>Who pairs with whom? <em>— a matching simulation</em></h1>
+        <h1>Who pairs with whom? <em>A matching simulation</em></h1>
         <a href="../../">&larr; Back to site</a>
     </div>
 

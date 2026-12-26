@@ -6,21 +6,19 @@
     <title>Structure or behaviour? — Jesper Lindmarker</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>J</text></svg>">
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
-            --font-sans: 'Inter', -apple-system, sans-serif;
-            --font-serif: 'Playfair Display', Georgia, serif;
-            --font-mono: 'JetBrains Mono', monospace;
-            --color-bg: #FAFAF8;
-            --color-text: #1a1a1a;
-            --color-text-muted: #6b6b6b;
-            --color-accent: #B44A2D;
+            --font-sans: 'Hanken Grotesk', system-ui, sans-serif;
+            --color-bg: #ffffff;
+            --color-text: #14171a;
+            --color-text-muted: #565e65;
+            --color-accent: #1f4f96;
             --color-accent-2: #3B6994;
-            --color-border: #e8e6e1;
+            --color-border: #dcdfe3;
             --color-t1: #3B6994;
             --color-t2: #B44A2D;
             --color-mix: #6b6b6b;
@@ -43,10 +41,10 @@
             justify-content: space-between;
             border-bottom: 1px solid var(--color-border);
         }
-        .header h1 { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 400; }
-        .header h1 em { color: var(--color-accent); }
+        .header h1 { font-family: var(--font-sans); font-size: 1.2rem; font-weight: 600; }
+        .header h1 em { color: var(--color-text-muted); font-style: normal; font-weight: 400; }
         .header a {
-            font-family: var(--font-mono); font-size: 0.8rem;
+            font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size: 0.8rem;
             color: var(--color-text-muted); text-decoration: none;
         }
         .header a:hover { color: var(--color-accent); }
@@ -75,15 +73,13 @@
             border-bottom: 1px solid var(--color-border);
         }
         .results-title {
-            font-family: var(--font-serif);
+            font-family: var(--font-sans);
             font-size: 1.08rem;
-            font-style: italic;
+            
         }
         .results-sub {
-            font-family: var(--font-mono);
+            font-family: var(--font-sans); font-variant-numeric: tabular-nums;
             font-size: 0.65rem;
-            text-transform: uppercase;
-            letter-spacing: 0.07em;
             color: var(--color-text-muted);
         }
         .group-decomps {
@@ -110,7 +106,7 @@
         }
         .gd-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
         .gd-level {
-            background: #f7f5f0;
+            background: #f4f5f6;
             border-radius: 6px;
             padding: 0.32rem 0.5rem;
             display: flex;
@@ -118,10 +114,8 @@
             min-width: 0;
         }
         .gd-level-label {
-            font-family: var(--font-mono);
+            font-family: var(--font-sans); font-variant-numeric: tabular-nums;
             font-size: 0.55rem;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
             color: var(--color-text-muted);
             white-space: nowrap;
             overflow: hidden;
@@ -130,17 +124,15 @@
         .gd-level-label.t1 { color: var(--color-t1); }
         .gd-level-label.t2 { color: var(--color-t2); }
         .gd-level-value {
-            font-family: var(--font-mono);
+            font-family: var(--font-sans); font-variant-numeric: tabular-nums;
             font-size: 0.9rem;
             font-weight: 400;
             color: var(--color-text-muted);
             margin-top: 1px;
         }
         .gd-section {
-            font-family: var(--font-mono);
+            font-family: var(--font-sans); font-variant-numeric: tabular-nums;
             font-size: 0.6rem;
-            text-transform: uppercase;
-            letter-spacing: 0.07em;
             color: var(--color-text-muted);
             margin-top: 0.45rem;
         }
@@ -155,13 +147,13 @@
             font-size: 0.76rem;
         }
         .decomp-row .swatch {
-            font-family: var(--font-mono);
+            font-family: var(--font-sans); font-variant-numeric: tabular-nums;
             font-size: 0.7rem;
             font-weight: 500;
         }
         .decomp-row .track {
             height: 6px;
-            background: #f1ede5;
+            background: #eceef1;
             border-radius: 3px;
             position: relative;
             overflow: hidden;
@@ -185,7 +177,7 @@
             z-index: 2;
         }
         .decomp-row .delta {
-            font-family: var(--font-mono);
+            font-family: var(--font-sans); font-variant-numeric: tabular-nums;
             font-size: 0.76rem;
             text-align: right;
             font-weight: 500;
@@ -219,9 +211,9 @@
             margin-bottom: 0.55rem;
         }
         .snap-title {
-            font-family: var(--font-serif);
+            font-family: var(--font-sans);
             font-size: 1.05rem;
-            font-style: italic;
+            
         }
         .snap.t1 .snap-title { color: var(--color-t1); }
         .snap.t2 .snap-title { color: var(--color-t2); }
@@ -239,7 +231,7 @@
         }
         .control-label span:first-child { color: var(--color-text); }
         .control-label .v {
-            font-family: var(--font-mono);
+            font-family: var(--font-sans); font-variant-numeric: tabular-nums;
             font-size: 0.78rem;
             font-weight: 500;
         }
@@ -275,7 +267,7 @@
 
         canvas {
             display: block;
-            background: #FAFAF8;
+            background: #ffffff;
             border-radius: 6px;
             border: 1px solid var(--color-border);
             margin: 0 auto;
@@ -301,10 +293,10 @@
             cursor: pointer;
             transition: background 0.15s ease;
         }
-        .btn-match:hover { background: #d04e2e; }
+        .btn-match:hover { background: #173d75; }
         .btn-reset {
             padding: 0.55rem 0.85rem;
-            font-family: var(--font-mono);
+            font-family: var(--font-sans); font-variant-numeric: tabular-nums;
             font-size: 0.7rem;
             color: var(--color-text-muted);
             background: white;
@@ -341,10 +333,8 @@
         details.method summary,
         details.research-note summary {
             cursor: pointer;
-            font-family: var(--font-mono);
+            font-family: var(--font-sans); font-variant-numeric: tabular-nums;
             font-size: 0.65rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
             color: var(--color-text);
             user-select: none;
             padding: 0.2rem 0;
@@ -361,7 +351,7 @@
             right: 0;
             top: 50%;
             transform: translateY(-50%);
-            font-family: var(--font-mono);
+            font-family: var(--font-sans); font-variant-numeric: tabular-nums;
             font-size: 0.95rem;
             color: var(--color-text-muted);
         }
@@ -387,15 +377,15 @@
             margin: 0.25rem 0 0.75rem 0;
         }
         details.method li {
-            font-family: var(--font-mono);
+            font-family: var(--font-sans); font-variant-numeric: tabular-nums;
             font-size: 0.72rem;
             padding: 0.1rem 0;
             color: var(--color-text);
         }
         details.method pre.formula {
-            font-family: var(--font-mono);
+            font-family: var(--font-sans); font-variant-numeric: tabular-nums;
             font-size: 0.72rem;
-            background: #f7f5f0;
+            background: #f4f5f6;
             padding: 0.55rem 0.75rem;
             border-radius: 4px;
             color: var(--color-text);
@@ -418,15 +408,13 @@
             gap: 0.2rem;
         }
         .paper-ref-label {
-            font-family: var(--font-mono);
-            font-size: 0.62rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
+            font-family: var(--font-sans); font-variant-numeric: tabular-nums;
+            font-size: 0.8rem;
             color: var(--color-text-muted);
         }
         .paper-ref-title {
-            font-family: var(--font-serif);
-            font-style: italic;
+            font-family: var(--font-sans);
+            
             color: var(--color-text);
             font-size: 0.95rem;
             line-height: 1.35;
@@ -455,7 +443,7 @@
 </head>
 <body>
     <div class="header">
-        <h1>Structure or behaviour? <em>— decomposing change in endogamy</em></h1>
+        <h1>Structure or behaviour? <em>Decomposing change in endogamy</em></h1>
         <a href="../../">&larr; Back to site</a>
     </div>
 
