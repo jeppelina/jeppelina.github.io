@@ -81,7 +81,7 @@ footer { padding:12vh 5vw; display:flex; flex-wrap:wrap; justify-content:space-b
   .steps { display:none; }
   .shots { aspect-ratio:auto; width:auto; justify-self:stretch; margin:0 -5vw; padding:0 5vw 6px; display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding:0 5vw; scrollbar-width:none; }
   .shots figure { position:static; opacity:1; flex:0 0 88%; scroll-snap-align:start; } .shots figure:only-child { flex-basis:100%; } .shots img { height:auto; box-shadow:0 0 0 1px color-mix(in srgb,var(--fg) 14%,transparent); } figcaption { display:block; font-size:15px; line-height:1.4; margin-top:12px; }
-  .phones img { height:auto; width:100%; border-radius:18px; } .phones figure { flex:1; margin:0 !important; }
+  .phones { justify-content:flex-start; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding:0 5vw; margin:0 -5vw; padding:2px 5vw 6px; scrollbar-width:none; } .phones img { height:auto; width:100%; border-radius:18px; } .phones figure { flex:0 0 66%; max-width:320px; margin:0 !important; scroll-snap-align:start; }
   .lr { grid-template-columns:minmax(0,1fr) auto; gap:0 12px; height:66px; align-content:center; } .lr .t { grid-column:1/-1; grid-row:2; font-size:15px; } .lr,.bh,.out { padding-inline:16px; } .rows { height:264px; } .ob { height:220px; }
 }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none !important; } .names a::after { animation:none !important; } }
@@ -118,11 +118,11 @@ footer { padding:12vh 5vw; display:flex; flex-wrap:wrap; justify-content:space-b
     <div class="txt">
       <p class="who">Product, by invitation</p>
       <h2>Coach</h2>
-      <p>A strength training app that plans each session. It keeps track of which muscles have recovered, what you lifted last time and what hurts, and adjusts the exercises, weights and volume.</p><p>It covers more than 700 exercises and seven training programmes.</p>
+      <p>A strength training app that plans each session. It keeps track of which muscles have recovered, what you lifted last time and what hurts, and adjusts the exercises, weights and volume.</p><p>It also designs the training week, suggests the weight for each set, finds a replacement when a machine is taken and shows how your strength develops.</p>
       
       <p class="links"><a class="go" href="/coach/">About Coach</a></p>
     </div>
-    <div class="phones" style="--ar:700/989" tabindex="-1"><figure class=on><img src="img/coach-1.webp" width="700" height="989" alt="Today&amp;#39;s session: a list of exercises with pictures, sets and reps" loading=lazy><figcaption></figcaption></figure><figure><img src="img/coach-2.webp" width="700" height="989" alt="A question about where it hurts, with a grid of body regions" loading=lazy><figcaption></figcaption></figure></div>
+    <div class="phones" style="--ar:700/989" tabindex="-1"><figure class=on><img src="img/coach-4.webp" width="700" height="989" alt="A body map showing which muscles have recovered" loading=lazy><figcaption></figcaption></figure><figure><img src="img/coach-1.webp" width="700" height="989" alt="Today&#39;s session: a list of exercises with pictures, sets and reps" loading=lazy><figcaption></figcaption></figure><figure><img src="img/coach-5.webp" width="700" height="989" alt="A curve of bench press strength over twelve weeks" loading=lazy><figcaption></figcaption></figure></div>
   </div>
 </section>
 <section class="ch" id="fastclogit" style="--bg:#f3d35c;--fg:#1d1a10;--n:1;--ac:#1d1a10">

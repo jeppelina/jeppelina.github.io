@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.15.0] - 2026-12-26
+
+### Added
+- **Six views of the app on `/coach/`**: recovery, logging a set, swapping an exercise, the programme designer, weekly volume and strength over time. The pictures show the real app with an invented user.
+
+### Changed
+- **New pictures and text for Coach on `/made/`.** On mobile the pictures are larger and can be swiped.
+
+### Removed
+- **The list of fixed bugs on `/coach/`.**
+
 ## [2.14.0] - 2026-12-26
 
 ### Changed
